@@ -22,8 +22,8 @@ base-firmware/
 *.img
 *.img.zst
 
-# ── Build output ────────────────────────────────────────────────────────────
-out/
+# ── Build output (small, kept for backup) ───────────────────────────────────
+# out/ intentionally tracked (kernel/dtb/ramdisk, ~19 MB)
 .build-tmp/
 
 # ── Nested repos & caches ───────────────────────────────────────────────────
@@ -46,7 +46,3 @@ agents/locks/*
 .DS_Store
 Thumbs.db
 opencode.json.backup-*
-
-# ── Single file over GitHub's 100 MB hard limit ─────────────────────────────
-# (kept locally; too big to push without Git LFS)
-roms/coloros/fixes/miuicamera-ksu/system/priv-app/MiuiCamera/MiuiCamera.apk
