@@ -1,0 +1,42 @@
+# Starlight Native Torch - init property triggers (injected into init.rc by KernelSU)
+# v2.3 legacy fallback. The primary path is the LSPosed hook -> 0666 level file
+# -> supervised daemon (bin/torchd.sh), which re-arms switch_2 in ~1 ms.
+#
+# Driver fact (leds-qpnp-flash-v2.c): qpnp_flash_led_node_set() only updates
+# software state; the current register is written solely by
+# qpnp_flash_led_switch_set(), which early-returns when the switch is already
+# on. A level change while the switch is on is therefore a no-op - the daemon
+# does switch=0 -> torch_N=current -> switch=255. These init triggers keep the
+# old 100..500 mA fallback for a missing/unwritable handoff file; they do not
+# change brightness while the torch is already on.
+#
+# Level -> mA: 1=100 2=200 3=300 4=400 5=500 (LED max_brightness = 500).
+# The daemon's 20-step table (5..500 mA) lives in bin/torchd.sh.
+
+on property:vendor.torch.set=0
+    write /sys/class/leds/led:switch_2/brightness 0
+
+on property:vendor.torch.set=1
+    write /sys/class/leds/led:torch_0/brightness 100
+    write /sys/class/leds/led:torch_1/brightness 100
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=2
+    write /sys/class/leds/led:torch_0/brightness 200
+    write /sys/class/leds/led:torch_1/brightness 200
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=3
+    write /sys/class/leds/led:torch_0/brightness 300
+    write /sys/class/leds/led:torch_1/brightness 300
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=4
+    write /sys/class/leds/led:torch_0/brightness 400
+    write /sys/class/leds/led:torch_1/brightness 400
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=5
+    write /sys/class/leds/led:torch_0/brightness 500
+    write /sys/class/leds/led:torch_1/brightness 500
+    write /sys/class/leds/led:switch_2/brightness 255

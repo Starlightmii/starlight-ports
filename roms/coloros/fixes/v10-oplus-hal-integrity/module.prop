@@ -1,0 +1,6 @@
+id=v10-oplus-hal-integrity
+name=V10 OPlus HAL Integrity Config
+version=v1
+versionCode=1
+author=opencode
+description=ROM-level OPlus HAL integrity file layout for V10 ColorOS 17

@@ -1,0 +1,2 @@
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 28687 (main), pid 28687 (main)
+Wed Nov 25 23:41:19 IST 2026 restarting TEESimulator

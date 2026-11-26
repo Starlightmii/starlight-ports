@@ -1,0 +1,68 @@
+fix_id: display-cutout-sweet
+name: "Display: sweet hole-punch cutout in the ColorOS framework overlay"
+rom: coloros
+component: display
+severity: cosmetic
+status: prepared
+registration_status: not-applied
+version: v1.0
+date: "2026-11-01"
+
+symptom: >-
+  The X9U ColorOS 17 framework display overlay keeps the donor camera cutout.
+  Its built-in path is a 74 px wide rectangle (M 0,0 H -37 V 93 H 37 V 0 H 0 Z),
+  while sweet's panel has a 24.5 px radius punch hole centred at (0, 51.75)
+  with a -33..33 x 0..93 px rect approximation. The mask therefore does not
+  match the physical hole (user report: about 1 px off at the cutout edge).
+
+root_cause: >-
+  android_framework_res_overlay.display.product.24851.apk is the OPLUS X9U
+  static RRO (target android, priority 700) and was carried into the port
+  unchanged. Its res/values/strings.xml hard-codes the donor cutout path.
+
+sources:
+  - name: AxionOS 2.9 sweet
+    file: framework-res__ax_sweet__auto_generated_rro_vendor.apk
+    location: /vendor/overlay in the Axion vendor EROFS image
+    reference: reference/axion_sweet_vendor_framework-res-overlay.apk
+    sha256: bf34a568caf0155d9a590fc339847583b32be9d34344af3d0bbb30c1bf3bbc80
+    verified: true
+  - name: LineageOS android_device_xiaomi_sweet
+    ref: lineage-22.2 overlay/frameworks/base/core/res/res/values/config.xml
+    verified: true
+
+values:
+  config_mainBuiltInDisplayCutout: 'M -24.5 51.75 a 24.5 24.5 0 1 0 49 0 a 24.5 24.5 0 1 0 -49 0 Z'
+  config_mainBuiltInDisplayCutoutRectApproximation: 'M 0,0 H -33 V 93 H 33 V 0 H 0 Z'
+
+affected:
+  - image: my_product
+    path: /overlay/android_framework_res_overlay.display.product.24851.apk
+    action: replace
+    mode: "0644"
+    owner: "root:root"
+    selinux: "u:object_r:vendor_overlay_file:s0"
+    sha256_before: ba6ac21ff79f5fc4a7b3d9b07e0096e77986d76ae99a186bf2d73e6db712bc40
+    sha256_after: 79841bb52fa09dc50994bccfa8c2496baecf66f2227cbb65fd7ef69999740532
+  - image: product
+    path: /overlay/android_framework_res_overlay.display.product.24851.apk
+    action: replace
+    mode: "0644"
+    owner: "root:root"
+    selinux: "u:object_r:vendor_overlay_file:s0"
+    sha256_before: ba6ac21ff79f5fc4a7b3d9b07e0096e77986d76ae99a186bf2d73e6db712bc40
+    sha256_after: 79841bb52fa09dc50994bccfa8c2496baecf66f2227cbb65fd7ef69999740532
+
+deferred:
+  - >-
+    The same RRO also sets donor status-bar heights (28 dip base plus
+    values-sw320dp..sw427dp buckets) and rounded_corner_radius 100 px.
+    Sweet's device tree uses status_bar_height_default 100 px, landscape
+    30 dp and rounded_corner_radius_top/bottom 90 px. These were left
+    unchanged in v1.0 so the fix only covers the reported cutout mismatch.
+
+verification:
+  - apksigner verify passes
+  - decoded APK still targets android, isStatic, priority 700
+  - decoded cutout strings equal the values above
+  - "next DSU: camera hole mask matches the panel, no offset or extra black band at the hole, screenshot diff against stock sweet"

@@ -1,0 +1,27 @@
+{
+    "version": 2026090901,
+    "feature": {
+        "GameGpuControlPanel": {
+            "preload_data": {
+                "qcom_private_data": [
+                    {
+                        "pkgname": "com.miHoYo.Nap",
+                        "content": "CtcBCtIBCip0eXBlLmdvb2dsZWFwaXMuY29tL0dyYXBoaWNzUHJvZmlsZVByaXZhdGUSowHJdkkudZSLXq8Lnc1Ys4+k3GWyra/BYwzZAWJyGE5CaZ+GNP+ZqbGk3ZBrzqB8pRdBKKSq9eikLWoCk2DAxlinK+maj4EAAqw0lflYDUBJy5vmLq9euLgvqiyX1IutmBLSiuXEd1cn7R5ZJ52puoOW5fZwJtEaLD2PiytAWPE2nhQSYQx8Ti1GTfvI5XpgTTDesHcuK/zSYcSw34sXOgUJlc+xGAE="
+                    },
+                    {
+                        "pkgname": "com.miHoYo.Nap.bilibili",
+                        "content": "CtcBCtIBCip0eXBlLmdvb2dsZWFwaXMuY29tL0dyYXBoaWNzUHJvZmlsZVByaXZhdGUSowHJdkkudZSLXq8Lnc1Ys4+k3GWyra/BYwzZAWJyGE5CaZ+GNP+ZqbGk3ZBrzqB8pRdBKKSq9eikLWoCk2DAxlinK+maj4EAAqw0lflYDUBJy5vmLq9euLgvqiyX1IutmBLSiuXEd1cn7R5ZJ52puoOW5fZwJtEaLD2PiytAWPE2nhQSYQx8Ti1GTfvI5XpgTTDesHcuK/zSYcSw34sXOgUJlc+xGAE="
+                    },
+                    {
+                        "pkgname": "com.hottagames.yh.laohu",
+                        "content": "CpQBCo8BCip0eXBlLmdvb2dsZWFwaXMuY29tL0dyYXBoaWNzUHJvZmlsZVByaXZhdGUSYcl0STZ1lIterwudzVizj6TcZbKtr8FjDNkBYnIYTkJpn4Y0/5WCurfcilbbuhriOG4KnoGI/jHB6E3KZ9DzfqBwv6yElU9QsWXHow8SFReLz6hzsR3p9IFIo3MUYx9Ps6UYAQ=="
+                    },
+                    {
+                        "pkgname": "com.tencent.KiHan",
+                        "content": "Cn0KewoqdHlwZS5nb29nbGVhcGlzLmNvbS9HcmFwaGljc1Byb2ZpbGVQcml2YXRlEk3JaEkQQpXESqYAu9dM+5u1/Gr2qajHUwzbTmMHcSZGS62hQp5GRxfXs+Bz27BO8zRwRNfWz9wMvZkxoxH7yxj4N6nfNw6s907POEWeIg=="
+                    }
+                ]
+            }
+        }
+    }
+}

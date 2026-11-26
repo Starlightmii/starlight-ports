@@ -1,0 +1,6 @@
+id=sweetin_ims_volte_fix
+name=Sweetin IMS VoLTE Fix (HyperOS 4 port)
+version=v1.2
+versionCode=3
+author=starlightmii
+description=Fixes org.codeaurora.ims crash-loop (UnsatisfiedLinkError: JNI_ERR from libimsmedia_jni.so) on the HyperOS 4 sweetin port. Patches stale JNI class names (ImsVtRequestJni/ImsVtCallBackJni -> ImsMedia) to match the shipped ims.apk. Restores IMS registration, VoLTE (HD icon), incoming calls and SMS. Includes boot service.sh fallback bind-mount in case magic-mount is suppressed (e.g. Umount modules toggle in KernelSU Next).

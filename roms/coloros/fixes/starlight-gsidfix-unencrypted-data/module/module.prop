@@ -1,0 +1,6 @@
+id=GSIDFix
+name=Starlight GSID Fix (Android 17 unencrypted /data)
+version=v17.1-starlight.1
+versionCode=170101
+author=Starlight Ports (repack/testing); upstream: stelios333 and Maga-King
+description=Starlight Ports repack of GSIDFix v17.1-local for unencrypted /data on Android 17. Upstream: stelios333/gsid-fix-magisk and Maga-King/gsid-fix-android17-hyperos. Tested on sweetin ColorOS 17; DSU boot not verified. No version whitelist.

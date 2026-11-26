@@ -1,0 +1,119 @@
+:
+total 92
+drwxr-xr-x  29 root   root       4096 2009-01-01 05:30 .
+drwxr-xr-x  29 root   root       4096 2009-01-01 05:30 ..
+lrw-r--r--   1 root   root         30 2009-01-01 05:30 adb_keys -> /product/etc/security/adb_keys
+drwxr-xr-x  74 root   root       1500 1973-04-01 10:21 apex
+lrw-r--r--   1 root   root         11 2009-01-01 05:30 bin -> /system/bin
+drwxr-xr-x  10 root   root        220 1973-04-01 10:20 bootstrap-apex
+lrw-r--r--   1 root   root         50 2009-01-01 05:30 bugreports -> /data/user_de/0/com.android.shell/files/bugreports
+drwxrwx---   6 system cache      4096 1973-03-28 04:02 cache
+drwxr-xr-x   4 root   root          0 1970-01-01 05:30 config
+lrw-r--r--   1 root   root         17 2009-01-01 05:30 d -> /sys/kernel/debug
+drwxrwx--x  55 system system     4096 2026-11-19 20:20 data
+drwx------   9 root   system      180 1973-04-01 10:21 data_mirror
+drwxr-xr-x   2 root   root       4096 2009-01-01 05:30 debug_ramdisk
+drwxr-xr-x  23 root   root       4520 2026-11-19 18:10 dev
+lrw-r--r--   1 root   root         11 2009-01-01 05:30 etc -> /system/etc
+lrwxr-x---   1 root   shell        16 2009-01-01 05:30 init -> /system/bin/init
+-rwxr-x---   1 root   shell       621 2009-01-01 05:30 init.environ.rc
+drwxr-xr-x  15 root   root        340 1973-04-01 10:21 linkerconfig
+drwx------   2 root   root      16384 2009-01-01 05:30 lost+found
+drwxr-xr-x  14 root   root       4096 1973-03-28 04:02 metadata
+drwxr-xr-x  17 root   system      360 1973-04-01 10:20 mnt
+drwxr-xr-x   4 root   root       4096 2009-01-01 05:30 odm
+drwxr-xr-x   2 root   root       4096 2009-01-01 05:30 odm_dlkm
+drwxr-xr-x   2 root   root       4096 2009-01-01 05:30 oem
+drwxr-xr-x   2 root   root       4096 2009-01-01 05:30 postinstall
+dr-xr-xr-x 831 root   root          0 1970-01-01 05:30 proc
+drwxr-xr-x  13 root   root       4096 2009-01-01 05:30 product
+lrw-r--r--   1 root   root         21 2009-01-01 05:30 sdcard -> /storage/self/primary
+drwxr-xr-x   2 root   root       4096 2009-01-01 05:30 second_stage_resources
+drwx--x---   5 shell  everybody   100 2026-11-19 18:11 storage
+dr-xr-xr-x  15 root   root          0 1973-04-01 10:20 sys
+drwxr-xr-x  13 root   root       4096 2009-01-01 05:30 system
+drwxr-xr-x   2 root   root       4096 2009-01-01 05:30 system_dlkm
+drwxr-xr-x  12 root   root       4096 2009-01-01 05:30 system_ext
+drwxrwx--x   2 shell  shell        40 1973-04-01 10:20 tmp
+drwxr-xr-x  17 root   shell      4096 2009-01-01 05:30 vendor
+drwxr-xr-x   2 root   root       4096 2009-01-01 05:30 vendor_dlkm
+
+/odm:
+total 28
+drwxr-xr-x  4 root root  4096 2009-01-01 05:30 .
+drwxr-xr-x 29 root root  4096 2009-01-01 05:30 ..
+drwxr-xr-x  4 root root  4096 2009-01-01 05:30 etc
+drwx------  2 root root 16384 2009-01-01 05:30 lost+found
+
+/product:
+total 68
+drwxr-xr-x  13 root root   4096 2009-01-01 05:30 .
+drwxr-xr-x  29 root root   4096 2009-01-01 05:30 ..
+drwxr-xr-x  32 root root   4096 2009-01-01 05:30 app
+drwxr-x--x   2 root shell  4096 2009-01-01 05:30 bin
+drwxr-xr-x  13 root root   4096 2009-01-01 05:30 etc
+drwxr-xr-x   2 root root   4096 2009-01-01 05:30 fonts
+drwxr-xr-x   3 root root   4096 2009-01-01 05:30 framework
+drwxr-xr-x   2 root root   4096 2009-01-01 05:30 lib64
+drwx------   2 root root  16384 2009-01-01 05:30 lost+found
+drwxr-xr-x   3 root root   4096 2009-01-01 05:30 media
+drwxr-xr-x 125 root root   8192 2009-01-01 05:30 overlay
+drwxr-xr-x  37 root root   4096 2009-01-01 05:30 priv-app
+drwxr-xr-x   5 root root   4096 2009-01-01 05:30 usr
+
+/system:
+total 104
+drwxr-xr-x 13 root root   4096 2009-01-01 05:30 .
+drwxr-xr-x 29 root root   4096 2009-01-01 05:30 ..
+drwxr-xr-x  2 root root   4096 2009-01-01 05:30 apex
+drwxr-xr-x 21 root root   4096 2009-01-01 05:30 app
+drwxr-x--x  4 root shell  8192 2009-01-01 05:30 bin
+-rw-------  1 root root   6577 2009-01-01 05:30 build.prop
+drwxr-xr-x 19 root root   4096 2009-01-01 05:30 etc
+drwxr-xr-x  2 root root   8192 2009-01-01 05:30 fonts
+drwxr-xr-x  5 root root   4096 2009-01-01 05:30 framework
+drwxr-xr-x  4 root root  16384 2009-01-01 05:30 lib
+drwxr-xr-x  5 root root  24576 2009-01-01 05:30 lib64
+drwxr-xr-x 45 root root   4096 2009-01-01 05:30 priv-app
+lrw-r--r--  1 root root      8 2009-01-01 05:30 product -> /product
+drwxr-xr-x  3 root root   4096 2009-01-01 05:30 system_dlkm
+lrw-r--r--  1 root root     11 2009-01-01 05:30 system_ext -> /system_ext
+drwxr-xr-x  7 root root   4096 2009-01-01 05:30 usr
+lrw-r--r--  1 root root      7 2009-01-01 05:30 vendor -> /vendor
+
+/system_ext:
+total 60
+drwxr-xr-x 12 root root   4096 2009-01-01 05:30 .
+drwxr-xr-x 29 root root   4096 2009-01-01 05:30 ..
+drwxr-xr-x 12 root root   4096 2009-01-01 05:30 app
+drwxr-x--x  3 root shell  4096 2009-01-01 05:30 bin
+drwxr-xr-x 15 root root   4096 2009-01-01 05:30 etc
+drwxr-xr-x  3 root root   4096 2009-01-01 05:30 framework
+drwxr-xr-x  3 root root   4096 2009-01-01 05:30 lib
+drwxr-xr-x  3 root root   4096 2009-01-01 05:30 lib64
+drwx------  2 root root  16384 2009-01-01 05:30 lost+found
+drwxr-xr-x  2 root root   4096 2009-01-01 05:30 overlay
+drwxr-xr-x 47 root root   4096 2009-01-01 05:30 priv-app
+drwxr-xr-x  3 root root   4096 2009-01-01 05:30 usr
+
+/vendor:
+total 152
+drwxr-xr-x 17 root      shell   4096 2009-01-01 05:30 .
+drwxr-xr-x 29 root      root    4096 2009-01-01 05:30 ..
+drwxr-xr-x  7 root      shell   4096 2009-01-01 05:30 app
+drwxr-x--x  3 root      shell   8192 2009-01-01 05:30 bin
+dr-xr-x---  3 bluetooth net_bt 16384 1970-01-01 05:30 bt_firmware
+-rw-------  1 root      root   12749 2009-01-01 05:30 build.prop
+drwxr-xr-x  5 root      root    4096 1970-01-01 05:30 dsp
+drwxr-xr-x 20 root      shell   4096 2009-01-01 05:30 etc
+drwxr-xr-x  4 root      shell   4096 2009-01-01 05:30 firmware
+dr-xr-x---  3 system    system 16384 1970-01-01 05:30 firmware_mnt
+drwxr-xr-x  9 root      shell  12288 2009-01-01 05:30 lib
+drwxr-xr-x  8 root      shell  24576 2009-01-01 05:30 lib64
+drwx------  2 root      root   16384 2009-01-01 05:30 lost+found
+lrw-r--r--  1 root      root       4 2009-01-01 05:30 odm -> /odm
+drwxr-xr-x  3 root      shell   4096 2009-01-01 05:30 odm_dlkm
+drwxr-xr-x  3 root      shell   4096 2009-01-01 05:30 overlay
+drwxr-xr-x  3 root      shell   4096 2009-01-01 05:30 radio
+drwxr-xr-x  5 root      shell   4096 2009-01-01 05:30 rfs
+drwxr-xr-x  3 root      shell   4096 2009-01-01 05:30 vendor_dlkm

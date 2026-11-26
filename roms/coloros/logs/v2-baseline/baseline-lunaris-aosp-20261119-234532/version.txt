@@ -1,0 +1,3 @@
+Linux version 4.14.357-reforge-g1137338f9583 (build-user@build-host) (Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0, LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)) #1 SMP PREEMPT Fri Nov 13 13:12:51 UTC 2026
+Enforcing
+Linux localhost 4.14.357-reforge-g1137338f9583 #1 SMP PREEMPT Fri Nov 13 13:12:51 UTC 2026 aarch64 Toybox

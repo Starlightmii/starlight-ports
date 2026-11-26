@@ -1,0 +1,4 @@
+/product/priv-app/LunarisDolby u:object_r:system_file:s0
+/product/priv-app/LunarisDolby/LunarisDolby\.apk u:object_r:system_file:s0
+/product/etc/permissions/privapp-permissions-dolby\.xml u:object_r:system_file:s0
+/product/etc/sysconfig/hiddenapi-whitelist-dolby\.xml u:object_r:system_file:s0

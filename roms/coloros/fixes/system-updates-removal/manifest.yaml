@@ -1,0 +1,85 @@
+id: system-updates-removal
+component: settings-system-update + screen-off-gestures
+status: tree-baked
+version: v1.1
+target_package: com.android.settings
+summary: >-
+  Remove the OPPO OTA/SAU stack (com.oplus.ota / sau / sauhelper / cota), remove
+  the screen-off gesture app (com.oplus.gesture / OplusGestureUI), and hide the
+  Settings entries that point at both. Static RRO only; no Settings.apk patch
+  and no re-sign. GMS SystemUpdateActivity left untouched. System-navigation
+  gestures are intentionally kept.
+overlay:
+  package: com.starlight.overlay.settingsupdates
+  apk: system_ext/overlay/StarlightSettingsOverlay.apk
+  resources:
+    - bool/config_show_system_update_settings (false)
+    - xml/system_dashboard_fragment
+    - xml/system_dashboard_fragment_desktop
+    - xml/system_settings_preference
+    - xml/gestures
+  is_static: true
+  priority: 15
+  signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+  sha256: 8c0d5cb6b7bf049eb9c1dd8e4aae48aeee5791d2b778b10c6a78df0a96663b24
+  md5: b5c95b48518a10d21d5b495b89ad99dc
+  bytes: 17052
+  min_sdk: 34
+config:
+  - "system_ext/overlay/StarlightSettingsOverlay.apk 0 0 0644"
+  - "/system_ext/overlay/StarlightSettingsOverlay.apk u:object_r:vendor_overlay_file:s0"
+packages_removed:
+  - path: system_ext/app/OTA
+    package: com.oplus.ota
+    bytes: 22782774
+    apk_md5: 3a0e9a95d62e228cb6633b7de5e637af
+  - path: system_ext/app/SystemAppUpdateService
+    package: com.oplus.sau
+    bytes: 8513009
+    apk_md5: 961a2be9056d019b91ce731cab8278aa
+  - path: system_ext/app/SAUHelper
+    package: com.oplus.sauhelper
+    bytes: 43915
+    apk_md5: bd72e916867e7cd9f65559f72de70b2a
+  - path: my_stock/priv-app/Cota
+    package: com.oplus.cota
+    bytes: 10758759
+    apk_md5: bfccdeabe6a9980666e8549569bb2699
+  - path: system_ext/app/OplusGestureUI
+    package: com.oplus.gesture
+    bytes: 28993805
+    apk_bytes: 28796905
+    apk_md5: 2aa221557b940fa2666c03ddce4e7054
+target_apk:
+  path: system_ext/priv-app/Settings/Settings.apk
+  md5: ae1083f97f21bb31ece13aaf95f06c3a
+  edited: false
+change: >-
+  bool/config_show_system_update_settings is overridden to false (the switch
+  read by SystemUpdatePreferenceController and OtaUpdateController). The
+  dashboard XMLs keep the three update nodes (key deletion would NPE in
+  SystemUpdatePreferenceController.displayPreference) but mark them
+  isPreferenceVisible=false / searchable=false. The system_settings_preference
+  XML drops the pref_software_update category (the OPPO controller is null-safe).
+  oplus_uss_system_update_fragment.xml is already an empty screen.
+  For gestures: the gesture_settings row is removed from both dashboard XMLs;
+  xml/gestures keeps only SystemNavigationGestureSettings, OneHandedSettings and
+  PowerMenuSettings. The five screen-off rows are removed; the two nodes that
+  GestureSettings.onAttach() looks up by class (PickupGesturePreferenceController
+  and DoubleTapScreenPreferenceController) are kept and hidden with
+  isPreferenceVisible=false + searchable=false instead (DashboardFragment.use()
+  returns null for an unregistered controller and would NPE).
+  IMPORTANT: the overlay manifest now declares uses-sdk (34). Without it aapt2
+  treats minSdk as 1 and silently strips every android:* attribute from linked
+  XML (all keys/titles/fragments disappeared). This also repairs the original
+  v1.0 overlay, which had that defect.
+verification:
+  - "idmap2 create --ignore-overlayable -> 0x7f050074, 0x7f180110, 0x7f180250, 0x7f180251, 0x7f180257 mapped, rc=0"
+  - "aapt2 dump resources -> bool/config_show_system_update_settings = false"
+  - "aapt2 dump xmltree -> 3x isPreferenceVisible=false + searchable=false; pref_software_update count 0"
+  - "aapt2 dump xmltree -> android:key/title/fragment now present; gesture_settings count 0 in both dashboards; nav row present; 5 screen-off rows count 0"
+  - "fix B overlay unchanged (831cf7a7...) and still replaces xml/device_info (key_ota_update count 0)"
+  - "fixes #1-#7 + A + B + Settings.apk md5 unchanged vs pre-edit snapshot; only this overlay APK differs"
+backup: /data/DNA/v2_work/gestures-v4-backup-2026-11-03/
+pending: V4 repack + boot/DSU visual test; no flash/reboot performed.
+log: roms/coloros/logs/2026-11-03-gestures-removal-fix-v4.md

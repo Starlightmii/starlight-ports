@@ -1,0 +1,4 @@
+product/priv-app/LunarisDolby 0 0 0755
+product/priv-app/LunarisDolby/LunarisDolby.apk 0 0 0644
+product/etc/permissions/privapp-permissions-dolby.xml 0 0 0644
+product/etc/sysconfig/hiddenapi-whitelist-dolby.xml 0 0 0644

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Starlight About Link</string>
+    <string name="accessibility_description">Opens the Starlight GitHub profile when the Developer: starlight button is tapped in Settings.</string>
+</resources>

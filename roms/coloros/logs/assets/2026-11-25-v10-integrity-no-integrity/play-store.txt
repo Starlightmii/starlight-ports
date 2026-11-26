@@ -1,0 +1,14 @@
+# Active packages
+    codePath=/data/app/~~Jed8C9JrKXqE_hpE96a3Vw==/com.android.vending-KptCCpgAIDt6NfixIF_ZlA==
+    versionName=53.3.21-24 [0] [PR] 986224237
+    lastUpdateTime=2026-11-25 21:23:55
+    installerPackageName=null
+      firstInstallTime=1973-04-07 10:25:15
+    codePath=/my_product/priv-app/PlayStore
+    versionName=53.3.21-24 [0] [PR] 986224237
+    lastUpdateTime=1970-01-01 05:29:59
+    installerPackageName=null
+      firstInstallTime=1970-01-01 05:29:59
+package:/data/app/~~Jed8C9JrKXqE_hpE96a3Vw==/com.android.vending-KptCCpgAIDt6NfixIF_ZlA==/base.apk
+    codePath=/apex/com.google.android.gmssystem/priv-app/PrebuiltGmsCoreVic@361800000
+    versionName=26.11.36 (260400-892401869)

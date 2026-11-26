@@ -1,0 +1,8 @@
+ls: /my_product: No such file or directory
+ls: /my_stock: No such file or directory
+ls: /my_region: No such file or directory
+ls: /my_manifest: No such file or directory
+ls: /my_bigball: No such file or directory
+ls: /my_heytap: No such file or directory
+ls: /my_carrier: No such file or directory
+ls: /my_engineering: No such file or directory

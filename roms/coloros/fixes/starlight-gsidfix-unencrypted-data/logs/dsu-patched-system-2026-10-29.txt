@@ -1,0 +1,17 @@
+DATE=2026-10-29T23:51:30+05:30
+DEVICE=sweetin
+DSU_STATE=installed/enabled
+ONE_SHOT_BOOT=1
+DSU_SYSTEM_IMAGE=/data/gsi/dsu/dsu/system_gsi.img.0000
+DSU_SYSTEM_SIZE=7609503744
+DSU_SYSTEM_SHA256=5a965d41c846d3921ebc5e58d14a722b7d6ac7ee96254f780787d4bf0f44c9e1
+DSU_SYSTEM_GSID_SHA256=a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48
+DSU_SYSTEM_GSID_LABEL=u:object_r:gsid_exec:s0
+SOURCE_SYSTEM=/sdcard/DNA/DNA_DNA_WORKING_COS_17_SEP/system.img
+SOURCE_SYSTEM_SIZE=5209960448
+SOURCE_SYSTEM_GSID_SHA256=9d6983167c6e904601540021f2ab4d9e3eaec88be8e24f5bbc979352c1ac7312
+PATCH=Replaced stock gsid in working ext4 system with Starlight patched gsid; padded system image to the existing DSU system_gsi size; replaced installed system_gsi.img.0000.
+ENABLE_COMMAND=gsi_tool enable -s
+ENABLE_RESULT=Live image install successfully enabled.
+GSI_TOOL_STATUS=installed/enabled/[0] dsu
+NOTE=The prior DSU system image was EROFS and contained stock gsid. The module only patches gsid after normal boot, so DSU boot used stock gsid and failed into fastboot. This image now contains the patched gsid for the DSU boot path.

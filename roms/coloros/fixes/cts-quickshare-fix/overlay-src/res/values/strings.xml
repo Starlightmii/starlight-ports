@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Read by OPPO IntentResolver OplusNearbyUtil when the secure setting is unset. -->
+    <string name="config_defaultNearbySharingComponent">com.google.android.gms/com.google.android.gms.nearby.sharing.main.MainActivity</string>
+</resources>

@@ -1,0 +1,6 @@
+Enforcing
+1
+21985
+23033
+u:object_r:vendor_audio_data_file:s0 /data/vendor/dolby
+u:object_r:ion_device:s0             /dev/ion

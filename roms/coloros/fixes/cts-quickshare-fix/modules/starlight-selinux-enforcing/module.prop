@@ -1,0 +1,6 @@
+id=starlight_selinux_enforcing
+name=Starlight SELinux Enforcing
+version=v2.0
+versionCode=4
+author=Starlight Ports
+description=Applies the vendor allow rules (KernelSU sepolicy.rule) in post-fs-data, then enables SELinux enforcing at boot-completed (on property:sys.boot_completed=1). Flipping inside post-fs-data hard-hangs this kernel at ~30.7s, so the flip is deferred until the framework is up. A 3-strike counter and a 120s health check keep the device usable: boot-completed.sh reverts to permissive if the system is unhealthy.

@@ -1,0 +1,25 @@
+settings put secure Setting_AodEnable 1 settings put secure Setting_AodSwitchEnable 1
+settings put secure Setting_AodEnableImmediate 1
+settings put secure Setting_AodUserSetTime 0
+settings put secure Setting_AodUserEnergySavingSet 0
+settings put secure Setting_AodAdditionalTime 1
+settings put secure Setting_AodAdditionalNotification 1
+settings put secure Setting_AodAdditionalBattery 1
+settings put secure Setting_AodAdditionalDate 1
+settings put secure Setting_AodAdditionalLunar 1
+settings put secure Setting_AodAdditionalUV 1
+settings put secure Setting_AodSceneInfoSwitchEnable 1
+settings put secure Setting_AodSceneMusicSwitchEnable 1
+settings put secure Setting_Sub_AodSwitchEnable 1
+settings put secure Setting_Sub_AodEnableImmediate 1
+settings put secure Setting_Sub_AodFullScreen 1
+settings put secure Setting_Sub_AodUserEnergySavingSet 0
+settings put secure oplus_keyguard_panoramic_aod_support 1
+settings put secure oplus_keyguard_panoramic_aod_all_day_support 1
+settings put secure oplus_keyguard_workshop_aod_support 1
+settings put secure aod_media_support 1
+settings put secure full_screen_aod 1
+settings put secure Setting_AodStyleInfo '{"type":2,"uuid":""}'
+settings put secure panoramic_aod_enable 1
+settings put secure panoramic_aod_rate 2000
+settings put secure sub_display_aod_on_to_doze_switch 1

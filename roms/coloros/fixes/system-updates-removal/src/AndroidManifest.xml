@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.starlight.overlay.settingsupdates"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <!-- Required: without uses-sdk, aapt2 treats minSdk as 1 and silently strips
+         every android:* XML attribute from the linked overlay (aapt2 2.19 and
+         official build-tools 34 both do this). That produced a Settings XML
+         with no keys/titles/fragments. Keep this. -->
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="34" />
+    <application android:hasCode="false" />
+    <overlay
+        android:targetPackage="com.android.settings"
+        android:priority="15"
+        android:isStatic="true" />
+</manifest>

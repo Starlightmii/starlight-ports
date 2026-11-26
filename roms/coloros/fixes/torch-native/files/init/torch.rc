@@ -1,0 +1,42 @@
+# ===== Flashlight: intensity control (sweet / pm6150l) =====
+# Paste these lines into init.target.rc (the one your port parses).
+# init executes these 'write' commands as vendor_init.
+#   switch_2 = 0  ->  torch_0/torch_1 = corriente  ->  switch_2 = 255
+# Level -> current (mA): 1=100 2=200 3=300 4=400 5=500 (DT's maximum current = 500).
+# The paths /sys/class/leds (symlink) are used; init opens the final 'brightness' file (the actual file, not the symlink).
+
+on property:vendor.torch.set=0
+    write /sys/class/leds/led:switch_2/brightness 0
+
+on property:vendor.torch.set=1
+    write /sys/class/leds/led:switch_2/brightness 0
+    write /sys/class/leds/led:torch_0/brightness 100
+    write /sys/class/leds/led:torch_1/brightness 100
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=2
+    write /sys/class/leds/led:switch_2/brightness 0
+    write /sys/class/leds/led:torch_0/brightness 200
+    write /sys/class/leds/led:torch_1/brightness 200
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=3
+    write /sys/class/leds/led:switch_2/brightness 0
+    write /sys/class/leds/led:torch_0/brightness 300
+    write /sys/class/leds/led:torch_1/brightness 300
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=4
+    write /sys/class/leds/led:switch_2/brightness 0
+    write /sys/class/leds/led:torch_0/brightness 400
+    write /sys/class/leds/led:torch_1/brightness 400
+    write /sys/class/leds/led:switch_2/brightness 255
+
+on property:vendor.torch.set=5
+    write /sys/class/leds/led:switch_2/brightness 0
+    write /sys/class/leds/led:torch_0/brightness 500
+    write /sys/class/leds/led:torch_1/brightness 500
+    write /sys/class/leds/led:switch_2/brightness 255
+
+# Note: The default level is NOT set here (it would overwrite your choice on every boot).
+# If persist.vendor.torch.level does not exist, the CLI uses 3. To set it once: torch level N

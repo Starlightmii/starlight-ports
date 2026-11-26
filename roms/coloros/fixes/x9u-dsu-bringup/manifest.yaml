@@ -1,0 +1,174 @@
+fix_id: x9u-dsu-bringup
+name: "X9U ColorOS 17 DSU bring-up on sweetin"
+rom: coloros
+component: dsu
+severity: critical
+status: dsu-boot-verified-unstable
+version: v1.1
+date: "2026-10-30"
+reboot_required: false
+persistent_after_reboot: false
+
+symptom: >-
+  The X9U ColorOS 17 DSU did not reach Setup: a vendor WiFi overlay caused a
+  framework NPE, and a target GPU preload configuration made the display thread
+  wait for an absent QSPM AIDL service. After those were resolved, the DSU
+  booted but a forked init child aborted every ~5 seconds while starting
+  mi_ric_run, and vendor.atfwd restarted every ~5 seconds after SIGSYS.
+
+root_cause: >-
+  The stock sweet vendor WiFi overlay references a framework service missing
+  from the Android 17 system. The target system preloads four game-GPU profiles;
+  libgamegpu then calls getQspmhalAidl and waits for a QSPM AIDL service that
+  the sweet vendor does not expose. Separately, mi_ric.rc sets
+  seclabel u:r:mi_ric:s0, but the stock sweet SELinux policy has no mi_ric
+  domain, so setexeccon returns EINVAL and init's Service::RunService aborts the
+  forked child with SIGABRT. vendor.atfwd is blocked by seccomp on gettid and
+  receives SIGSYS.
+
+implementation: >-
+  Added and enabled a Starlight RRO for config_wifiChannelUtilizationOverlayConfig
+  in the DSU vendor image, removed sys_graphics_game_gpu_control_panel.json from
+  the DSU system image, used the Starlight GSIDFix path so the patched gsid is
+  present in the DSU system, and stopped mi_ric_run and vendor.atfwd at runtime
+  with setprop ctl.stop after boot. No reboot was performed for the runtime
+  mitigation.
+
+affected_files:
+  - path: /vendor/overlay/WifiChannelUtilizationOverlay-v2.apk
+    action: add Starlight RRO
+    source: artifacts/WifiChannelUtilizationOverlay-v2.apk
+    sha256: "ae708a69ff8c378d5eab74ccaa7ab01bd6f644f112488edd75c0ec03c92a6df1"
+    size_bytes: 3546
+  - path: /my_product/etc/extension/sys_graphics_game_gpu_control_panel.json
+    action: remove from X9U DSU system
+    backup: artifacts/sys_graphics_game_gpu_control_panel.json
+    sha256: "781fb718f95105407a6e05b017dee058059d75b84737769a1c80929eafc7a238"
+    size_bytes: 1749
+  - path: /system/bin/gsid
+    action: patched gsid present in the DSU system image
+    source: ../starlight-gsidfix-unencrypted-data/module/bin/gsid
+    sha256: "a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48"
+  - path: /vendor/bin/ATFWD-daemon
+    action: runtime service stop only; file not modified
+    note: vendor.atfwd receives SIGSYS on gettid and restarts every ~5 seconds
+
+affected_services:
+  - name: mi_ric_run
+    file: /vendor/etc/init/mi_ric.rc
+    definition: "service mi_ric_run /vendor/bin/MI_RIC -r"
+    seclabel: u:r:mi_ric:s0
+    action: "setprop ctl.stop mi_ric_run"
+    effect: "init.svc.mi_ric_run=stopped; no new init tombstone after 19:05:39"
+    persistent: false
+  - name: vendor.atfwd
+    file: /vendor/etc/init/hw/init.qcom.rc
+    action: "setprop ctl.stop vendor.atfwd"
+    effect: "init.svc.vendor.atfwd=stopped; SIGSYS restart loop stopped"
+    persistent: false
+  - name: traced
+    action: "setprop ctl.stop traced"
+    effect: "init.svc.traced=stopped at runtime"
+    persistent: false
+  - name: traced_probes
+    action: "setprop ctl.stop traced_probes"
+    effect: "init.svc.traced_probes=stopped at runtime"
+    persistent: false
+
+changes:
+  - description: "Build and enable the Starlight WiFi channel-utilization RRO."
+    command: "cp WifiChannelUtilizationOverlay-v2.apk /vendor/overlay/"
+    reversible: true
+  - description: "Remove the target GPU preload JSON from the DSU system image."
+    command: "rm /my_product/etc/extension/sys_graphics_game_gpu_control_panel.json"
+    reversible: true
+  - description: "Stop the crash-looping services and tracing daemons for the current boot."
+    command: "sh runtime-mitigation.sh"
+    reversible: true
+
+verification:
+  - "DSU boot completed; sys.boot_completed=1 and ro.gsid.image_running=1."
+  - "ColorOS Setup completed and a KernelSU root shell is available."
+  - "gsi_tool status: running / installed / disabled / [0] dsu; the disabled line is the consumed one-shot flag."
+  - "WiFi RRO is enabled at priority 32 and no WiFi channel-utilization NPE recurred."
+  - "The GPU preload JSON is absent; the pre-Setup QSPM display-thread wait did not recur."
+  - "mi_ric_run and vendor.atfwd report stopped after the runtime mitigation; no new init tombstone was observed after 19:05:39."
+  - "traced and traced_probes were stopped at runtime and added to runtime-mitigation.sh; persistence across reboot is untested."
+
+current_state: >-
+  The X9U DSU boots to a usable Setup-completed state on sweetin with KernelSU
+  root over Termux SSH. The system is unstable: DSU /data is 100% full with
+  about 0.6 MB (604 KiB) free; mi_ric_run, vendor.atfwd, traced, and
+  traced_probes are only stopped for the current boot; and com.qti.phone,
+  com.oplus.camera, and NFC fail. No reboot was performed after the successful
+  boot.
+
+known_issues:
+  - "mi_ric_run aborts in init Service::RunService because u:r:mi_ric:s0 is not in the stock sweet policy; it restarted after an earlier ctl.stop and was stopped again during collection."
+  - "vendor.atfwd receives SIGSYS on gettid and restarts every ~5 seconds."
+  - "traced/traced_probes restart loop was stopped at runtime; cause not isolated."
+  - "com.qti.phone: IllegalStateException: telephony service is null."
+  - "com.oplus.camera: NoClassDefFoundError: CameraAdapterUtils; SDK jars are in /my_product/product_overlay but the permission XML points at /product/framework."
+  - "com.android.nfc aborts in enableInternal (JNI fatal)."
+  - "Missing vendor services: perf2, cwb, ILocAidlGnss, and transmessage."
+  - "DSU /data has only ~0.6 MB (604 KiB) free; charge_logger logs ENOSPC; all captures must stream to the host."
+  - "SELinux is permissive; vendor policy is 30.0 against an Android 17 system."
+  - "The internal-problem dialog seen once before Setup is not fully explained; the init abort loop is a candidate but not confirmed."
+
+rollback:
+  - "Runtime: setprop ctl.start mi_ric_run; setprop ctl.start vendor.atfwd"
+  - "GSID: run fixes/starlight-gsidfix-unencrypted-data/module/rollback.sh"
+  - "Do not reboot without explicit user approval; the DSU one-shot is consumed."
+  - "Do not format /data or delete /data/gsi/dsu."
+
+artifacts:
+  - path: artifacts/WifiChannelUtilizationOverlay-v2.apk
+    status: boot-artifact
+    sha256: "ae708a69ff8c378d5eab74ccaa7ab01bd6f644f112488edd75c0ec03c92a6df1"
+  - path: artifacts/sys_graphics_game_gpu_control_panel.json
+    status: removed-config-backup
+    sha256: "781fb718f95105407a6e05b017dee058059d75b84737769a1c80929eafc7a238"
+  - path: runtime-mitigation.sh
+    status: runtime-script
+  - path: SHA256SUMS
+    status: artifact-checksums
+
+dsu:
+  system_gsi:
+    path: /data/gsi/dsu/dsu/system_gsi.img.0000
+    size_bytes: 7609503744
+    extents: 120
+    sha256: "ea37effc0153f6966bc01548e0bfa6b104db1bfba35b00df9ae50024f442b2f8"
+  vendor_gsi:
+    path: /data/gsi/dsu/dsu/vendor_gsi.img.0000
+    extents: 42
+    sha256: "ef7a7c7715df24125deb6526222ba46ce00b8bfb108c42fd62c48b448da7ea76"
+  lp_metadata:
+    path: /metadata/gsi/dsu/dsu/lp_metadata
+    size_bytes: 14800
+    sha256: "9f3542e16cd63a24eecf67c89454d6ff8512da6b63ece797d9440c6f361eae5a"
+  status: "running; installed; disabled (one-shot consumed); [0] dsu"
+  userdata: "/data 1.9 GB, ~0.6 MB (604 KiB) free; charge_logger ENOSPC"
+
+reports:
+  - logs/2026-10-30-x9u-dsu-boot-success.md
+  - logs/2026-10-30-x9u-abcde-collection.md
+  - ../starlight-gsidfix-unencrypted-data/reports/2026-10-29-starlight-gsidfix-dsu.md
+
+references:
+  - fixes/starlight-gsidfix-unencrypted-data/
+  - fixes/ims-radio-hidl/
+  - fixes/starlight-about-branding/
+  - docs/reports/2026-10-29-coloros17-sweet-v1-no-boot-log-analysis.md
+
+license: "GPL-2.0 for the GSID component; Starlight Ports documentation is provided as project material."
+
+credits:
+  upstream:
+    - "stelios333 — original gsid-fix-magisk"
+    - "Maga-King — Android 17 / HyperOS GSID adaptation"
+    - "AOSP and OPPO ColorOS — init, RRO, gsid, and platform interfaces"
+  starlight:
+    - "Starlight Ports — DSU bring-up, WiFi RRO, GPU diagnosis, runtime mitigation, verification, documentation"
+
+author: "Starlight Ports"

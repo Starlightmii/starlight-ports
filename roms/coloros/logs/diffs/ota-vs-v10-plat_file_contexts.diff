@@ -1,0 +1,29 @@
+--- full_ota/sys_all/system/etc/selinux/plat_file_contexts	1970-01-01 05:30:00.000000000 +0530
++++ live_diff/plat_file_contexts	2026-11-26 08:43:32.851924109 +0530
+@@ -763,13 +763,16 @@
+ /system/bin/newfs_msdos		u:object_r:fsck_exec:s0
+ /system/bin/mediaserverwrapper u:object_r:mediaserverwrapper_exec:s0
+ 
+-# p2604_ext_s
+-/dev/ion		u:object_r:ion_device:s0
+-/system/bin/oplus_hal_stubs		u:object_r:hal_oplus_port_exec:s0
+-/system/bin/cos_face_hal		u:object_r:hal_oplus_port_exec:s0
+-/system/bin/cos_post_boot\.sh		u:object_r:cos_post_boot_exec:s0
+-/system/bin/cos_early_data\.sh		u:object_r:cos_post_boot_exec:s0
+-/data/misc/oplus_hal(/.*)?		u:object_r:oplus_hal_data_file:s0
+-/system/etc/security/cos_attest\.xml		u:object_r:cos_keybox_file:s0
+-/data/misc/oplus_hal/keybox\.xml		u:object_r:cos_keybox_file:s0
+-# p2604_ext_e
++/(my_(engineering|version|product|company|preload|bigball|carrier|region|stock|heytap|manifest|custom|reserve)|special_preload)(/.*)?           u:object_r:system_file:s0
++/my_manifest/build.prop u:object_r:vendor_file:s0
++/(my_(engineering|version|product|company|preload|bigball|carrier|region|stock|heytap|custom|reserve)|special_preload)/overlay(/.*)?   u:object_r:vendor_overlay_file:s0
++/(my_(engineering|version|product|company|preload|bigball|carrier|region|stock|heytap|custom|reserve)|special_preload)/non_overlay/overlay(/.*)?   u:object_r:vendor_overlay_file:s0
++/(my_(engineering|version|product|company|preload|bigball|carrier|region|stock|heytap|custom|reserve)|special_preload|)/vendor_overlay/[0-9]+/.*   u:object_r:vendor_file:s0
++/(my_(engineering|version|product|company|preload|bigball|carrier|region|stock|heytap|custom|reserve)|special_preload)/vendor/etc(/.*)?    u:object_r:vendor_configs_file:s0
++/system/bin/kaorihelper u:object_r:system_file:s0
++/system/bin/kaorios-toolbox u:object_r:system_file:s0
++/system/etc/permissions/com.kousei.kaorios.xml u:object_r:system_file:s0
++/system/lib/libkaoripif.so u:object_r:system_file:s0
++/system/lib/libkaoripif_diagnostic.so u:object_r:system_file:s0
++/system/lib64/libkaoripif.so u:object_r:system_file:s0
++/system/lib64/libkaoripif_diagnostic.so u:object_r:system_file:s0

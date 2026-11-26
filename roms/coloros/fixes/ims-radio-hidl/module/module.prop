@@ -1,0 +1,7 @@
+id=sweetin_coloros17_ims_radio_hidl
+name=Sweetin ColorOS 17 IMS/VoLTE Fix
+version=v1.9.1
+versionCode=11
+author=starlight
+description=Unified IMS/radio fix for the ColorOS 17 port (sweetin): hybrid HOS4+ColorOS IMS APK, HIDL manager/base dexes, TelephonyBaseUtilsStub shim, patched libimsmedia_jni.so, and a double-patched libril-qc-hal-qmi.so (MT-SMS ATEL-gate NOP at 0x111330c + USSD ATEL-gate NOP at 0x1113198), plus persist.vendor.radio.mt_sms_ack kept empty so qcril sends WMS_SEND_ACK immediately. Binds the APK and IMS lib in the zygote mount namespace and the RIL lib in the init namespace after boot, with a 15 s watchdog that rebinds and restarts qcrild. v1.9.1 fixes zygote discovery (the zygotes rename /proc/pid/comm to main, so the old check matched nothing and stamped two PIDs into nsenter, silently dropping the APK bind and killing IMS after a reboot). It also refuses to bind when the device's stock ims.apk / libimsmedia_jni.so / libril-qc-hal-qmi.so md5 differs from the build this was patched against, so a different ColorOS build logs a clear SKIP instead of half-applying the fix. Verified 2026-11-10: VoLTE MO call (callDomain PS, setup 1.09 s), MT/ MO SMS sub-second with SEND_ACK, USSD/MMI response delivered (UNSOL_ON_USSD), LTE 404-60 RSRP -97 dBm level 4, no FATAL/ANR in logcat.
+banner=banner.png

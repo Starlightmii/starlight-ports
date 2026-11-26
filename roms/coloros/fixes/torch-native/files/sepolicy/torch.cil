@@ -1,0 +1,31 @@
+;; ===== SELinux policy for flashlight control (sweet / pm6150l) =====
+;; Add to the end of /vendor/etc/selinux/vendor_sepolicy.cil
+;; The property is NOT tagged here (your secilc does not have 'propertycon'):
+;; the vendor.torch.set -> torch_prop mapping goes in vendor_property_contexts (see instructions).
+
+;; --- Type for torch sysfs nodes ---
+(type sysfs_torch)
+(typeattributeset fs_type (sysfs_torch))
+(typeattributeset sysfs_type (sysfs_torch))
+(roletype object_r sysfs_torch)
+
+;; Label the REAL nodes (sysfs: path without /sys). These are the targets of the symlinks /sys/class/leds/*
+(genfscon sysfs "/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm6150l@5:qcom,leds@d300/leds/led:torch_0/brightness" (u object_r sysfs_torch ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm6150l@5:qcom,leds@d300/leds/led:torch_1/brightness" (u object_r sysfs_torch ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm6150l@5:qcom,leds@d300/leds/led:switch_2/brightness" (u object_r sysfs_torch ((s0) (s0))))
+
+;; init / vendor_init execute the 'write' commands from init.target.rc -> those nodes should be able to write
+(allow vendor_init sysfs_torch (file (open read write getattr)))
+(allow init sysfs_torch (file (open read write getattr)))
+
+;; --- Type of control property vendor.torch.set ---
+(type torch_prop)
+(typeattributeset property_type (torch_prop))
+(roletype object_r torch_prop)
+
+;; Who can set the property (the trigger)
+(allow init torch_prop (property_service (set)))
+(allow vendor_init torch_prop (property_service (set)))
+(allow shell torch_prop (property_service (set)))
+(allow untrusted_app torch_prop (property_service (set)))
+(allow platform_app torch_prop (property_service (set)))

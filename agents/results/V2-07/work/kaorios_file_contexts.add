@@ -1,0 +1,11 @@
+/system/system/priv-app/KaoriosToolbox u:object_r:system_file:s0
+/system/system/priv-app/KaoriosToolbox/KaoriosToolbox\.apk u:object_r:system_file:s0
+/system/system/etc/permissions/com.kousei.kaorios\.xml u:object_r:system_file:s0
+/system/system/bin/kaorihelper u:object_r:system_file:s0
+/system/system/bin/kaorios-toolbox u:object_r:system_file:s0
+/system/system/bin/starlight-kaorios\.sh u:object_r:system_file:s0
+/system/system/etc/init/starlight-kaorios\.rc u:object_r:system_file:s0
+/system/system/lib/libkaoripif\.so u:object_r:system_file:s0
+/system/system/lib/libkaoripif_diagnostic\.so u:object_r:system_file:s0
+/system/system/lib64/libkaoripif\.so u:object_r:system_file:s0
+/system/system/lib64/libkaoripif_diagnostic\.so u:object_r:system_file:s0

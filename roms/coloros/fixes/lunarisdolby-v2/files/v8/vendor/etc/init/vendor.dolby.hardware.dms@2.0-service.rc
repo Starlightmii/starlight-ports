@@ -1,0 +1,4 @@
+# Service definition moved to dms-hal-2-0.rc (V4 fix #2) so init starts it after
+# boot completes; keeps the /data/vendor/dolby directory creation here.
+on post-fs-data
+    mkdir /data/vendor/dolby 0770 media media

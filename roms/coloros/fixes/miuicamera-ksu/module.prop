@@ -1,0 +1,6 @@
+id=miuicamera_sweet
+name=MiuiCamera Sweet (ColorOS 17)
+version=v4.5.003000.2-axion-r1
+versionCode=450030002
+author=starlight (APK: AxionOS 2.9 sweet)
+description=Priv-app install of the AxionOS 2.9 sweet MiuiCamera for ColorOS 17 (sweetin), with its privapp-permissions and hidden-API allowlists. Secondary KSU path; the image bake-in (bake-in.sh) is primary. Requires the sweet identity props recorded in manifest.yaml before the app first starts.

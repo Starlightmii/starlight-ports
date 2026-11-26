@@ -1,0 +1,44 @@
+id: cts-role-fix
+component: circle-to-search / assistant-role
+status: staged — tree apply blocked in DSU (host /data not mounted)
+version: v1
+target_package: com.google.android.googlequicksearchbox
+summary: >-
+  Grant android.app.role.ASSISTANT to Velvet (com.google.android.googlequicksearchbox)
+  at sys.boot_completed=1 from the existing starlight-cts vendor service, and
+  keep the assist_screenshot_enabled / assist_structure_enabled writes. Without
+  a role holder, Settings.Secure.assistant stays null and CTS GatewayActivity
+  has no target. Verified live on the V4 DSU: add-role-holder succeeds without
+  bypassing qualification, get-role-holders shows Velvet, secure assistant
+  becomes .../GsaVoiceInteractionService, and ContextualSearchServiceEntrypoint
+  opens GatewayActivity with no "com.coloros.assistantscreen not found" error.
+files:
+  - path: /data/DNA/DNA_V2_FINAL/vendor/bin/starlight-cts.sh
+    mode: "0755"
+    owner: root:root
+    selinux: u:object_r:vendor_qti_init_shell_exec:s0
+    change: grant ASSISTANT role before the marker check; set flags after grant
+  - path: /data/DNA/DNA_V2_FINAL/vendor/etc/init/starlight-cts.rc
+    mode: "0644"
+    owner: root:root
+    selinux: u:object_r:vendor_configs_file:s0
+    change: comment only (service definition unchanged)
+role_commands:
+  - cmd role get-role-holders --user 0 android.app.role.ASSISTANT
+  - cmd role add-role-holder --user 0 android.app.role.ASSISTANT com.google.android.googlequicksearchbox
+apply:
+  on_device: "sh /data/local/tmp/cts-role-fix/apply.sh"
+  backup: /data/DNA/v2_work/cts-fix-v4-backup-2026-11-04
+verification:
+  - "cmd role get-role-holders --user 0 android.app.role.ASSISTANT -> com.google.android.googlequicksearchbox"
+  - "settings get secure assistant -> com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService"
+  - "am start -n com.google.android.googlequicksearchbox/com.google.android.apps.search.omnient.host.contextualsearch.ContextualSearchServiceEntrypoint -> GatewayActivity opens"
+caveats:
+  - "SELinux is Permissive on V4 (androidboot.selinux=permissive). If it is made
+     Enforcing, confirm the init-domain service may call the role service; add a
+     targeted allow rule if denied."
+  - "The V4 DSU used a separate userdata image, so /data/DNA was not reachable
+     during the live test; apply.sh must run when the base OS is booted."
+  - "Open: GSA zeroed assist_screenshot_enabled/assist_structure_enabled twice
+     (after the role change and later in the boot). The script writes them after
+     the role grant to reduce the race; if it recurs, add a delayed re-assert."

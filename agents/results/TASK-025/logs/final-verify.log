@@ -1,0 +1,67 @@
+### system
+tree entries: 4504 | fs_config known: 4506 | contexts known: 4512
+MISSING in fs_config : 0
+MISSING in contexts  : 1
+   + /system/system/bin/[ u:object_r:system_file:s0
+STALE fs_config entries: 0  STALE context entries: 7
+dry run: re-run with --apply to append (review labels first: APEX/HAL/init files may need specific labels)
+### system_ext
+tree entries: 4001 | fs_config known: 4003 | contexts known: 4004
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 1
+### product
+tree entries: 307 | fs_config known: 309 | contexts known: 311
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 2
+### vendor
+tree entries: 3616 | fs_config known: 3618 | contexts known: 3623
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 5
+### odm
+tree entries: 125 | fs_config known: 127 | contexts known: 128
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 1
+### my_product
+tree entries: 4336 | fs_config known: 4337 | contexts known: 4338
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0
+### my_stock
+tree entries: 971 | fs_config known: 972 | contexts known: 973
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0
+### my_region
+tree entries: 1814 | fs_config known: 1815 | contexts known: 1816
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0
+### my_manifest
+tree entries: 21 | fs_config known: 22 | contexts known: 23
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0
+### my_engineering
+tree entries: 21 | fs_config known: 22 | contexts known: 23
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0
+### my_carrier
+tree entries: 16 | fs_config known: 17 | contexts known: 18
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0
+### my_bigball
+tree entries: 6 | fs_config known: 7 | contexts known: 8
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0
+### my_heytap
+tree entries: 6 | fs_config known: 7 | contexts known: 8
+MISSING in fs_config : 0
+MISSING in contexts  : 0
+STALE fs_config entries: 0  STALE context entries: 0

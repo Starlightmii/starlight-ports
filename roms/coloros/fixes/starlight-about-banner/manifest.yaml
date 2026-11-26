@@ -1,0 +1,70 @@
+id: starlight-about-banner
+path: fixes/starlight-about-banner
+component: settings-about
+status: tree-applied-pending-boot
+version: v1.0
+summary: >-
+  Restore the COS17 About-device banner card (Starlight artwork + video last
+  frame) that the V4 about-github-link RRO replaced with a single GitHub row.
+  The banner keeps the stock AboutDeviceOtaUpdatePreference on a private key so
+  OtaUpdateController cannot remove it when com.oplus.ota is debloated, and a
+  baked accessibility helper turns the "developer: starlight ⭐" pill into a
+  https://github.com/starlightmii link. Also carries the vendor density
+  consistency patch (early_boot.sh 480 -> 440) and re-asserts the centred
+  screen-hole prop used by the status-bar corner padding.
+overlay:
+  package: com.starlight.overlay.settingsabout
+  apk: system_ext/overlay/StarlightAboutOverlay.apk
+  source_sha256: 44cacff57b083840a85329506492ddac55003b0e54cc97c8138a070dee2224c2
+  bytes: 934662
+  signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+  resources:
+    - xml/device_info (35 keys, stock parity; banner key starlight_about_banner)
+    - string/about_phone_already_last_version
+    - drawable/about_device_top_bg_normal
+    - drawable/about_device_top_video_last_frame_17
+    - drawable/about_device_top_video_placeholder_17
+    - drawable/brand_logo
+helper:
+  package: com.starlight.aboutlink
+  apk: system_ext/priv-app/StarlightAboutLink/StarlightAboutLink.apk
+  source_sha256: 9177eace2935691b92ad9789f7c07e6e56763f9f0cd0563845f10c7692accfd3
+  version_code: 3
+  apk_bytes: 12767
+  signer: "CN=Starlight, OU=Starlight Ports, O=Starlight, L=Unknown, ST=Unknown, C=US"
+  permissions:
+    - android.permission.WRITE_SECURE_SETTINGS (privapp whitelist)
+    - android.permission.RECEIVE_BOOT_COMPLETED
+  behavior: case-insensitive "developer" + "starlight" button match; BOOT_COMPLETED self-enable
+config:
+  - "system_ext/overlay/StarlightAboutOverlay.apk 0 0 0644"
+  - "/system_ext/overlay/StarlightAboutOverlay.apk u:object_r:vendor_overlay_file:s0"
+  - "system_ext/priv-app/StarlightAboutLink/StarlightAboutLink.apk 0 0 0644"
+  - "/system_ext/priv-app/StarlightAboutLink/StarlightAboutLink.apk u:object_r:system_file:s0"
+  - "system_ext/etc/permissions/privapp-permissions-com.starlight.aboutlink.xml 0 0 0644"
+  - "/system_ext/etc/permissions/privapp-permissions-com.starlight.aboutlink.xml u:object_r:system_file:s0"
+tree_patches:
+  - file: system/my_product/build.prop
+    change: "ro.oplus.display.screenhole.positon=507,40:573,123 (keep misspelled key)"
+  - file: vendor/bin/init.qcom.early_boot.sh
+    change: "fb_width >= 1080 branch: setprop vendor.display.lcd_density 440 (was 480); other 480 branches untouched"
+target_apk:
+  path: system_ext/priv-app/Settings/Settings.apk
+  md5: ae1083f97f21bb31ece13aaf95f06c3a
+  edited: false
+verification:
+  - "aapt2 link rc=0; zipalign -c -p 4 rc=0; apksigner verify rc=0"
+  - "device idmap2 create --ignore-overlayable -> 6 mappings incl. 0x7f1800d4 -> 0x7e030000 (xml/device_info), 0x7f15006b -> 0x7e020000 (string)"
+  - "stock vs overlay device_info keys: 35 vs 35, only key_ota_update -> starlight_about_banner"
+  - "helper badging: versionCode=3, WRITE_SECURE_SETTINGS + RECEIVE_BOOT_COMPLETED, signed with the same key as the V2 helper"
+  - "fake-tree apply: screenhole 679 -> 507; early_boot 1080 branch 480 -> 440, other 480 (product case) untouched"
+  - "tree apply 2026-11-04: overlay 44cacff5.. in V2_FINAL/system_ext/overlay (pack source) and V3 stub; helper+privapp XML installed; V2 system_ext config entries added; device idmap2 create rc=0 -> 6 mappings"
+  - "density 2026-11-04: V2_FINAL/vendor/build.prop now has vendor.display.lcd_density=440; early_boot 1080 branch 480 -> 440; only the unrelated product-case 480 at line 227 remains"
+log: logs/2026-11-04-about-screen-fixes.md
+applied_log: logs/2026-11-04-v5-task5-about-density-applied.md
+pending: >-
+  Trees applied 2026-11-04. Next: repack system.img, system_ext.img (V2_FINAL
+  source) and vendor.img (density patch), sideload, boot, then run
+  scripts/verify-on-device.sh for the visual/click/density checks. No
+  reboot/flash performed.
+backup: /data/DNA/v2_work/v5-fix-backups-2026-11-04/about/

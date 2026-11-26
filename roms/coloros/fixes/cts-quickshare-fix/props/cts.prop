@@ -1,0 +1,17 @@
+# Starlight CTS release profile (ColorOS 17 / sweetin)
+# Merge into system/build.prop (and the duplicate vendor/build.prop blocks).
+# Verified against AOSP main CTS:
+#   BuildHostTests#testIsSecureUserBuild  -> ro.build.type/ro.debuggable/ro.secure
+#   BuildTest#testBuildFields             -> Build.SKU (ro.boot.hardware.sku)
+# ro.board.api_level is for VINTF, not CTS; vendor reports API 30 / VNDK 30.
+ro.build.type=user
+ro.debuggable=0
+ro.secure=1
+ro.adb.secure=1
+ro.boot.hardware.sku=pro
+ro.board.api_level=30
+# Metadata encryption: /vendor/etc/fstab.default mounts /data with
+# metadata_encryption=aes-256-xts:wrappedkey_v0 + keydirectory=/metadata/...
+# Required by hostsidetests MetadataEncryptionTest (first API 30 > 29).
+# Do not ship on the eMMC fstab variant (fstab.emmc has no metadata encryption).
+ro.crypto.metadata.enabled=true

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- InstallerX Revived is a non-platform-signed system app that needs the
+     hidden package-installer APIs. Added by Starlight Ports. -->
+<config>
+    <hidden-api-whitelisted-app package="com.rosan.installer.x.revived" />
+</config>

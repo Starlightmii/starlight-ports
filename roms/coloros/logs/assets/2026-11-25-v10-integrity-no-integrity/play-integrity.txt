@@ -1,0 +1,8 @@
+# Play Integrity — user-reported result
+Date: 2026-11-25
+Result: NO_INTEGRITY (not BASIC)
+BASIC: fail
+DEVICE: fail
+STRONG: fail
+Source: user check in Play Store developer options
+PhonePe: user-confirmed working

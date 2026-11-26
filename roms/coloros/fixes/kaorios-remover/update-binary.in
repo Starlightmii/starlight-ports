@@ -1,0 +1,72 @@
+#!/sbin/sh
+# =============================================================================
+# Starlight Kaorios Remover v1.0 — recovery installer
+#
+# Flash this ZIP in any recovery (OrangeFox / TWRP). It removes the Kaorios
+# Toolbox integrity module, its self-mounted /system overlay, the
+# KaoriosToolbox priv-app, the native PIF libraries, the Kaorios Patcher app
+# and all leftover zips/logs.
+#
+# The cleanup logic is embedded below, so no unzip is required on the device.
+# =============================================================================
+
+umask 022
+
+# ui_print: use the recovery's if it exists as a command, otherwise fall back
+# to plain echo so the output still shows in the recovery log.
+if ! type ui_print >/dev/null 2>&1; then
+    ui_print() { echo "$1"; }
+fi
+
+say() { ui_print "$1"; }
+
+# Path of the zip being installed (so the cleanup never deletes itself).
+ZIPFILE="$3"
+if [ -z "$ZIPFILE" ] || [ ! -f "$ZIPFILE" ]; then
+    for z in /tmp/*.zip /sdcard/Download/*.zip /storage/emulated/0/Download/*.zip; do
+        if [ -f "$z" ]; then ZIPFILE="$z"; break; fi
+    done
+fi
+export ZIPFILE
+
+say ""
+say "==========================================="
+say " Starlight Kaorios Remover v1.0"
+say "==========================================="
+say ""
+
+WORK=/tmp/kaorios_cleanup
+rm -rf "$WORK" 2>/dev/null
+mkdir -p "$WORK" 2>/dev/null
+
+cat > "$WORK/cleanup.sh" <<'STELLIGHT_KAORIOS_CLEANUP_EOF'
+@PAYLOAD@
+STELLIGHT_KAORIOS_CLEANUP_EOF
+
+chmod 0755 "$WORK/cleanup.sh" 2>/dev/null
+
+say "Running cleanup..."
+say ""
+
+if [ -f "$WORK/cleanup.sh" ]; then
+    sh "$WORK/cleanup.sh" > "$WORK/out.txt" 2>&1
+    RC=$?
+    while IFS= read -r line; do
+        say "$line"
+    done < "$WORK/out.txt"
+else
+    say "!! could not stage cleanup script"
+    RC=1
+fi
+
+rm -rf "$WORK" 2>/dev/null
+
+say ""
+if [ "$RC" = "0" ]; then
+    say ">> Kaorios removal finished. Reboot into your system."
+else
+    say ">> Removal finished with warnings - check the log above."
+fi
+say ""
+
+exit 0

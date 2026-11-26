@@ -1,0 +1,25 @@
+Device: PLQ110
+SDK: Android 17 (37)
+UserSelection(userSelectedUserdata=2147483648, userSelectedImageSize=-1, selectedFileUri=content://com.android.providers.media.documents/document/document%3A984, selectedFileName=ColorOS17-X9U-DSU-test.zip)
+DsuPackage(uri=content://com.android.providers.media.documents/document/document%3A984, type=DSU_PACKAGE)
+InstallationPreferences(isUnmountSdCard=false, useBuiltinInstaller=false, preserveUserdata=false)
+operationMode: ROOT
+Package: yangfentuozi.dsusideloaderplus
+Version: 1.0.0 - 228 (release})
+checkDynamicPartitions: true
+checkUnavaiableStorage: false
+checkReadLogsPermission: true
+allocPercentage: 0.4
+hasAvailableStorage: false
+maximumAllowedForAllocation: 16
+
+--------- beginning of main
+D/DynamicSystemInstallationService: onStartCommand(): action=android.os.image.action.NOTIFY_IF_IN_USE
+--------- beginning of system
+I/DynamicSystemService: isInstalled(): false
+D/DynamicSystemInstallationService: onStartCommand(): action=android.os.image.action.START_INSTALL
+E/gsid    : Failed to destroy DSU metadata encryption key.
+E/gsid    : Could not removeGsi: 
+E/gsid    : Failed to destroy DSU metadata encryption key.
+E/gsid    : Could not removeGsi: 
+D/DynamicSystemInstallationService: status: NOT_STARTED, cause: ERROR_INVALID_URL, detail: com.android.dynsystem.InstallationAsyncTask$UnsupportedFormatException: Unsupported file format: content://com.android.providers.media.documents/document/document%3A984

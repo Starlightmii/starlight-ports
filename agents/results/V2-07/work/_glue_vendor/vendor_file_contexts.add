@@ -1,0 +1,13 @@
+/vendor/etc/init/dms-hal-2-0\.rc u:object_r:vendor_configs_file:s0
+/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service\.rc u:object_r:vendor_configs_file:s0
+/vendor/etc/vintf/manifest/manifest_vendor.dolby.hardware.dms\.xml u:object_r:vendor_configs_file:s0
+/vendor/etc/media_codecs_dolby_audio\.xml u:object_r:vendor_configs_file:s0
+/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service u:object_r:hal_audio_default_exec:s0
+/vendor/lib/libstagefrightdolby\.so u:object_r:vendor_file:s0
+/vendor/lib/vendor.dolby.hardware.dms@2.0\.so u:object_r:vendor_file:s0
+/vendor/lib64/libstagefrightdolby\.so u:object_r:vendor_file:s0
+/vendor/lib64/vendor.dolby.hardware.dms@2.0\.so u:object_r:vendor_file:s0
+/vendor/lib64/vendor.dolby.hardware.dms@2.0-impl\.so u:object_r:vendor_file:s0
+/vendor/etc/dolby(/.*)? u:object_r:vendor_configs_file:s0
+/vendor/bin/starlight-aod\.sh u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/etc/init/starlight-aod\.rc u:object_r:vendor_configs_file:s0

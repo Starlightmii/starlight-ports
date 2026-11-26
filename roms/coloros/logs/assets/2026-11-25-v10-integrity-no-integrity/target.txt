@@ -1,0 +1,10 @@
+android.autoinstalls.config.Xiaomi.qssi
+com.android.vending!
+com.google.android.gms!
+com.google.android.gsf!
+com.oneplus.backuprestore
+com.oplus.riderMode
+com.resukisu.resukisu
+net.oneplus.forums
+net.oneplus.widget
+com.phonepe.app!

@@ -1,0 +1,19 @@
+# build prop start
+ro.oplus.image.my_region.type=IN_all
+persist.sys.timezone=Asia/Kolkata
+persist.sys.oplus.region=IN
+ro.oplus.image.my_region.date=2026-09-23 11:02:12
+ro.oplus.image.my_region.date.utc=1790132532
+ro.oplus.pipeline.region=IN
+ro.vendor.oplus.regionmark=IN
+ro.vendor.oplus.modemdump_enable=1
+ro.vendor.oplus.radio.carrier_detect_mode=1
+persist.sys.oplus.radio.default_sa=true
+ro.oplus.ltw.domestic=false
+ro.oplus.bpf.region.support=1
+persist.sys.ocloud.newurl=https://ostorage-ocloud-cn.allawntech.com
+ro.oplus.server_url_1=https://newds-api-cn-01.allawntech.com/autotime/dateandtime.xml?number=
+ro.oplus.server_url_2=https://newds-api-cn-02.allawntech.com/autotime/dateandtime.xml?number=
+persist.sys.ocloud.encode.alg=RSA/ECB/PKCS1Padding
+remote_provisioning.hostname=crypto-proxy-cn.allawntech.com
+ro.oplus.image.my_region.version=17.0.0371.2026092310564839890583.fd7cebe7

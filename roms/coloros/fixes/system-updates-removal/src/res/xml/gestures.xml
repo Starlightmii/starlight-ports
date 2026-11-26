@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static-RRO replacement for com.android.settings:xml/gestures.
+     Removes the screen-off gesture rows (fingerprint swipe, double-tap power,
+     double-twist, tap screen, prevent-ringing). System navigation, one-handed
+     and power-menu rows are kept untouched.
+
+     gesture_double_tap_screen_input_summary and gesture_pick_up_input_summary
+     MUST keep their nodes and settings:controller: GestureSettings.onAttach()
+     calls use(PickupGesturePreferenceController.class).setConfig(...) and
+     use(DoubleTapScreenPreferenceController.class).setConfig(...); DashboardFragment
+     .use() returns null for an unregistered controller, which would NPE. They are
+     hidden with isPreferenceVisible=false + searchable=false instead (both are
+     already unsupported on this device: config_dozePickupSensorEnabled uses
+     config_dozePulsePickup=false, doubleTapSensorAvailable uses an empty
+     config_dozeDoubleTapSensorType). -->
+<PreferenceScreen android:title="@com.android.settings:string/gesture_preference_title" android:key="gesture_settings_screen"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+    <Preference android:title="@com.android.settings:string/system_navigation_title" android:key="gesture_system_navigation_input_summary" android:fragment="com.android.settings.gestures.SystemNavigationGestureSettings" settings:controller="com.android.settings.gestures.SystemNavigationPreferenceController" settings:keywords="@com.android.settings:string/keywords_system_navigation" />
+    <Preference android:title="@com.android.settings:string/one_handed_title" android:key="gesture_one_handed" android:fragment="com.android.settings.gestures.OneHandedSettings" settings:controller="com.android.settings.gestures.OneHandedEnablePreferenceController" />
+    <Preference android:title="@com.android.settings:string/ambient_display_title" android:key="gesture_double_tap_screen_input_summary" android:fragment="com.android.settings.gestures.DoubleTapScreenSettings" settings:controller="com.android.settings.gestures.DoubleTapScreenPreferenceController" settings:searchable="false" settings:isPreferenceVisible="false" />
+    <Preference android:title="@com.android.settings:string/ambient_display_pickup_title" android:key="gesture_pick_up_input_summary" android:fragment="com.android.settings.gestures.PickupGestureSettings" settings:controller="com.android.settings.gestures.PickupGesturePreferenceController" settings:searchable="false" settings:isPreferenceVisible="false" />
+    <Preference android:title="@com.android.settings:string/power_menu_setting_name" android:key="gesture_power_menu_summary" android:fragment="com.android.settings.gestures.PowerMenuSettings" settings:controller="com.android.settings.gestures.PowerMenuPreferenceController" />
+</PreferenceScreen>

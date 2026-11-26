@@ -1,0 +1,135 @@
+fix_id: fixvideos
+name: "FixVideos — disable legacy OMX qcom video decoders so Telegram/Instagram/X video falls back to the working software path"
+rom: coloros
+component: media-codecs
+severity: high
+status: applied-to-v2-tree
+registration_status: applied
+version: "FixVideos_X_Tg_Ig (HOS4 port patch by MaxMaxim59)"
+date: "2026-11-02"
+updated: "2026-11-02"
+
+symptom: >-
+  Video playback in Media3/ExoPlayer-based apps (Telegram, Instagram, X) fails
+  on the port: the app selects the legacy OMX.qcom hardware decoder, decoder
+  init fails or renders corrupt/frozen frames while audio continues.
+  Video also fails in the stock player for the same reason.
+
+root_cause: >-
+  The v2 tree carries the sweet MIUI 14 / Android 13 vendor media stack, while
+  the system side is ColorOS 17. The vendor codec XMLs still advertise the
+  legacy OMX qcom hardware decoders (OMX.qcom.video.decoder.avc/.secure,
+  mpeg2.secure, vp9.secure, hevc.secure). The framework enumerates those first,
+  but the OMX component session is not compatible with the newer system media
+  codec service in this port, so MediaCodec init fails or produces broken
+  output. No c2.qti hardware decoder is declared in these XMLs, so the only
+  valid decoder left after removing the OMX qcom entries is the software
+  OMX.google.* path included from media_codecs_google_video.xml.
+  NOTE: this is the same trade-off the donor patch makes; it deliberately
+  disables the secure OMX variants too. DRM/secure playback is not a TASK-011
+  acceptance item and was already unreliable on this port.
+
+source:
+  zip: "My Collected data/FixVideos_X_Tg_Ig.zip"
+  sha256: 0cd7529d63fc33b333d4f26dc5324cee4fd0a8f8ee44285979eacd4d2f4cd009
+  bytes: 164081
+  updater_title: "DRM & HotSpot Patch Fix HOS 4 Beta 1 (MaxMaxim59)"
+  updater_behaviour: >-
+    updater-script mounts system/system_ext/vendor/product, extracts the
+    vendor/ tree, removes dalvik/package caches, unmounts. No build.prop props
+    are set by the script (the zip also contains vendor/build.prop, which was
+    intentionally NOT applied — goal.md Q6/TASK-011 says patch codec XMLs only).
+
+what_changes:
+  mechanism: "Comment out selected <MediaCodec> blocks; no new XML elements, no prop changes."
+  codecs_disabled:
+    - OMX.qcom.video.decoder.avc
+    - OMX.qcom.video.decoder.avc.secure
+    - OMX.qcom.video.decoder.mpeg2.secure
+    - OMX.qcom.video.decoder.vp9.secure
+    - OMX.qcom.video.decoder.hevc.secure
+  files: 8  # only the files that actually differ from the tree
+  unchanged_zip_files: 11  # google/dolby/vendor_audio/performance/vendor_v2 identical to tree
+
+installs:
+  - path: vendor/etc/media_codecs.xml
+    bytes_before: 22236
+    bytes_after: 22281
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: 31ae2072aba8b9cb07ec5ab43bb3568eb6f97c372e513bb358362d2dcc87e3b5
+  - path: vendor/etc/media_codecs_vendor.xml
+    bytes_before: 21096
+    bytes_after: 21141
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: 774cabf1191a410428e14d2450d2916272786f418f7b1b9b995b42db07aa2d67
+  - path: vendor/etc/media_codecs_v1.xml
+    bytes_before: 20110
+    bytes_after: 20155
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: 625571b41bed41f3203e7db80122890da50745cfdec0d1e19f9f039eb42249af
+  - path: vendor/etc/media_codecs_v2.xml
+    bytes_before: 19586
+    bytes_after: 19631
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: 5e003ece2f7c6948493c0187d4a7ce8e26c71e6df101e934b34297edb213671c
+  - path: vendor/etc/media_codecs_system_default.xml
+    bytes_before: 24315
+    bytes_after: 24360
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: cb93fe25d2318007a82833e787e0166539951d7dafcb5c7899c247c3b4606461
+  - path: vendor/etc/media_codecs_performance_v1.xml
+    bytes_before: 12797
+    bytes_after: 12806
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: 45ef7a29aba35ab9a29322eb741a914c06b7511dab53c6d08b7093980c0cf2d6
+  - path: vendor/etc/media_codecs_performance_v2.xml
+    bytes_before: 12970
+    bytes_after: 12979
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: 7a2fb1b0b5cf626f672ce97527db2b3e1d08b48d3f84a201c452abc564ec4bcc
+  - path: vendor/etc/media_codecs_vendor_v1.xml
+    bytes_before: 24778
+    bytes_after: 24823
+    mode: "0644"
+    uid_gid: "0:0"
+    target_selinux: "u:object_r:vendor_configs_file:s0"
+    sha256_after: fd793b66c517094ad43df9f580d5593ba48cf48a1d7dfb27e89286a48761fd7f
+
+config_changes:
+  - file: config/vendor_fs_config
+    action: none-needed
+    note: "all 8 paths already present exactly once as 'vendor/etc/<name> 0 0 0644'"
+  - file: config/vendor_file_contexts
+    action: none-needed
+    note: "all 8 paths already present exactly once as vendor_configs_file"
+
+backup:
+  device: /data/DNA/v2_work/fixvideos-backup-2026-11-02/vendor/etc/
+  repo: roms/coloros/fixes/fixvideos/backup/
+  contents: 8 original XMLs + SHA256SUMS
+
+verification:
+  - "xmllint --noout on all 8 replacement files and on the 8 files pulled back from the tree: OK"
+  - "grep '^[[:space:]]*<MediaCodec name=\"OMX.qcom.video.decoder.avc\"' = 0 active in every patched primary XML; 1 commented block each"
+  - "0 active .avc.secure/.mpeg2.secure/.vp9.secure/.hevc.secure declarations in all 5 primary XMLs"
+  - "device sha256 == zip sha256 for all 8 files"
+  - "ls -laZ: 0644 root:root, u:object_r:vendor_configs_file:s0 on all 8 files"
+  - "software fallback intact: OMX.google.h264.decoder + Include media_codecs_google_video.xml"
+  - "config coverage: 8/8 paths exactly 1x vendor_fs_config + 1x vendor_file_contexts; no edits"
+  - "du -sk /data/DNA/DNA_V2_FINAL = 10370778 KiB (unchanged); uptime 147437 s, no reboot"
+
+rollback: revert.sh

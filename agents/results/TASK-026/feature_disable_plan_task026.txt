@@ -1,0 +1,16 @@
+# feature_disable_plan_task026.txt -- exact feature names disabled for sweet (TASK-026)
+# One anchored regex per line, matched against <feature name="..."> (scripts/xml_feature_toggle.py).
+# Names verified against the v2 tree /data/DNA/DNA_V2_FINAL on 2026-11-01.
+^oppo\.hardware\.fingerprint\.optical\.support$
+^oppo\.common\.support\.curved\.display$
+^oplus\.software\.vibrator_qcom_lmvibrator$
+^oplus\.software\.vibrator_lmvibrator$
+^oplus\.hardware\.vibrator_xlinear_type$
+^oplus\.software\.display\.resolution_switch_support$
+^oplus\.software\.app_resolution_switch$
+^oplus\.software\.display\.dolby_vision_support$
+^oplus\.software\.display\.adfr$
+^oplus\.software\.display\.adfr_v32_lp$
+^oplus\.software\.display\.refreshrate_default_smart$
+^oplus\.software\.display\.multi_device_decrease_refresh_rate$
+^oplus\.software\.radio\.support_5g$

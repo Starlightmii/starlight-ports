@@ -1,0 +1,3 @@
+# PhonePe live check — 2026-11-25T18:16:08Z
+14729
+  mCurrentFocus=Window{456df3d u0 com.android.settings/com.oplus.settings.OplusSettingsActivity$DeviceInfoSettingsActivity}

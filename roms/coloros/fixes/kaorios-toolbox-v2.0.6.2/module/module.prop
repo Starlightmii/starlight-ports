@@ -1,0 +1,6 @@
+id=starlight_kaorios_integrity
+name=Starlight Integrity (Kaorios Toolbox v2.0.6.2)
+version=v2.0.6.2-starlight
+versionCode=2062
+author=Starlight Ports / Kaorios Toolbox
+description=Kaorios Toolbox 2.0.6.2 for Starlight ColorOS 17 (sweetin). Framework+services caller hooks (mode 3: hooks + Android 17 Build-field spoof), upstream 2.0.6.2 payload classes.dex, native PIF library, Toolbox priv-app and early boot-property spoofing. Self-mounts the /system overlay because KernelSU Next on this device has no metamodule support.

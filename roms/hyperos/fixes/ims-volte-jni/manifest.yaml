@@ -1,0 +1,77 @@
+fix_id: ims-volte-jni
+name: "IMS/VoLTE: patch stale JNI class names in libimsmedia_jni.so (HyperOS 4 port)"
+rom: hyperos
+component: ims
+severity: critical
+status: archived-verified
+version: v1.2
+date: "2026-09-09"
+
+symptom: >-
+  org.codeaurora.ims crashes during JNI_OnLoad with UnsatisfiedLinkError:
+  JNI_ERR because libimsmedia_jni.so looks up the legacy classes
+  com.qualcomm.ims.vt.ImsVtRequestJni and ImsVtCallBackJni, while the shipped
+  HyperOS 4 ims.apk exposes ImsMedia. IMS never registers, VoLTE and incoming
+  calls fail, and the process relaunches in a loop.
+
+root_cause: >-
+  The HyperOS 4 sweetin port pairs a current ims.apk with an older
+  libimsmedia_jni.so. Nine string references in the ELF .rodata section still
+  use the legacy JNI class names. JNI_OnLoad fails before any SIM or carrier
+  code runs.
+
+fix: >-
+  Replace every legacy JNI class-name string with the current ImsMedia name,
+  using exact-length, NUL-padded edits so no ELF offsets shift. The patched
+  library is otherwise unchanged. The module overlays the lib with a Magic
+  Mount and includes a post-fs-data bind fallback for setups where Magic Mount
+  is suppressed.
+
+verification:
+  - "The patcher asserts the expected bytes at every offset and verifies the output length."
+  - "All 26 RegisterNatives signatures in the patched library were cross-checked against the 29 native declarations in the shipped APK; zero mismatches."
+  - "On the HyperOS 4 sweetin port, IMS process uptime exceeded 3 hours (previously dying about every 2 seconds)."
+  - "IMS PDN connected with MMTEL capability; VoLTE HD icon appeared; incoming calls and SMS were restored on Vi India."
+  - "Recovery installer writes the same patched lib to /system_ext, backs up .orig, and verifies the md5."
+
+artifacts:
+  - path: Sweetin-IMS-VoLTE-Fix-v1.2.zip
+    status: archived-final
+    sha256: b4f4e2b8cd23cab1a92385ea353d023bcf4e622b8774372277d2c56a09532b1c
+  - path: Sweetin-IMS-VoLTE-Fix-recovery-v1.2.zip
+    status: archived-recovery-final
+    sha256: 5318fb1cb3ff29eacf1c8abbd31c4ac06d41c485e18677439e8206d3808a9777
+  - path: archive/Sweetin-IMS-VoLTE-Fix-v1.1.zip
+    status: archived-superseded
+    sha256: 33936fbaa3f0df2e8e2c720993b5b4d47b2caddd7815eb3893ad4d41b429c82d
+  - path: archive/Sweetin-IMS-VoLTE-Fix-v1.0.zip
+    status: archived-superseded
+    sha256: 1bba0c4b05a4678f97fc375cddc54796cef0578d0021c9597c2b94ca2064d9ae
+
+source_artifacts:
+  - path: patch_lib.py
+    sha256: 3bcd7f179ede840bb0ca3bf91222d3ccd669a4d32348b34892ca6846002b2c84
+  - path: source/hos4-ims.apk
+    sha256: 56f103215b1aa301e65b6ecde29bb67318cba07f3f3d91d2196372fd14d44172
+  - path: source/libimsmedia_jni-original.so
+    sha256: ea0f9228f9ad45af11214d68b570d4890d101b0003a1d5df3b8c38f3971875eb
+  - path: source/libimsmedia_jni-patched.so
+    sha256: 865b6e732ef4e185f0fbf7ce6dda4985d2da73a609a7348ba93602f5abdd1bf2
+  - path: source/libSurfaceUtil_jni.so
+    sha256: 3e897018cb7c1d16f14f557949a38ba297c6b8c3513aa391c54893c25c53aa6c
+
+rollback:
+  - "Disable/remove the KernelSU module and reboot."
+  - "For the recovery ZIP, restore /system_ext/lib64/libimsmedia_jni.so from libimsmedia_jni.so.orig."
+  - "The archived KSU zip should not be installed on the ColorOS 17 port; use roms/coloros/fixes/ims-radio-hidl instead."
+
+references:
+  - "README.md — full JNI string table and HyperOS 4 root-cause analysis"
+  - "roms/coloros/fixes/ims-radio-hidl — ColorOS 17 hybrid HIDL fix that reuses this patched lib"
+  - "docs/reports/2026-10-28-ims-volte-consolidated.md — cross-ROM consolidated report"
+  - "https://github.com/Starlightmii/Sweetin-IMS-VoLTE-Fix (original upstream, if still available)"
+
+notes: >-
+  Archived from /home/starlight/imsfix on 2026-10-28. Raw device logs from the
+  original investigation remain outside the repository; they may contain
+  subscriber identifiers and were not copied.

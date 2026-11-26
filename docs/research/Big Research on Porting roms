@@ -1,0 +1,291 @@
+ Tutorial Porting COS 17 : 
+
+1. Created a porject in dna android app   : /sdcard/dna/cos17 like example
+2. Copied the "payload.bin" to /sdcard/dna/cos17/ from the download rom for cos ( download zip rom use for porting to our device ,or u can download by roms form sources : https://roms.danielspringer.at/index.php , and OS Updater app android)
+3. extracting the : payload.bin > to cos17 port by any zip extractor tool or by using dna android select project :cos17 > project menu > unpack payload.bin (Ticked : Automatically unpack extracted IMGs)
+
+for cos / oos / rui extract :
+				my_*.img (mi_ext for hyper os ok)
+				product.img
+				odm (for some files,props)
+				system.img
+				system_ext.img  (i think sweet/in has A/B boot idk)
+ ** sweet or sweetin super size is : 8.5gb
+ ** it should fin in ext4
+ ** kernel is device specific
+ ** sparse or compress images for low size to fit
+ ** debloating is neccessary for fitting rom in super ,img and other stuff
+
+4. Selceting requries images when unpacking : 
+	system 
+	system_ext
+	product
+	my_product
+	my_engineering
+	my_stock
+	my_carrier
+	my_region
+	my_bigball
+	my_heytap
+	my_manifest
+
+  ** we can use mt manager for file editing 
+  ** path for extracted images we will work on : /data/DNA/cos17
+
+5. Removing one prop from my_manifest/build.prop
+	ro.product.first_api_level=34 (remove this prop and save)
+
+6. Goto system_ext/apex :
+	Copying sweet or sweetin or custom apex files needed in system_ext/apex for booting clean and those apex files can be easily found in a working rom / port or user will give u then u have to > copy them into our new port system_ext/apex -> com.android.vndk.v30.apex or something like that but in cos /oos /rui ports developer using vndk.v30.apex files 
+ --> we also need to fix permissions --> manual porters use mt manager and edit properties with root acces 
+
+ --> editing com.android.vnek.v30.apex file permisson 
+	Properties --> modify permissions and owner group 
+		--> read	write	Exec
+	owner	    ticked      ticked  no ticked
+	Group      ticked      no ticked no ticked
+	Other     ticked      no ticked  no ticked
+permission : rw-r-r--(644)  : 0644
+
+Group modify : Owner root-0
+	       Group root-0   
+         --> owner and group will be 0 (root) 
+
+7. We need to fix every permission of files , we add to the base :
+ 
+  ** if you boot cos / oos / rui a16 or a** and if you experience it reboots on the setup page also wifi isn't working, then we need to add or copy 
+com.qualcomm_location app and a apex file of wifi  ( adding them anyways for safety)
+
+ ** can find them from working ports or user provided 
+ ** i think every oneplus devices supports 32_64 bit
+
+Copying : 
+	 (a). com.qualcomm_location app to system_ext/pri-app/com.qualcomm.location/ ( also copy it's things of system_ext/pri-app/qualcomm.location/oat/arm64/  --> copies or replaced these --> com.qualcomm.location.odex and com.qualcomm.location.vdex --> to new port cos17 (for eg.)
+
+	(b). for wifi issue copy : com.android_wifi.apex to --> system/system/apex/  (if some the port rom will be global it might use the google wifi apex, just delete the google wifi apex from the same directory )  ( for this wifi apex we need to fix it's permission also --> permission is : rw-rw-r--(644)  mean 0644 (root) and also group fix : --> Owner root-0 and Group root-0 ,so both owner and group will be 0 (root) )
+
+	(c) we should/must delete the com.google.android.wifi_compressed.apex from system/system/apex 
+
+8. Now we have to edit the build.prop of my_product :
+	simpley goto my_product folder and open the build.prop file :
+	Delete these props from it :
+ro.vendor.dolby.dax.version=DAX3_3.8.5.20_r1
+ro.vendor.dolby.model=PAFMOO
+ro.vendor.dolby.device=OP46C3
+ro.vendor.dolby.manufacture=OPLUS
+ro.vendor.dolby.brand=OPLUS
+ro.oplus.audio.effect.type=dolby
+ro.oplus.audio.alertslider.position=1 to set 0 **ok
+presist.oplus.software.alertslider.location=1 to set 0 **ok
+ro.oplus.wcg1.customized_hdr=ture
+ro.sf.lcd_density=560
+ro.oplus.display.desity.sreenzoom.fdh= any value can be here
+ro.oplus.display.density.screenzoom.qdh= any value can be here
+ro.oplus.display.screen.heteromorphism= any value can be here
+ro.display.underscreen.lightsensor.support=1
+ro.display.underscreen.lightsensor.screenshot.period=50
+ro.lcd.display.screen.underlightsensor.region= any value can be here
+ro.oplus.lcd.display.screen.underlightsensor.region = any value can be here
+ro.vendor.display.sensortype=2
+vendor.display.svi.config=1
+vendor.display.svi.config_path=/vendor/etc/SVIConfig+4095_22667.xml
+presist.oplus.display.vrr=1
+presist.oplus.display.vrr.adfr=2
+presist.oplus.display.vrr.adfr.scale=129
+vendor.display.use_layout_ext=1
+presist.sys.feature.dolby_vision=1
+presist.sys.feature.dolby_vision_app=1
+ro.oplus.density.qhd_default=560
+ro.oplus.resolution.low=1080.2376
+ro.oplus.resolution.high=1264.2780
+ro.oplus.display.wm_size_resolution_switch.support=1
+ro.oplus.density.fhd_default=480
+ro.density.screenzoom.qdh= any value can be here
+ro.density.screenzoom.fdh= any value can be here
+vendor.display.force_dv_support=1
+vendor.display.enable_rc_support=0
+vendor.display.enable_rounded_corner=0
+vendor.display.smomo_game_support=0
+persist.sys.feature.hdr_vision_app=1
+presist.sys.feature.colormanager.v1.plus=1
+presist.sys.renderengine.maxLuminace=500
+(all above thins can be deleted or uncomment by # better to do researc for device specific)
+presist.sys.oplus.anim_level= 2 set to 2 (research and set auto ) (don't delete it or research first)
+
+9. Debloating apps :
+
+in my_product/del-app/ ( research and agnets delete apps or ask)
+in my_product/del-app-pre/ (same agnets or user base )
+in my_product/app/ (same agnets or user bases research or ask)
+
+ ** if u don't want google apps u can use oem apps like dialer ,message etc
+
+in my_product/priv-app/ (research and agnets base )
+in my_stock/app/  ( research based agnets base)
+in my_stock/del-app/ (research agnets based)
+in my_stock/priv-app/ (research ,agnets based)
+
+ ** shrink down all files to device sweetin or sweetin super 8.5 or we can use cust partation
+
+10. Changes the permission side : 
+	goto Project folder of DNA
+	path : /data/DNA/cos17 or any cos or oos it's example ok
+then goto my_product/etc/permissions/ folder
+
+first modify the : com.oplus.android.features.xml (disable some features)
+in this com.oplus.android.features.xml just uncomment --> <!-- feature name="oplus.software.vibration_threestage_key"/ -->   it was < > so we uncomment it to < !-- -- > ok or just uncomment (research)
+
+then next file : com.oppo.features_allnet_android -->
+	uncomment -> 
+		<feature name="oppo.hardware.fingerprint.optical.support" />
+<feature name="oppo.common.support.curved.display" />
+
+then next file : oplus.feature.android.xml -->
+(also uncommenting )
+<oplus-feature name="oplus.software.vibrator.lmvibrator" />
+
+then next file : oplus.features.network.xml -->
+(also uncommenting)
+<oplus-feature name="oplus.software.radio.support_5g"/>
+
+then next file : oplus.product.displa_features.xml
+(also uncommenting)
+<oplus-feature name="oplus.software.display.origin_roundcorner_support" />
+<oplus-feature name="oplus.software.fingerprint_opticial_enabled" />
+<oplus-feature name"oplus.software.display.adfr_v32_hp" />
+
+then next file : oplus.product.feature_multimdedia.xml
+(also uncommenting) 
+<oplus-feature name="oplus.software.audio.alert_slider />
+<oplus-feature name="oplus.software.display.multi_device_decrease_refresh_rate" />
+<oplus-feature name="oplus.software.display.refreshrate_default_smart" />
+<oplus-feature name="oplus.software.display.adfr" />
+<oplus-feature name="oplus.software.display.resoultion_switch_support" />
+<oplus-feature
+name="oplus.software.display.wm_size_resolution_switch_support" />
+<oplus-feature name="oplus.software.app_resolution_switch" />
+<oplus-feature name="oplus.software.display.sharpness_switch"/>
+
+** uncomment techinque : <!-- --> or <!-- < /> -->
+
+
+11. Fix offline charging ( some said issues of charging in other devices or may be in sweet if we port cos oos rui 15 16 17) 
+
+goto : system_ext/etc/media/quickboot/  ( we can copy some files here from a already working port like or fix issues ,research )
+
+12. Merging my_* partitions into the system/  : we can use scripts for it or we can use dna android app and tell user to do steps (research)
+
+  ** a rom porting and editing tool  : ROMtools
+
+13. Fix Camera Cutout :
+fixing os camera stuff like ring layout and other island 
+--> goto system/my_product/overlay folder ( remember we have merged my_* into system ok )  --> editing : android_framework_res_overlay.display.product_23861.apk  --> in mt manager u can hold long press this apk and select view ok -> here we will get : resources_arsc then open with ARsc Editor then goto: android.frameworkres.overlay.display.product then 7F03 dimen --> then dimen --> then here we got lots of dimen values like eg : 0000 config_auxLightSensorLuxLimit , 0001 rounded_corner_radius etc then we add new value like status_bar_height_portrait  or status_bar_height_default  and then set the current sweet or sweetin camera vaules here in value px like 91px or 28px etc 
+
+when we go back from dimen we found lots of other dp dimen like dimen-sw320dp or etc here we do same edit status_bar_height_landscape or status_bar_height_portrait edit them and set right values 
+do same for all dp dimen (research)
+
+save also but also adding this 0004 or any number but status_bar_height_default in all dimen-sw(any number or all number )dp vaules ok
+
+when dimensions done we will move to strings section for editing in same path : resources_arsc then open with ARsc Editor then goto: android.frameworkres.overlay.display.product then now we will go to 7F05 string (it's a tutorial note for other device ports ok so numbers can be different ok ) then string then edit : config_mainBuiltInDisplayCutout  change values right u can grep them from working port or from fw or u can do reserach and ask user 
+
+(values can be different in diff devices u can use stock string or findout in research)
+
+(findout things and edit values in right place ) 
+
+save all changes ok 
+
+14. modifing odm stuff under my_product/build.prop open build.prop
+if present we should edit this value ro.oplus.display.screenhole.position= set right value for sweet/in (research ,last time  we uncommnet it ok so remeberit fornow no uncomment if fixed ) save it 
+
+15. for testing stuff we can pack the system ,product, system_ext by scripts or tools like dna android --> pack a single partition sel : system,system_ext,product --> pack type : ext4 , read/write permission : Read/Wrirte --rw ,size : auto , img format : IMG , br compression : 3 step , Erofs(f2fs)comress : 8 step, Type: lz4hc , compress ext4 img space : unticked etc   -------> from tutorial after packing all imges back after hours of edting tutorial got all images size ( product, system, system_ext) : under 8.5G his size was : 8.02G  then said we can test these images with vendor 
+
+
+
+Another Tutorial : 
+
+
+he extracted img like : odm.img, product.img, system.img, system_ext.img, vendor.img then extracted them with dna android 
+
+then started editing under /data/DNA/ two folder here DNA_STOCK and DNA_PORT OK 
+he opened the dna_stock/vendor/etc/selinux then show or said u should edit this : plat_sepolicy_vers.txt the value here in this file is : 30.0 in his case ok he said u must modify this value accourding to the vndk u uisng like the apex we used ok vndk.v30.apex something like that (research)
+he also show that vndk in his dna_port/system_ext/apex : com.android.vndk.v30.apex
+
+apex/com.android.vndk.v30/lib64 he analyzed it deeply 
+then modified the values under dna_stock/vendor/etc/selinux/plat_sepolicy_vers.txt he kept the com.android.vndk.v30.apex then that dna_port and deleted those other com.android.vndk.v31.apex and com.android.vndk.v32.apex ok
+
+then he was editing dna_stock/vendor/build.prop and set ro.apex.updatable=True to False (set False)
+
+then open along dir : dna_port/vendor/etc/selinux and copies this dir all content to dna_stock/vendor/etc/selinux and then from dna_port/vendor/etc copied the group and passwd to dna_stock/vendor/etc
+
+also copied the dna_port/vendor/overlay/ all files to dna_stock/vendor/overlay copies and replaced 
+
+
+then he went to dna_port/vendor/build.prop and copies lot's of this file header lines like ro.product.vnedor.brand=Lenovo ,ro.product.vendor.device=halo,ro.vendor.config.lgsi.hw.version-Lenovo L71091,vendor.build.version.sdk=32 etc etc 
+and after copying these lines he went to dna_stock/vendor/build.prop and replaced with same lines or copies remaiing other lines (research topic)
+
+then packed the stock rom vendor and port rom system,product,system_ext into single img like diff img after editing by dan android Repack single partition
+feature 
+
+then create a folder for testing and copies those all packed img from output folder to this dir like all img files stock(vendor img) + port ( system,product,system_ext) and then make a zip of them using mt manager compress then tested that zip rom with dsu sideloader app and that booted successfully 
+
+
+
+Another Tutorial : porting oxygen os for mtk based devices 
+
+created dna_base and dna_port folder 
+extracted the img files from payload.bin :
+my_*.img
+product.img
+system.img
+system_ext.img
+odm.img
+odm_dlkm.img
+vendor.img
+vendor_dlkm.img
+
+
+then patched the vendor 
+
+i am confused in the build.prop of vendor ro.apex.updatable=true or false 
+
+then copies the files from dna_port/odm/etc/selinux/ to dna_base/vendor/etc/selinux/
+
+then packed the dna_base vendor.img using repack single partition by dna android
+ 
+after porting the dna_port and copying extracted .img files under /data/DNA/dna_port/all my_* files to /data/DNA/dna_port/system
+ and after editing the build.prop of dna_port/system/build.prop and add those imported my_* files build.prop location init like : import /my_bigball/build.prop etc all files build prop 
+
+modifing dna_port/system/apex/
+
+then copying the com.android.vndk.v31.apex into /data/DNA/DNA_PORT/system_etx/apex/ from current rom installed on device /system_ext/apex 
+
+then i saw only these folders in his dna_port odm,system,system_ext,product,vendor
+
+then packed all edited img from dna android single partition packed: system,product,system_ext
+saying u should debload system/my_product and my_stock apps for perfect fit in your super partition
+
+new in dna android project : /data/DNA/DNA_TEST/ he put all dna_port(system,procut,system_ext .img ) + dna_stock(vendor.img) + copies here some files like : odm_dlkm_a and vendor_dlkm_a from device /dev/block/mapper/ 
+and edited the vendor_dlkm_a to vendor_dlkm.img and  odm_dlkm_a to odm_dlkm.img 
+
+so all img in this dir : /data/DNA/DNA_TEST/
+odm_dlkm.img
+product.img
+system.img
+system_ext.img
+vendor.img
+vendor_dlkm.img
+
+then he opened the dna android app and select the DNA_TEST project 
+then using Repack super.img :
+Type : ab
+Format : raw
+Super.img total size : 8.5 but he edited for his device (8.5 to 9.0)
+Cluster name : qti_dynamic_partitions
+
+
+
+
+
+
+
+

@@ -1,0 +1,6 @@
+id=starlight_cts_props
+name=Starlight CTS Props
+version=v1.4
+versionCode=5
+author=Starlight Ports
+description=Release-profile props for CTS: ro.debuggable=0, ro.secure=1, ro.boot.hardware.sku=pro, ro.board.api_level=30, ro.crypto.metadata.enabled=true. ro.adb.secure=1 is applied at boot-completed AFTER a stub vendor.oplus.hardware.engineer.IEngineer/default binder is registered; the stub makes OplusEngineerFwService.waitForService() return instead of blocking when the (absent) OPPO engineer HAL is queried after a system_server restart.

@@ -1,0 +1,120 @@
+#!/sbin/sh
+OUTFD="$2"
+ZIPFILE="$3"
+DATA_ROOT="${DATA_ROOT:-/data}"
+SKIP_MOUNT="${SKIP_MOUNT:-0}"
+MODID=sweetin_coloros17_ims_radio_hidl
+WORK="${WORK:-/tmp/sweetin_ims_module}"
+DEST="$DATA_ROOT/adb/modules_update/$MODID"
+ACTIVE="$DATA_ROOT/adb/modules/$MODID"
+
+ui_print() {
+  if [ -n "$OUTFD" ] && [ -e "/proc/self/fd/$OUTFD" ]; then
+    printf 'ui_print %s\nui_print\n' "$1" > "/proc/self/fd/$OUTFD" 2>/dev/null || true
+  else
+    echo "$1"
+  fi
+}
+
+die() {
+  ui_print "ERROR: $1"
+  exit 1
+}
+
+ui_print "=================================="
+ui_print " Sweetin ColorOS 17 IMS/VoLTE Fix"
+ui_print " recovery module installer"
+ui_print "=================================="
+
+[ -n "$ZIPFILE" ] && [ -f "$ZIPFILE" ] || die "zip path missing"
+
+if [ "$SKIP_MOUNT" != "1" ]; then
+  if ! grep -q " $DATA_ROOT " /proc/mounts 2>/dev/null; then
+    mkdir -p "$DATA_ROOT" 2>/dev/null || true
+    mount -o rw "$DATA_ROOT" 2>/dev/null || mount -o rw /data 2>/dev/null || true
+  fi
+fi
+[ -d "$DATA_ROOT/adb" ] || die "$DATA_ROOT/adb not found; mount /data and install KernelSU Next first"
+
+BB=
+for candidate in /sbin/busybox /system/bin/busybox; do
+  if [ -x "$candidate" ]; then
+    BB="$candidate"
+    break
+  fi
+done
+if [ -z "$BB" ] && command -v busybox >/dev/null 2>&1; then
+  BB="$(command -v busybox)"
+fi
+
+if [ -n "$BB" ]; then
+  CP="$BB cp"
+  RM="$BB rm"
+  MKDIR="$BB mkdir"
+  CHMOD="$BB chmod"
+  CHOWN="$BB chown"
+  TOUCH="$BB touch"
+  GREP="$BB grep"
+  AWK="$BB awk"
+else
+  CP=cp
+  RM=rm
+  MKDIR=mkdir
+  CHMOD=chmod
+  CHOWN=chown
+  TOUCH=touch
+  GREP=grep
+  AWK=awk
+fi
+
+if command -v unzip >/dev/null 2>&1; then
+  UNZIP=unzip
+elif [ -n "$BB" ]; then
+  UNZIP="$BB unzip"
+else
+  die "unzip not found; use TWRP or OrangeFox recovery"
+fi
+
+$RM -rf "$WORK" || die "cannot clean $WORK"
+$MKDIR -p "$WORK" || die "cannot create $WORK"
+$UNZIP -o "$ZIPFILE" -d "$WORK" >/dev/null 2>&1 || die "package extraction failed"
+
+[ -f "$WORK/module.prop" ] || die "module.prop missing from package"
+[ -f "$WORK/banner.png" ] || die "banner.png missing from package"
+[ -f "$WORK/post-fs-data.sh" ] || die "post-fs-data.sh missing from package"
+[ -f "$WORK/service.sh" ] || die "service.sh missing from package"
+[ -f "$WORK/files/ims.apk" ] || die "files/ims.apk missing from package"
+[ -f "$WORK/files/libimsmedia_jni.so" ] || die "files/libimsmedia_jni.so missing from package"
+$GREP -q "^id=$MODID$" "$WORK/module.prop" || die "unexpected module id in package"
+
+$RM -rf "$DEST" || die "cannot clean $DEST"
+$MKDIR -p "$DEST/files" || die "cannot create $DEST"
+$CP -a "$WORK/module.prop" "$DEST/module.prop" || die "cannot stage module.prop"
+$CP -a "$WORK/banner.png" "$DEST/banner.png" || die "cannot stage banner.png"
+$CP -a "$WORK/post-fs-data.sh" "$DEST/post-fs-data.sh" || die "cannot stage post-fs-data.sh"
+$CP -a "$WORK/service.sh" "$DEST/service.sh" || die "cannot stage service.sh"
+$CP -a "$WORK/files/ims.apk" "$DEST/files/ims.apk" || die "cannot stage ims.apk"
+$CP -a "$WORK/files/libimsmedia_jni.so" "$DEST/files/libimsmedia_jni.so" || die "cannot stage libimsmedia_jni.so"
+
+$CHMOD 755 "$DEST" "$DEST/files" "$DEST/post-fs-data.sh" "$DEST/service.sh" || die "cannot set module permissions"
+$CHMOD 644 "$DEST/module.prop" "$DEST/banner.png" "$DEST/files/ims.apk" "$DEST/files/libimsmedia_jni.so" || die "cannot set payload permissions"
+$CHOWN -R 0:0 "$DEST" 2>/dev/null || true
+
+$MKDIR -p "$ACTIVE" || die "cannot create $ACTIVE"
+$CP -f "$DEST/module.prop" "$ACTIVE/module.prop" || die "cannot stage active module.prop"
+$CP -f "$DEST/banner.png" "$ACTIVE/banner.png" || die "cannot stage active banner.png"
+$TOUCH "$ACTIVE/update" || die "cannot mark module update"
+$CHMOD 644 "$ACTIVE/module.prop" "$ACTIVE/banner.png" || die "cannot set active permissions"
+$CHMOD 644 "$ACTIVE/update" || die "cannot set update marker permissions"
+$CHOWN -R 0:0 "$ACTIVE" 2>/dev/null || true
+
+VERSION=$($AWK -F= '/^version=/{print $2; exit}' "$DEST/module.prop")
+
+ui_print "Module staged for next boot: $MODID"
+ui_print "Version: $VERSION"
+ui_print "KernelSU Next will promote it from modules_update"
+ui_print "No /system_ext files were overwritten."
+ui_print "Reboot to activate."
+ui_print "=================================="
+
+exit 0

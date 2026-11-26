@@ -1,0 +1,196 @@
+fix_id: starlight-about-branding
+name: "Starlight About branding for ColorOS 17 Settings"
+rom: coloros
+component: settings-about
+severity: cosmetic
+status: runtime-applied-v2-verified
+version: v2.0
+date: "2026-10-28"
+
+symptom: >-
+  Settings -> About device shows a large ColorOS 17 banner with the ColorOS
+  wordmark, version 17.0, and a "Version up to date" pill. The port has no
+  Starlight branding, no developer credit, and no GitHub destination on that
+  page.
+
+goal: >-
+  Replace the big ColorOS banner with an animated Starlight space banner,
+  replace the ColorOS wordmark with a Starlight wordmark, add the user-provided
+  dancing girl, make the banner more animated, and show "Developer: starlight".
+  Tapping that developer pill must open https://github.com/starlightmii.
+  Keep the ColorOS 17 version label.
+
+design: >-
+  The card uses layered deep-blue/purple nebulae, a cyan/magenta aurora,
+  constellation lines, a dense starfield, star streaks, an orbital Starlight
+  core with rotating satellites and expanding pulse rings, a particle vortex,
+  a light sweep, twinkling stars, recurring shooting stars, and the
+  user-provided huiyeji.gif dancing girl on the right with a cyan aura,
+  pulsing ground light, and orbital motes. A top-left glass HUD reads
+  "STARLIGHT // DEVELOPER", "github.com/starlightmii", and
+  "TAP DEVELOPER TO CONNECT"; a top-right telemetry chip reads
+  "SWEETIN // COS 17" / "STARLINK BUILD 2.0". The animation is encoded as a
+  55-second 1080x1080 H.264 MP4 (two full 275-frame GIF loops at 30 fps).
+  The transparent wordmark uses a cyan-to-lavender gradient, bloom, and a thin
+  underline. The OTA status string becomes "Developer: starlight".
+
+implementation: >-
+  ColorOS Settings is OPPO-signed, runs in android.uid.system, and has no
+  <overlayable> declarations. A normal RRO with a different certificate is
+  rejected. This fix instead uses the root-only `cmd overlay fabricate` path
+  to register a FabricatedOverlay under com.android.shell and override
+  drawables plus one string. The About card's animated background is driven by
+  ColorOS1506.mp4, so apply.sh bind-mounts the Starlight MP4 over that file in
+  the zygote64 mount namespace. The dancing girl is baked into both the static
+  background and the video from assets/huiyeji.gif; the GIF itself is preserved.
+  The Settings APK is never modified or re-signed. The Developer pill is a
+  clickable COUIButton with no listener. Fabricated overlays cannot replace
+  layouts (`Error: For input string: "layout"`), so apply.sh installs a minimal
+  accessibility helper (`com.starlight.aboutlink`) that watches
+  TYPE_VIEW_CLICKED from com.android.settings, matches the Developer text, and
+  opens GitHub with ACTION_VIEW. The whole OTA card is not hijacked. Per user
+  request there is no KernelSU module; runtime state is reapplied with
+  scripts/apply.sh after a reboot or integrated into a future port.
+
+resource_map:
+  - target: drawable/about_device_top_bg_normal
+    replacement: assets/background.png
+  - target: drawable/about_device_top_video_last_frame_17
+    replacement: assets/background.png
+  - target: drawable/about_device_top_video_placeholder_17
+    replacement: assets/placeholder.png
+  - target: drawable/brand_logo
+    replacement: assets/logo.png
+  - target: string/about_phone_already_last_version
+    replacement: "Developer: starlight"
+  - target: /my_product/decouping_wallpaper/common/wallpaper_group/00_ColorOS15/ColorOS1506.mp4
+    replacement: assets/ColorOS1506.mp4
+    action: bind mount inside zygote64 namespace
+
+affected_virtual_files:
+  - path: com.android.settings:drawable/about_device_top_bg_normal
+    action: fabricated drawable override
+  - path: com.android.settings:drawable/about_device_top_video_last_frame_17
+    action: fabricated drawable override
+  - path: com.android.settings:drawable/about_device_top_video_placeholder_17
+    action: fabricated drawable override
+  - path: com.android.settings:drawable/brand_logo
+    action: fabricated drawable override
+  - path: com.android.settings:string/about_phone_already_last_version
+    action: fabricated string override
+  - path: /my_product/decouping_wallpaper/common/wallpaper_group/00_ColorOS15/ColorOS1506.mp4
+    action: ephemeral bind mount; original file untouched
+
+helper:
+  package: com.starlight.aboutlink
+  service: com.starlight.aboutlink.AboutLinkService
+  apk: assets/StarlightAboutLink.apk
+  version: 1.1 (versionCode 2)
+  source: helper/src/com/starlight/aboutlink/AboutLinkService.java
+  trigger: 'TYPE_VIEW_CLICKED from com.android.settings with "Developer: starlight"'
+  action: ACTION_VIEW https://github.com/starlightmii
+  install: pm install -r plus cmd package unstop from apply.sh
+  enable: >-
+    enabled_accessibility_services, preserving existing services; an already
+    enabled helper is removed and re-added to clear a stale crash/bind state
+  permissions: BIND_ACCESSIBILITY_SERVICE only; no window-content access
+  collects_data: false
+
+verification:
+  - "cmd overlay fabricate and cmd overlay enable returned success for com.android.shell:StarlightAbout."
+  - "cmd overlay lookup returned 'Developer: starlight' for about_phone_already_last_version."
+  - "cmd overlay lookup resolved all four drawables to the StarlightAbout FRRO."
+  - "v2 live screenshot shows the HUD, STARLIGHT wordmark, 17.0, dancing girl, and Developer: starlight on the About card."
+  - "Six live v2 captures at 0.8 s intervals show the girl dance, orbit, pulse rings, and HUD scan."
+  - "Tapping the Developer pill opened mark.via.gp with title 'Starlightmii (Starlightmii) · GitHub'; screenshot saved as screenshots/about-starlight-github-link.png."
+  - "The helper package v1.1 is installed, unstopped, and AboutLinkService is bound with TYPE_VIEW_CLICKED."
+  - "remove.sh followed by apply.sh re-enabled the helper and the Developer pill reopened GitHub; Crashed services stayed empty."
+  - "apply.sh clears a stale helper stop/crash state with cmd package unstop and a remove/re-add of the accessibility service."
+  - "The root namespace keeps the original ColorOS1506.mp4 (3,650,928 bytes, md5 5b021706b5510682b591ec5cf0d41512); the zygote64 namespace sees the 13 MB Starlight video (md5 5fbe054c7f4fb6005f2bad9fd1f21f18)."
+  - "No reboot was performed; Settings was force-stopped and reopened."
+  - "Pending: persistence after reboot. Re-run apply.sh after reboot or integrate the same steps into the port boot flow."
+
+rollback:
+  - "Run scripts/remove.sh as root to disable the overlay and helper service, unmount the video, and remove the stage."
+  - "The helper APK remains installed; remove it with pm uninstall com.starlight.aboutlink if desired."
+  - "If only the static banner is needed, use SKIP_VIDEO=1 with apply.sh."
+  - "The Settings APK and the original ColorOS1506.mp4 are never written."
+
+artifacts:
+  - path: assets/background.png
+    role: static banner/last-frame background with HUD and dancing girl
+    sha256: e19ef7b1d8bb94ad57898403894e754f32fcacfb3d6b52ac3e21f247b06621b6
+  - path: assets/logo.png
+    role: transparent Starlight wordmark
+    sha256: 89e82ed9dac137f747fbb6ce6eb7ab996a204578c5d44679b21037f4a42fa564
+  - path: assets/placeholder.png
+    role: 328x328 placeholder drawable
+    sha256: 18ec6c243d27d69d29f98d904a35d5e692fae3464f0fe26b4ff87c05236edfb9
+  - path: assets/ColorOS1506.mp4
+    role: v2 55-second 1080x1080 H.264 banner animation
+    sha256: dcffdc7951d58e224164e555bdce5ea618f273e48b32472ec5c188f291e753ff
+  - path: assets/huiyeji.gif
+    role: user-provided 275-frame dancing-girl GIF; source for the video and static art
+    sha256: 0a7a084018162de757f38fb6cfddf2fea556515ec239b2cb18737c7cf44a639b
+  - path: assets/overlay.xml.in
+    role: fabricated-overlay resource map template
+    sha256: 86f10f3d2fbd1f25fc7489ff3a297ec8572d4d3e80e55a05b8b9354afe4900d3
+  - path: assets/StarlightAboutLink.apk
+    role: signed accessibility helper v1.1 for the GitHub click
+    sha256: 3801ca6940bff9115842a371423f9d22226545fa338a7866ee4caa716d40a8f0
+  - path: helper/src/com/starlight/aboutlink/AboutLinkService.java
+    role: helper source; event-text matching without window content
+    sha256: 90495b7f679ab86ced8358ccc2b0eb154aeb3651014bb6f644a3eb284642f25c
+  - path: helper/AndroidManifest.xml
+    role: helper package manifest, versionCode 2 / versionName 1.1
+    sha256: f643bdfc44a100fc15290e414d9e8fc565ca65f6130d63fe44a64601ca877d78
+  - path: helper/res/xml/about_link_service.xml
+    role: accessibility service config; no window-content access
+    sha256: 08c538be6048882c5479d8839f2f4d9ff8459399e0d6abc4fcdcbf4f5fb12d85
+  - path: helper/build.sh
+    role: reproducible helper build script with a persistent local debug key
+    sha256: d81daa42cd1c1ef5f158727eab8e9c74b14c908468a5aa4522665c0e7ca468ee
+  - path: scripts/make-assets.py
+    role: deterministic v2 asset generator (Pillow + NumPy + FFmpeg)
+    sha256: b87feacc8c5e01e0c3e340c70d2eea2f4eb119db517778232e63364b4a775c6d
+  - path: scripts/apply.sh
+    role: stages assets, fabricates/enables overlay, installs/enables helper, binds video
+    sha256: 5d7d00ca0d8ad8c299d46aba7757d7375d40b7e6220c9dcb2ee98c9e0d2cffdd
+  - path: scripts/remove.sh
+    role: disables overlay and helper service, unmounts video, removes stage
+    sha256: 4aa43f99fd3b04fd916ef284a9e4188cff94733783c89185b9cdc3e5666ec405
+  - path: scripts/verify.sh
+    role: read-only overlay/helper/video verification
+    sha256: 0973401badb0de208b20f071b6ffe0ba2dab8895fdc010590368ac534b2689a1
+  - path: screenshots/about-starlight-v2.png
+    role: live v2 About page screenshot
+    sha256: 3a2d6a524e2c8ffda15e5622ecad41f5473e710bd307441bb3fe4de63ab212f3
+  - path: screenshots/about-starlight-animation-contact-v2.png
+    role: six live v2 card captures at 0.8 s intervals
+    sha256: 44f13ad6ba338334f9e87199447be7c48dc142049acf4f505d62d4fa0db775df
+  - path: screenshots/about-starlight-github-link.png
+    role: 'verified GitHub page after tapping Developer: starlight'
+    sha256: 97235fa7f54f40d1b11d562425cdb340005d5e864b84889584245e5dae7ea6e0
+
+superseded:
+  version: v1.1
+  status: archived, previously runtime-verified
+  paths:
+    - path: assets/archive-v1.1/background.png
+      sha256: 6a4dab643bcce779ef268fb7ae5ad7eb71e8e4b79bb5675474bdfd307de2450f
+    - path: assets/archive-v1.1/ColorOS1506.mp4
+      sha256: 4e3f29a1531f7ef2caa7157f56f151a2acd83eec41d0c8645f3cffa9d6f22e9b
+    - path: assets/archive-v1.1/placeholder.png
+      sha256: 884a640d1d4afbe534137b6f809eb74693c6797a321b45b6dc278cd792b54154
+    - path: assets/archive-v1.1/logo.png
+      sha256: 89e82ed9dac137f747fbb6ce6eb7ab996a204578c5d44679b21037f4a42fa564
+
+references:
+  - "Settings package: com.android.settings"
+  - "About activity: com.android.settings.Settings$MyDeviceInfoActivity"
+  - "About layout: res/layout/about_device_ota_item.xml"
+  - "Preference: com.oplus.settings.widget.preference.AboutDeviceOtaUpdatePreference"
+  - "Button: com.android.settings:id/update_text (COUIButton)"
+  - "OTA controller: OtaUpdateController; action com.oplus.ota.MAIN"
+  - "Video source: ColorOS1506.mp4 under /my_product/decouping_wallpaper/common/wallpaper_group/00_ColorOS15"
+  - "GitHub target: https://github.com/starlightmii"

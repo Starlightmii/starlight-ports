@@ -1,0 +1,64 @@
+fix_id: selinux-enforcing
+name: "SELinux enforcing on ColorOS 17 sweetin"
+rom: coloros
+component: selinux
+severity: blocker
+status: known-issue
+registration_status: documented
+version: "v2.0 module, disabled"
+candidate_version: "v9-policy-2026-11-23"
+date: "2026-11-09"
+updated: "2026-11-23"
+target_device: sweetin
+
+purpose: >-
+  Track the incomplete SELinux enforcing bring-up. The device is stable in
+  Permissive; enforcing is not solved and must not be published as a working
+  fix.
+
+current_state: >-
+  getenforce returns Permissive. The starlight_selinux_enforcing v2.0 KSU
+  module was disabled and moved to
+  /data/local/tmp/removed-modules/starlight_selinux_enforcing-2026-11-09/ on
+  2026-11-09. The permissive module remains disabled and redundant.
+  On 2026-11-23 a V9 split-policy candidate compiled successfully with secilc
+  3.11 (1.67 MB, policy v35, sha256 ad166e51...) and is staged at
+  /mnt/v9build/v9-policy/precompiled_sepolicy and installed in both
+  vendor/etc/selinux and odm/etc/selinux in the V9 tree. It is not boot-tested;
+  stock vendor/ODM policies are backed up under /mnt/v9build/v9-originals/selinux/.
+
+root_cause: >-
+  Missing vendor sepolicy allow rules. Enforcing boot reaches system_server,
+  then denials on vendor.qti.hardware.perf::IPerf and hal_audio_hwservice
+  cause audio HAL deinit and a system_server restart (~2 min). A separate
+  pre-flip EGL_NOT_INITIALIZED graphics crash is not SELinux. The 30.8 s
+  freeze is the KernelSU boot-log timeout. Zygote mounton on an unlabeled path
+  was fixed separately.
+
+files:
+  - roms/coloros/fixes/selinux-enforcing/README.md
+  - roms/coloros/fixes/selinux-enforcing/v2/README.md
+  - roms/coloros/fixes/selinux-enforcing/v2/earlyboot_rules.cil
+  - roms/coloros/fixes/selinux-enforcing/v2/avc_denials.cil
+  - roms/coloros/fixes/selinux-enforcing/v2/port_runtime_rules.cil
+  - roms/coloros/fixes/selinux-enforcing/v2/compile-policy.sh
+  - roms/coloros/logs/2026-11-09-selinux-enforcing-status.md
+  - roms/coloros/logs/2026-11-23-v9-selinux-policy-compile.md
+  - /mnt/v9build/v9-policy/precompiled_sepolicy (staged outside repo)
+
+verify: >-
+  getenforce -> Permissive; no enforcing module under /data/adb/modules;
+  preserved copy present under /data/local/tmp/removed-modules/. Do not claim
+  CTS SELinuxHostTest passes.
+
+finish_criteria:
+  - "getenforce returns Enforcing after a full boot"
+  - "device stays up for at least 60 s with no HAL deinit or system_server restart"
+  - "no repeated avc denied for the vendor perf/audio HAL paths"
+  - "CTS SELinuxHostTest#testGlobalEnforcing passes"
+  - "3-strike self-revert remains installed"
+
+release_wording: >-
+  SELinux enforcing is a known open issue. The port runs in Permissive mode;
+  the enforcing module is disabled because the vendor sepolicy is incomplete.
+  No working enforcing ZIP is included.

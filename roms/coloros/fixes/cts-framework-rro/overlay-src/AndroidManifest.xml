@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.starlight.overlay.contextualsearch"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="37" android:targetSdkVersion="37" />
+
+    <application
+        android:hasCode="false"
+        android:extractNativeLibs="false" />
+
+    <!--
+      Static RRO against framework-res. Must be static so it is enabled and
+      applied before SystemServer reads config_defaultContextualSearchPackageName
+      at boot (ContextualSearchManagerService is only registered when the
+      resource is non-empty).
+    -->
+    <overlay
+        android:priority="10"
+        android:targetPackage="android"
+        android:isStatic="true" />
+</manifest>

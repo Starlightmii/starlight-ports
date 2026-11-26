@@ -1,0 +1,149 @@
+fix_id: torch-variable
+name: "Variable flashlight — Starlight Torch QS tile + vendor torch daemon"
+rom: coloros
+component: flashlight
+severity: feature
+status: applied-to-v2-tree
+registration_status: applied
+version: "v1.2 (versionCode 3)"
+date: "2026-11-02"
+updated: "2026-11-02"
+
+purpose: >-
+  Give the sweetin port a user-adjustable torch. The OPPO SystemUI slider is
+  gated on camera-HAL strength metadata that the Xiaomi camx HAL does not
+  publish, so the native long-press slider is impossible without patching the
+  camera HAL. This fix ships a separate QS tile ("Starlight Torch") plus a
+  root init daemon that turns Settings.Global levels into qpnp-flash LED
+  currents. Long-press the tile opens the level dialog (SeekBar 1-500).
+
+background:
+  hardware:
+    torch_leds: "/sys/class/leds/led:torch_0 and led:torch_1 (max_brightness 500 mA)"
+    enable_node: "/sys/class/leds/led:switch_2/brightness (0/1)"
+  hal_metadata: >-
+    dumpsys media.camera reports android.flash.info.strengthMaximumLevel = 1
+    and torchStrengthMaxLevel = 1; no com.oplus.flashStrengthEnable vendor tag.
+  systemui_gate: >-
+    com.android.systemui.statusbar.policy.FlashlightControllerImpl.getCameraId()
+    sets mLevelAdjustSupport = (com.oplus.flashStrengthEnable[0] > 1) OR
+    (SDK > 30 AND FLASH_INFO_STRENGTH_MAXIMUM_LEVEL > 1).
+    com.oplus.systemui.qs.tiles.OplusFlashlightTile.handleLongClick() falls
+    back to handleClick() when mLevelAdjustSupport is false, so no slider/dialog.
+  research:
+    - url: "https://github.com/nischay12089/OxygenOS-ColorOS-Flashlight-Intensity-Fix"
+      finding: >-
+        Same OPPO SystemUI gate documented for OxygenOS/ColorOS ports on
+        non-OPPO hardware. Their native daemon assumes the HAL already reports
+        strengthMaximumLevel=100 (slider shown); on sweetin the HAL reports 1,
+        so that fix alone cannot surface the slider.
+    - url: "https://lite.duckduckgo.com/lite/?q=ColorOS+16+variable+flashlight+brightness+slider+quick+settings+torch"
+      finding: >-
+        ColorOS/OxygenOS exposes torch brightness by long-pressing the native
+        Flashlight tile on supported (OPPO/OnePlus) hardware only.
+    - url: "https://lite.duckduckgo.com/lite/?q=Redmi+Note+10+Pro+Max+torch+brightness+slider+MIUI+13+14"
+      finding: >-
+        No evidence of a stock MIUI variable-torch UI on sweet/sweetin; MIUI
+        ships a binary torch and the LED driver supports dimming via sysfs.
+  framework_api:
+    method: "CameraManager.turnOnTorchWithStrengthLevel(String cameraId, int strengthLevel)"
+    signature: "(Ljava/lang/String;I)V"
+    hiddenapi_flags: "0x0020 (SDK, TEST-API)"
+    service: "ICameraService.turnOnTorchWithStrengthLevel (exists in framework classes2.dex)"
+    permission: "android.permission.CAMERA (system/privileged); irrelevant here because the HAL caps levels at 1"
+  camx:
+    provider: "android.hardware.camera.provider@2.4 (no 2.6 torch-strength API)"
+    camxoverridesettings: "overrideTorchCurrent=200, overrideFlashTorchCurrent=500, overrideFrontSnapFlashCurrent=75, overrideFrontVideoFlashCurrent=150"
+    search: >-
+      strings on camera.qcom.so found no strength/torchStrength implementation
+      and only the overrideTorchCurrent-style keys. No prop, vendor tag, or
+      camxoverride exposes >1 strength levels on this HAL.
+
+payload:
+  app:
+    package: com.starlight.torch
+    versionName: "1.2"
+    versionCode: 3
+    signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+    signer_sha256: 2713bcfc20acb0272e78772f12b0770dd61521e334b10a533d57b7d2705a062b
+    source: src/
+    apk: files/StarlightTorch.apk
+    apk_sha256: 282ed6bb080b05509aa56611a63aa10055209394c771e741347f2959f3b44156
+    classes: "TorchTile (TileService), LevelActivity (SeekBar dialog, QS_TILE_PREFERENCES), BootReceiver"
+    settings: "Settings.Global starlight_torch_on / starlight_torch_level (1..500)"
+    tile_spec: "custom(com.starlight.torch/.TorchTile)"
+  daemon:
+    script: files/starlight-torchd.sh
+    script_sha256: 92deb17cd079d2ee6ba66d318d2b677ae7ae7ca5170d5b7d2a408736c11f8dbc
+    rc: files/starlight-torchd.rc
+    rc_sha256: 605ac77de6d3bba5b7a73cea15632934abb2593fb82e9655363b353915bdd76b
+    logic: >-
+      Poll settings_global.xml (abx2xml) every 0.4 s; on=1 writes
+      led:torch_0/brightness=level then led:switch_2/brightness=1; level changes
+      rewrite torch_0; on=0 writes 0 only to switch_2 (never 0 to a torch
+      brightness node, which can detach the camera LED trigger).
+  privapp_permissions:
+    file: files/privapp-permissions-com.starlight.torch.xml
+    sha256: f641b868aa42ac8c97d53336fc06ef52c147947656f57f8e1c39ff6ceef95433
+    granted: "android.permission.WRITE_SECURE_SETTINGS"
+    note: "RECEIVE_BOOT_COMPLETED is a normal permission; no privapp grant needed."
+
+tree_changes:
+  - path: system/system/priv-app/StarlightTorch/StarlightTorch.apk
+    mode: "0644"
+    owner: "0:0"
+    selinux: system_file
+    sha256: 282ed6bb080b05509aa56611a63aa10055209394c771e741347f2959f3b44156
+  - path: system/system/etc/permissions/privapp-permissions-com.starlight.torch.xml
+    mode: "0644"
+    owner: "0:0"
+    selinux: system_file
+    sha256: f641b868aa42ac8c97d53336fc06ef52c147947656f57f8e1c39ff6ceef95433
+  - path: vendor/bin/starlight-torchd.sh
+    mode: "0755"
+    owner: "0:0"
+    selinux: vendor_qti_init_shell_exec
+    sha256: 92deb17cd079d2ee6ba66d318d2b677ae7ae7ca5170d5b7d2a408736c11f8dbc
+  - path: vendor/etc/init/starlight-torchd.rc
+    mode: "0644"
+    owner: "0:0"
+    selinux: vendor_configs_file
+    sha256: 605ac77de6d3bba5b7a73cea15632934abb2593fb82e9655363b353915bdd76b
+  - path: config/system_fs_config
+    change: "app dir 0755, apk 0644, permission xml 0644"
+  - path: config/system_file_contexts
+    change: "three system_file entries"
+  - path: config/vendor_fs_config
+    change: "script 0755, rc 0644"
+  - path: config/vendor_file_contexts
+    change: "script vendor_qti_init_shell_exec, rc vendor_configs_file"
+  - path: product/bin/starlight_torchd.sh, product/etc/init/starlight_torchd.rc, product/etc/permissions/privapp-permissions-starlight-torch.xml, product/priv-app/StarlightTorch/
+    change: "removed duplicate earlier attempt; backed up to /data/DNA/v2_work/torch-product-dup-backup-20261102/"
+  - path: config/product_fs_config, config/product_file_contexts
+    change: "removed the five stale product/* starlight entries"
+
+verification:
+  daemon_live: >-
+    sh /data/local/tmp/starlight-final.sh running on dd89fda1. level=250/on=1 ->
+    torch_0=250, switch_2=1; level=480 -> 480; level=100 -> 100; on=0 ->
+    switch_2=0 (torch_0 stays 100); on=1 -> 100/1; on=0 -> switch 0.
+  app_live: >-
+    adb install -r succeeded (versionCode 3). am start -W
+    com.starlight.torch/.LevelActivity -> Status ok, COLD, 421 ms; it wrote
+    on=1/level=100 and the daemon drove torch_0=100, switch_2=1.
+  tile_live: >-
+    Settings.Secure oplus_sysui_qs_tiles already contains
+    custom(com.starlight.torch/.TorchTile) in place of "flashlight".
+  service_unique: >-
+    grep -rn "service starlight" over the tree returns only
+    vendor/etc/init/starlight-torchd.rc.
+  tree_size_kb: 10370778
+
+first_boot:
+  - "Privapp permission grant is applied by PackageManager at boot (install via pm was a normal app install)."
+  - "init parses vendor/etc/init/starlight-torchd.rc at boot (late_start); verify init.svc.starlight-torchd = running."
+  - "The tile is already in oplus_sysui_qs_tiles; after boot confirm the Starlight Torch tile appears and long-press opens the level dialog."
+  - "No reboot performed for this task."
+
+rebuild: "Images must be rebuilt from /data/DNA/DNA_V2_FINAL with the usual repack tool; files here are payload only."
+revert: revert.sh

@@ -1,0 +1,39 @@
+id: about-github-link
+component: settings-about
+status: tree-baked
+version: v1.0
+target_package: com.android.settings
+summary: >-
+  Replace the About-device update-check card with a static RRO row titled
+  "developer: starlight ⭐" that opens https://github.com/starlightmii.
+  No Settings.apk patch and no re-sign.
+overlay:
+  package: com.starlight.overlay.settingsabout
+  apk: system_ext/overlay/StarlightAboutOverlay.apk
+  resource: xml/device_info
+  is_static: true
+  priority: 10
+  signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+  sha256: b9ac7e8b4d6cf297b6d02518945c9f956ce7a0156166f34e5163d137d9b87e8b
+  md5: 831cf7a79b998ba0bc5dc3b14e89b3f5
+  bytes: 12701
+config:
+  - "system_ext/overlay/StarlightAboutOverlay.apk 0 0 0644"
+  - "/system_ext/overlay/StarlightAboutOverlay.apk u:object_r:vendor_overlay_file:s0"
+target_apk:
+  path: system_ext/priv-app/Settings/Settings.apk
+  md5: ae1083f97f21bb31ece13aaf95f06c3a
+  edited: false
+change: >-
+  The overlay's xml/device_info removes AboutDeviceOtaUpdatePreference
+  (key_ota_update) and adds SettingsSimpleJumpPreference key
+  starlight_developer_github, title "developer: starlight ⭐", order 150,
+  with an ACTION_VIEW intent to https://github.com/starlightmii. Every other
+  preference is copied from the target XML with @com.android.settings:
+  qualified references.
+verification:
+  - "aapt2 link rc=0; zipalign -c -p 4 rc=0; apksigner verify rc=0"
+  - "idmap2 create --ignore-overlayable -> 0x7f1800d4 -> 0x7e010000 (xml/device_info)"
+  - "target aapt2 dump overlayable -> empty; OPPO SettingsResCommon_Sys and StarlightAnimOverlay are enabled static overlays"
+pending: V4 repack + boot/DSU visual/click test; no flash/reboot performed.
+log: roms/coloros/logs/2026-11-03-about-github-button-fix-v4.md

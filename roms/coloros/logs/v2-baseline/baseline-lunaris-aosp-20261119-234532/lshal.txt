@@ -1,0 +1,265 @@
+| All HIDL binderized services (registered with hwservicemanager)
+VINTF R Interface                                                                                              Thread Use Server Clients
+FM    Y android.frameworks.cameraservice.service@2.0::ICameraService/default                                   0/2        1521   
+FM    Y android.frameworks.cameraservice.service@2.1::ICameraService/default                                   0/2        1521   
+FM    Y android.frameworks.cameraservice.service@2.2::ICameraService/default                                   0/2        1521   
+FM    Y android.frameworks.displayservice@1.0::IDisplayService/default                                         0/1        1211   
+DC,FM Y android.frameworks.sensorservice@1.0::ISensorManager/default                                           0/5        1757   
+DM,FC Y android.hardware.audio.effect@7.0::IEffectsFactory/default                                             0/7        1110   
+DM,FC Y android.hardware.audio@7.0::IDevicesFactory/default                                                    0/7        1110   
+DM,FC Y android.hardware.bluetooth@1.0::IBluetoothHci/default                                                  0/1        1112   
+DM,FC Y android.hardware.camera.provider@2.4::ICameraProvider/legacy/0                                         0/5        1113   
+DM    Y android.hardware.cas@1.0::IMediaCasService/default                                                     0/3        1114   
+DM,FC Y android.hardware.cas@1.1::IMediaCasService/default                                                     0/3        1114   
+DM,FC Y android.hardware.cas@1.2::IMediaCasService/default                                                     0/3        1114   
+DM    Y android.hardware.drm@1.0::ICryptoFactory/widevine                                                      0/3        1116   
+DM    Y android.hardware.drm@1.0::IDrmFactory/widevine                                                         0/3        1116   
+DM    Y android.hardware.drm@1.1::ICryptoFactory/widevine                                                      0/3        1116   
+DM    Y android.hardware.drm@1.1::IDrmFactory/widevine                                                         0/3        1116   
+DM    Y android.hardware.drm@1.2::ICryptoFactory/widevine                                                      0/3        1116   
+DM    Y android.hardware.drm@1.2::IDrmFactory/widevine                                                         0/3        1116   
+DM,FC Y android.hardware.drm@1.3::ICryptoFactory/widevine                                                      0/3        1116   
+DM,FC Y android.hardware.drm@1.3::IDrmFactory/widevine                                                         0/3        1116   
+DM,FC Y android.hardware.gatekeeper@1.0::IGatekeeper/default                                                   0/1        699    
+DM,FC Y android.hardware.gnss@1.0::IGnss/default                                                               0/1        1121   
+DM,FC Y android.hardware.gnss@1.0::IGnss/gnss_vendor                                                           0/1        1121   
+DM,FC Y android.hardware.gnss@1.1::IGnss/default                                                               0/1        1121   
+DM,FC Y android.hardware.gnss@2.0::IGnss/default                                                               0/1        1121   
+DM,FC Y android.hardware.gnss@2.1::IGnss/default                                                               0/1        1121   
+DM,FC Y android.hardware.graphics.allocator@3.0::IAllocator/default                                            0/4        1135   
+DM,FC Y android.hardware.graphics.allocator@4.0::IAllocator/default                                            0/4        1135   
+DM,FC Y android.hardware.graphics.composer@2.1::IComposer/default                                              0/4        1122   
+DM,FC Y android.hardware.graphics.composer@2.2::IComposer/default                                              0/4        1122   
+DM,FC Y android.hardware.graphics.composer@2.3::IComposer/default                                              0/4        1122   
+DM,FC Y android.hardware.graphics.composer@2.4::IComposer/default                                              0/4        1122   
+DM,FC Y android.hardware.keymaster@4.0::IKeymasterDevice/default                                               0/1        669    
+DM,FC Y android.hardware.keymaster@4.1::IKeymasterDevice/default                                               0/1        669    
+DM,FC Y android.hardware.media.c2@1.0::IComponentStore/default                                                 0/8        1143   
+DM,FC Y android.hardware.media.c2@1.0::IComponentStore/default1                                                0/6        1132   
+FM,FC Y android.hardware.media.c2@1.0::IComponentStore/software                                                0/7        1631   
+FM,FC Y android.hardware.media.c2@1.1::IComponentStore/software                                                0/7        1631   
+FM,FC Y android.hardware.media.c2@1.2::IComponentStore/software                                                0/7        1631   
+DM,FC Y android.hardware.radio.config@1.0::IRadioConfig/default                                                0/2        1610   
+DM,FC Y android.hardware.radio.config@1.1::IRadioConfig/default                                                0/2        1610   
+DM,FC Y android.hardware.radio@1.0::IRadio/slot1                                                               0/2        1610   
+DM,FC Y android.hardware.radio@1.0::IRadio/slot2                                                               0/2        1612   
+DM,FC Y android.hardware.radio@1.0::ISap/slot1                                                                 0/2        1610   
+DM,FC Y android.hardware.radio@1.0::ISap/slot2                                                                 0/2        1612   
+DM,FC Y android.hardware.radio@1.1::IRadio/slot1                                                               0/2        1610   
+DM,FC Y android.hardware.radio@1.1::IRadio/slot2                                                               0/2        1612   
+DM,FC Y android.hardware.radio@1.1::ISap/slot1                                                                 0/2        1610   
+DM,FC Y android.hardware.radio@1.1::ISap/slot2                                                                 0/2        1612   
+DM,FC Y android.hardware.radio@1.2::IRadio/slot1                                                               0/2        1610   
+DM,FC Y android.hardware.radio@1.2::IRadio/slot2                                                               0/2        1612   
+DM,FC Y android.hardware.radio@1.2::ISap/slot1                                                                 0/2        1610   
+DM,FC Y android.hardware.radio@1.2::ISap/slot2                                                                 0/2        1612   
+DM,FC Y android.hardware.radio@1.3::IRadio/slot1                                                               0/2        1610   
+DM,FC Y android.hardware.radio@1.3::IRadio/slot2                                                               0/2        1612   
+DM,FC Y android.hardware.radio@1.4::IRadio/slot1                                                               0/2        1610   
+DM,FC Y android.hardware.radio@1.4::IRadio/slot2                                                               0/2        1612   
+DM,FC Y android.hardware.radio@1.5::IRadio/slot1                                                               0/2        1610   
+DM,FC Y android.hardware.radio@1.5::IRadio/slot2                                                               0/2        1612   
+DM,FC Y android.hardware.sensors@1.0::ISensors/default                                                         1/2        1125   
+DM,FC Y android.hardware.tetheroffload.config@1.0::IOffloadConfig/default                                      0/1        996    
+DM    Y android.hardware.tetheroffload.control@1.0::IOffloadControl/default                                    0/1        996    
+DM,FC Y android.hardware.tetheroffload.control@1.1::IOffloadControl/default                                    0/1        996    
+DM,FC Y android.hardware.usb@1.0::IUsb/default                                                                 0/1        1128   
+DM,FC Y android.hardware.usb@1.1::IUsb/default                                                                 0/1        1128   
+DM,FC Y android.hardware.usb@1.2::IUsb/default                                                                 0/1        1128   
+DM,FC Y android.hardware.usb@1.3::IUsb/default                                                                 0/1        1128   
+DC,FM Y android.hidl.allocator@1.0::IAllocator/ashmem                                                          0/1        1111   
+X     Y android.hidl.base@1.0::IBase/Uim0                                                                      0/2        1610   
+X     Y android.hidl.base@1.0::IBase/Uim1                                                                      0/2        1612   
+X     Y android.hidl.base@1.0::IBase/UimLpa0                                                                   0/2        1610   
+X     Y android.hidl.base@1.0::IBase/UimLpa1                                                                   0/2        1612   
+X     Y android.hidl.base@1.0::IBase/ashmem                                                                    0/1        1111   
+X     Y android.hidl.base@1.0::IBase/com.qualcomm.qti.uceservice                                               0/1        1713   
+X     Y android.hidl.base@1.0::IBase/default                                                                   0/1        2585   
+X     Y android.hidl.base@1.0::IBase/default1                                                                  0/6        1132   
+X     Y android.hidl.base@1.0::IBase/deviceinfo                                                                0/2        1610   
+X     Y android.hidl.base@1.0::IBase/dpmQmiService                                                             0/1        1498   
+X     Y android.hidl.base@1.0::IBase/dspservice                                                                0/2        1136   
+X     Y android.hidl.base@1.0::IBase/gnss_vendor                                                               0/1        1121   
+X     Y android.hidl.base@1.0::IBase/imsradio0                                                                 0/2        1610   
+X     Y android.hidl.base@1.0::IBase/imsradio1                                                                 0/2        1612   
+X     Y android.hidl.base@1.0::IBase/imsrtpservice                                                             0/2        2152   
+X     Y android.hidl.base@1.0::IBase/legacy/0                                                                  0/5        1113   
+X     Y android.hidl.base@1.0::IBase/oemhook0                                                                  0/2        1610   
+X     Y android.hidl.base@1.0::IBase/oemhook1                                                                  0/2        1612   
+X     Y android.hidl.base@1.0::IBase/qti.ims.connectionmanagerservice                                          0/1        1713   
+X     Y android.hidl.base@1.0::IBase/slot1                                                                     0/2        1610   
+X     Y android.hidl.base@1.0::IBase/slot2                                                                     0/2        1612   
+X     Y android.hidl.base@1.0::IBase/software                                                                  0/7        1631   
+X     Y android.hidl.base@1.0::IBase/uimRemoteClient0                                                          0/2        1610   
+X     Y android.hidl.base@1.0::IBase/uimRemoteClient1                                                          0/2        1612   
+X     Y android.hidl.base@1.0::IBase/uimRemoteServer0                                                          0/2        1610   
+X     Y android.hidl.base@1.0::IBase/uimRemoteServer1                                                          0/2        1612   
+X     Y android.hidl.base@1.0::IBase/vppService                                                                0/2        1144   
+X     Y android.hidl.base@1.0::IBase/widevine                                                                  0/3        1116   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysession                                                        0/2        1577   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysessionaudiotrack                                              0/2        1577   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysessionimagetrack                                              0/2        1577   
+X     Y android.hidl.base@1.0::IBase/wifidisplaysessionvideotrack                                              0/2        1577   
+DC,FM Y android.hidl.manager@1.0::IServiceManager/default                                                      1/1        658    
+FM    Y android.hidl.manager@1.1::IServiceManager/default                                                      1/1        658    
+FM    Y android.hidl.manager@1.2::IServiceManager/default                                                      1/1        658    
+DC,FM Y android.hidl.token@1.0::ITokenManager/default                                                          1/1        658    
+FM    Y android.system.net.netd@1.0::INetd/default                                                             0/1        999    
+FM    Y android.system.net.netd@1.1::INetd/default                                                             0/1        999    
+FM    Y android.system.suspend@1.0::ISystemSuspend/default                                                     0/1        695    
+FM    Y android.system.wifi.keystore@1.0::IKeystore/default                                                    0/1        1557   
+DM,FC Y com.dsi.ant@1.0::IAnt/default                                                                          0/1        1112   
+DM,FC Y com.qualcomm.qti.dpm.api@1.0::IdpmQmi/dpmQmiService                                                    0/1        1498   
+DM,FC Y com.qualcomm.qti.imscmservice@2.0::IImsCmService/qti.ims.connectionmanagerservice                      0/1        1713   
+DM,FC Y com.qualcomm.qti.imscmservice@2.1::IImsCmService/qti.ims.connectionmanagerservice                      0/1        1713   
+DM,FC Y com.qualcomm.qti.imscmservice@2.2::IImsCmService/qti.ims.connectionmanagerservice                      0/1        1713   
+DM,FC Y com.qualcomm.qti.uceservice@2.0::IUceService/com.qualcomm.qti.uceservice                               0/1        1713   
+DM,FC Y com.qualcomm.qti.uceservice@2.1::IUceService/com.qualcomm.qti.uceservice                               0/1        1713   
+DM,FC Y com.qualcomm.qti.uceservice@2.2::IUceService/com.qualcomm.qti.uceservice                               0/1        1713   
+DM,FC Y com.qualcomm.qti.uceservice@2.3::IUceService/com.qualcomm.qti.uceservice                               0/1        1713   
+DM,FC Y vendor.display.config@2.0::IDisplayConfig/default                                                      0/4        1122   
+DM,FC Y vendor.dolby.hardware.dms@2.0::IDms/default                                                            0/1        1131   
+DM,FC Y vendor.qti.data.factory@2.0::IFactory/default                                                          0/1        1558   
+DM,FC Y vendor.qti.data.factory@2.1::IFactory/default                                                          0/1        1558   
+DM,FC Y vendor.qti.data.factory@2.2::IFactory/default                                                          0/1        1558   
+DM,FC Y vendor.qti.data.factory@2.3::IFactory/default                                                          0/1        1558   
+DM,FC Y vendor.qti.gnss@1.0::ILocHidlGnss/gnss_vendor                                                          0/1        1121   
+DM,FC Y vendor.qti.gnss@1.1::ILocHidlGnss/gnss_vendor                                                          0/1        1121   
+DM,FC Y vendor.qti.gnss@1.2::ILocHidlGnss/gnss_vendor                                                          0/1        1121   
+DM,FC Y vendor.qti.gnss@2.0::ILocHidlGnss/gnss_vendor                                                          0/1        1121   
+DM,FC Y vendor.qti.gnss@2.1::ILocHidlGnss/gnss_vendor                                                          0/1        1121   
+DM,FC Y vendor.qti.gnss@3.0::ILocHidlGnss/gnss_vendor                                                          0/1        1121   
+DM,FC Y vendor.qti.gnss@4.0::ILocHidlGnss/gnss_vendor                                                          0/1        1121   
+DM,FC Y vendor.qti.hardware.bluetooth_audio@2.0::IBluetoothAudioProvidersFactory/default                       0/7        1110   
+DM,FC Y vendor.qti.hardware.bluetooth_audio@2.1::IBluetoothAudioProvidersFactory/default                       0/7        1110   
+DM,FC Y vendor.qti.hardware.bluetooth_sar@1.0::IBluetoothSar/default                                           0/1        1112   
+DM,FC Y vendor.qti.hardware.bluetooth_sar@1.1::IBluetoothSar/default                                           0/1        1112   
+DM,FC Y vendor.qti.hardware.btconfigstore@2.0::IBTConfigStore/default                                          0/1        1112   
+DM,FC Y vendor.qti.hardware.cacert@1.0::IService/default                                                       0/1        2585   
+DM,FC Y vendor.qti.hardware.capabilityconfigstore@1.0::ICapabilityConfigStore/default                          0/3        1134   
+DM,FC Y vendor.qti.hardware.data.connection@1.0::IDataConnection/slot1                                         0/2        1610   
+DM,FC Y vendor.qti.hardware.data.connection@1.0::IDataConnection/slot2                                         0/2        1612   
+DM,FC Y vendor.qti.hardware.data.connection@1.1::IDataConnection/slot1                                         0/2        1610   
+DM,FC Y vendor.qti.hardware.data.connection@1.1::IDataConnection/slot2                                         0/2        1612   
+DM,FC Y vendor.qti.hardware.data.iwlan@1.0::IIWlan/slot1                                                       0/2        1610   
+DM,FC Y vendor.qti.hardware.data.iwlan@1.0::IIWlan/slot2                                                       0/2        1612   
+DM,FC Y vendor.qti.hardware.data.latency@1.0::ILinkLatency/default                                             0/1        1558   
+DM,FC Y vendor.qti.hardware.display.allocator@3.0::IQtiAllocator/default                                       0/4        1135   
+DM,FC Y vendor.qti.hardware.display.allocator@4.0::IQtiAllocator/default                                       0/4        1135   
+DM,FC Y vendor.qti.hardware.dsp@1.0::IDspService/dspservice                                                    0/2        1136   
+DM,FC Y vendor.qti.hardware.fm@1.0::IFmHci/default                                                             0/1        1112   
+DM,FC Y vendor.qti.hardware.radio.am@1.0::IQcRilAudio/slot1                                                    0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.am@1.0::IQcRilAudio/slot2                                                    0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.0::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.0::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.1::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.1::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.2::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.2::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.3::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.3::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.4::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.4::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.5::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.5::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.6::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.6::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.ims@1.7::IImsRadio/imsradio0                                                 0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.ims@1.7::IImsRadio/imsradio1                                                 0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.internal.deviceinfo@1.0::IDeviceInfo/deviceinfo                              0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.lpa@1.0::IUimLpa/UimLpa0                                                     0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.lpa@1.0::IUimLpa/UimLpa1                                                     0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.qcrilhook@1.0::IQtiOemHook/oemhook0                                          0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.qcrilhook@1.0::IQtiOemHook/oemhook1                                          0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@1.0::IQtiRadio/slot1                                                0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@1.0::IQtiRadio/slot2                                                0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.0::IQtiRadio/slot1                                                0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.0::IQtiRadio/slot2                                                0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.1::IQtiRadio/slot1                                                0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.1::IQtiRadio/slot2                                                0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.2::IQtiRadio/slot1                                                0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.2::IQtiRadio/slot2                                                0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.3::IQtiRadio/slot1                                                0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.3::IQtiRadio/slot2                                                0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.4::IQtiRadio/slot1                                                0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.qtiradio@2.4::IQtiRadio/slot2                                                0/2        1612   
+DM    Y vendor.qti.hardware.radio.uim@1.0::IUim/Uim0                                                           0/2        1610   
+DM    Y vendor.qti.hardware.radio.uim@1.0::IUim/Uim1                                                           0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.uim@1.1::IUim/Uim0                                                           0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.uim@1.1::IUim/Uim1                                                           0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.uim@1.2::IUim/Uim0                                                           0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.uim@1.2::IUim/Uim1                                                           0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.uim_remote_client@1.0::IUimRemoteServiceClient/uimRemoteClient0              0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.uim_remote_client@1.0::IUimRemoteServiceClient/uimRemoteClient1              0/2        1612   
+DM,FC Y vendor.qti.hardware.radio.uim_remote_server@1.0::IUimRemoteServiceServer/uimRemoteServer0              0/2        1610   
+DM,FC Y vendor.qti.hardware.radio.uim_remote_server@1.0::IUimRemoteServiceServer/uimRemoteServer1              0/2        1612   
+DM,FC Y vendor.qti.hardware.soter@1.0::ISoter/default                                                          0/1        1137   
+DM,FC Y vendor.qti.hardware.vpp@1.1::IHidlVppService/vppService                                                0/2        1144   
+DM,FC Y vendor.qti.hardware.vpp@1.2::IHidlVppService/vppService                                                0/2        1144   
+DM,FC Y vendor.qti.hardware.vpp@1.3::IHidlVppService/vppService                                                0/2        1144   
+DM,FC Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySession/wifidisplaysession                     0/2        1577   
+DM,FC Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySessionAudioTrack/wifidisplaysessionaudiotrack 0/2        1577   
+DM,FC Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySessionImageTrack/wifidisplaysessionimagetrack 0/2        1577   
+DM,FC Y vendor.qti.hardware.wifidisplaysession@1.0::IWifiDisplaySessionVideoTrack/wifidisplaysessionvideotrack 0/2        1577   
+DM,FC Y vendor.qti.ims.callinfo@1.0::IService/default                                                          0/1        1713   
+DM,FC Y vendor.qti.ims.factory@1.0::IImsFactory/default                                                        0/1        1713   
+DM,FC Y vendor.qti.imsrtpservice@3.0::IRTPService/imsrtpservice                                                0/2        2152   
+
+| All HIDL interfaces getService() has ever returned as a passthrough interface;
+| PIDs / processes shown below might be inaccurate because the process
+| might have relinquished the interface or might have died.
+| The Server / Server CMD column can be ignored.
+| The Clients / Clients CMD column shows all process that have ever dlopen'ed 
+| the library and successfully fetched the passthrough implementation.
+VINTF R Interface                                                                        Thread Use Server Clients
+FC    ? android.hardware.audio.effect@7.0::IEffectsFactory/default                       N/A        1110   1110
+FC    ? android.hardware.audio@7.0::IDevicesFactory/default                              N/A        1110   1110
+FC    ? android.hardware.bluetooth@1.0::IBluetoothHci/default                            N/A        1112   1112
+FC    ? android.hardware.camera.provider@2.4::ICameraProvider/legacy/0                   N/A        1113   1113
+FC    ? android.hardware.gatekeeper@1.0::IGatekeeper/default                             N/A        699    699
+FC    ? android.hardware.gnss@2.1::IGnss/default                                         N/A        1121   1121
+FC    ? android.hardware.sensors@1.0::ISensors/default                                   N/A        1125   1125
+DC,FM ? android.hidl.memory@1.0::IMapper/ashmem                                          N/A        N/A    1110 1187
+FC    ? com.dsi.ant@1.0::IAnt/default                                                    N/A        1112   1112
+FC    ? vendor.qti.gnss@4.0::ILocHidlGnss/gnss_vendor                                    N/A        1121   1121
+FC    ? vendor.qti.hardware.bluetooth_audio@2.1::IBluetoothAudioProvidersFactory/default N/A        1110   1110
+FC    ? vendor.qti.hardware.bluetooth_sar@1.1::IBluetoothSar/default                     N/A        1112   1112
+FC    ? vendor.qti.hardware.btconfigstore@2.0::IBTConfigStore/default                    N/A        1112   1112
+FC    ? vendor.qti.hardware.capabilityconfigstore@1.0::ICapabilityConfigStore/default    N/A        1134   1134
+DM,FC ? vendor.qti.hardware.display.mapper@3.0::IQtiMapper/default                       N/A        N/A    
+DM,FC ? vendor.qti.hardware.display.mapper@4.0::IQtiMapper/default                       N/A        N/A    1122 1211 1631 1757 2423 2545 2808 3215 3447 3629 5397 19270 22821 30138 30259
+FC    ? vendor.qti.hardware.fm@1.0::IFmHci/default                                       N/A        1112   1112
+FC    ? vendor.qti.hardware.soter@1.0::ISoter/default                                    N/A        1137   1137
+
+| All available HIDL passthrough implementations (all -impl.so files).
+| These may return subclasses through their respective HIDL_FETCH_I* functions.
+VINTF R Interface                                                                     Thread Use Server Clients
+X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib/hw/)                     N/A        N/A    1110
+X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib64/hw/)                   N/A        N/A    
+X     ? android.hardware.audio@7.0::I*/* (/vendor/lib/hw/)                            N/A        N/A    1110
+X     ? android.hardware.audio@7.0::I*/* (/vendor/lib64/hw/)                          N/A        N/A    
+X     ? android.hardware.bluetooth@1.0::I*/* (/vendor/lib64/hw/) (-qti)               N/A        N/A    1112
+X     ? android.hardware.camera.provider@2.4::I*/* (/vendor/lib/hw/)                  N/A        N/A    
+X     ? android.hardware.camera.provider@2.4::I*/* (/vendor/lib64/hw/)                N/A        N/A    1113
+X     ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib64/hw/) (-qti)              N/A        N/A    699
+X     ? android.hardware.gnss@2.1::I*/* (/vendor/lib/hw/) (-qti)                      N/A        N/A    
+X     ? android.hardware.gnss@2.1::I*/* (/vendor/lib64/hw/) (-qti)                    N/A        N/A    1121
+X     ? android.hardware.graphics.mapper@3.0::I*/* (/vendor/lib/hw/) (-qti-display)   N/A        N/A    1002
+X     ? android.hardware.graphics.mapper@3.0::I*/* (/vendor/lib64/hw/) (-qti-display) N/A        N/A    1001 1757 2423 2545 2552 2582 2585 2592 2596 2597 2598 2607 2611 2666 2698 2808 2850 3068 3202 3215 3423 3424 3445 3447 3461 3502 3513 3517 3538 3570 3574 3581 3602 3629 3714 4823 5397 18557 19270 19859 22221 22594 22821 22839 26196 26292 26477 26624 26709 27060 28718 28788 28827 28853 29181 29393 29444 29539 29540 29676 29802 29881 30069 30138 30259 30867 31019
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/) (-qti-display)   N/A        N/A    1002
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib64/hw/) (-qti-display) N/A        N/A    1001 1122 1211 1631 1757 2423 2545 2552 2582 2585 2592 2596 2597 2598 2607 2611 2666 2698 2808 2850 3068 3202 3215 3423 3424 3445 3447 3461 3502 3513 3517 3538 3570 3574 3581 3602 3629 3714 4823 5397 18557 19270 19859 22221 22594 22821 22839 26196 26292 26477 26624 26709 27060 28718 28788 28827 28853 29181 29393 29444 29539 29540 29676 29802 29881 30069 30138 30259 30867 31019
+X     ? android.hardware.sensors@1.0::I*/* (/vendor/lib/hw/)                          N/A        N/A    
+X     ? android.hardware.sensors@1.0::I*/* (/vendor/lib64/hw/)                        N/A        N/A    1125
+X     ? android.hidl.memory@1.0::I*/* (/vendor/lib/hw/)                               N/A        N/A    1110
+X     ? android.hidl.memory@1.0::I*/* (/vendor/lib64/hw/)                             N/A        N/A    1187
+X     ? com.dsi.ant@1.0::I*/* (/vendor/lib64/hw/)                                     N/A        N/A    1112
+X     ? vendor.qti.gnss@4.0::I*/* (/vendor/lib64/hw/)                                 N/A        N/A    1121
+X     ? vendor.qti.hardware.alarm@1.0::I*/* (/vendor/lib64/hw/)                       N/A        N/A    
+X     ? vendor.qti.hardware.bluetooth_audio@2.1::I*/* (/vendor/lib/hw/)               N/A        N/A    1110
+X     ? vendor.qti.hardware.bluetooth_sar@1.1::I*/* (/vendor/lib64/hw/)               N/A        N/A    1112
+X     ? vendor.qti.hardware.btconfigstore@1.0::I*/* (/vendor/lib64/hw/)               N/A        N/A    
+X     ? vendor.qti.hardware.btconfigstore@2.0::I*/* (/vendor/lib64/hw/)               N/A        N/A    1112
+X     ? vendor.qti.hardware.capabilityconfigstore@1.0::I*/* (/vendor/lib64/hw/)       N/A        N/A    1134
+X     ? vendor.qti.hardware.fm@1.0::I*/* (/vendor/lib64/hw/)                          N/A        N/A    1112
+X     ? vendor.qti.hardware.soter@1.0::I*/* (/vendor/lib64/hw/)                       N/A        N/A    1137
+

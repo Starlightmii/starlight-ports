@@ -1,0 +1,4 @@
+/system/my_product/priv-app/InstallerX u:object_r:system_file:s0
+/system/my_product/priv-app/InstallerX/InstallerX\.apk u:object_r:system_file:s0
+/system/system/etc/permissions/privapp-permissions-com\.rosan\.installer\.x\.revived\.xml u:object_r:system_file:s0
+/system/system/etc/sysconfig/installerx-hiddenapi-allowlist\.xml u:object_r:system_file:s0

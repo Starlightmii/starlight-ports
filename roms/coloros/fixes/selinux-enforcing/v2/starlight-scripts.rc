@@ -1,0 +1,28 @@
+service starlight-about /system/bin/sh /vendor/bin/starlight-about.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:init:s0
+    disabled
+    oneshot
+
+service starlight-cts /system/bin/sh /vendor/bin/starlight-cts.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:init:s0
+    disabled
+    oneshot
+
+service starlight-perf /system/bin/sh /vendor/bin/starlight-perf.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:init:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start starlight-about
+    start starlight-cts
+    start starlight-perf

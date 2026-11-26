@@ -1,0 +1,19 @@
+;; Starlight COS17 V9 - predicted rules for baked init-shelld services
+;; Not observed in V8 logs (enforcing never reached late_start); compile-only candidates.
+;; Covers torchd + IMS bind service: /data/local/tmp staging, system_ext APK bind,
+;; sysfs LED writes, and settings_global.xml reads.
+
+(allow init vendor_qti_init_shell_exec (file (execute execute_no_trans getattr open read map)))
+;; kaorihelper is labeled system_file; init must run it in the init domain.
+(allow init system_file (file (execute execute_no_trans getattr open read map)))
+(allow init shell_data_file (dir (search write add_name remove_name)))
+(allow init shell_data_file (file (create read write getattr setattr unlink)))
+(allow init system_file (file (mounton)))
+(allow init sysfs (file (open write getattr)))
+(allow init system_data_file (dir (search open read getattr)))
+(allow init system_data_file (file (read open getattr)))
+;; AOD gate marker and CTS/AOD binder calls from init-domain scripts.
+(allow init system_data_file (dir (write add_name remove_name)))
+(allow init system_data_file (file (create write getattr setattr)))
+(allow init system_server (binder (call)))
+(allow init activity_service (service_manager (find)))

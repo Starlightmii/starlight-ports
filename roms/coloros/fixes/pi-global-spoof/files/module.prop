@@ -1,0 +1,6 @@
+id=starlight_pi_spoof
+name=Starlight PI Global Spoof
+version=v1.0
+versionCode=1
+author=Starlight Ports
+description=Spoofs the system build identity to a Play-certified Pixel 6a (bluejay) Android 17 release build with resetprop -n before zygote. Required for MEETS_DEVICE_INTEGRITY on this port because PIF inject-s PROP-VIRT is unavailable and KSU-Next cannot mount module system/ overlays.

@@ -1,0 +1,10 @@
+service starlight-selftest /system/bin/sh /vendor/bin/starlight-selftest.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:init:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start starlight-selftest

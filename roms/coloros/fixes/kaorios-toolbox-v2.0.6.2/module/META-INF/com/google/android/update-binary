@@ -1,0 +1,155 @@
+#!/sbin/sh
+#################
+# Starlight Integrity (Kaorios) — recovery / KernelSU module installer
+#
+# Works in two situations:
+#   1. Flashed from the KernelSU / Magisk manager  -> uses install_module
+#   2. Flashed from a custom recovery (OrangeFox/TWRP) -> installs the module
+#      tree straight into /data/adb/modules/<id> (no ksud needed).
+#
+# OrangeFox/TWRP call this as: update-binary <OUTFD> <ZIPFILE> <UPDATEDIR>
+# Magisk/KSU call it as:       update-binary <OUTFD> <ZIPFILE>
+#################
+
+umask 022
+
+OUTFD="$2"
+ZIPFILE="$3"
+
+if [ -z "$ZIPFILE" ]; then
+  # Some callers use $1 for the zip; pick whichever arg looks like a zip.
+  for a in "$@"; do
+    case "$a" in
+      *.zip) ZIPFILE="$a" ;;
+    esac
+  done
+fi
+
+# ui_print must write to the fd the recovery gave us.
+if [ -n "$OUTFD" ] && [ -e "/proc/self/fd/$OUTFD" ]; then
+  ui_print() { echo "$1" >&"$OUTFD"; echo "$1"; }
+else
+  ui_print() { echo "$1"; }
+fi
+
+MODID="starlight_kaorios_integrity"
+MODPATH="/data/adb/modules/$MODID"
+
+abort() {
+  ui_print "! $1"
+  exit 1
+}
+
+ui_print " "
+ui_print "=========================================="
+ui_print " Starlight Integrity (Kaorios Toolbox v2.0.6.2)"
+ui_print " Starlight ColorOS 17 / sweetin"
+ui_print "=========================================="
+ui_print " "
+
+[ -n "$ZIPFILE" ] || abort "ZIPFILE not set (args: $*)"
+[ -f "$ZIPFILE" ] || abort "Cannot find $ZIPFILE"
+
+# ---------------------------------------------------------------------------
+# 1) Preferred path: KernelSU / Magisk manager (util_functions.sh present)
+# ---------------------------------------------------------------------------
+if [ -f /data/adb/ksu/util_functions.sh ]; then
+  . /data/adb/ksu/util_functions.sh
+  ui_print "[*] KernelSU detected -> native module install"
+  install_module
+  exit 0
+fi
+
+if [ -f /data/adb/magisk/util_functions.sh ]; then
+  . /data/adb/magisk/util_functions.sh
+  ui_print "[*] Magisk detected -> native module install"
+  install_module
+  exit 0
+fi
+
+# ---------------------------------------------------------------------------
+# 2) Recovery path: install the module tree by hand.
+#    A recovery kernel is not KSU-aware, so ksud cannot be used here.
+#    We drop the module into /data/adb/modules/<id>; the KSU kernel picks it
+#    up on the next boot.
+# ---------------------------------------------------------------------------
+ui_print "[*] Recovery install (no KSU in recovery kernel)"
+
+mkdir -p "$MODPATH" || abort "Cannot create $MODPATH"
+
+UI="/tmp/starlight_integrity_ui.$$"
+: > "$UI"
+
+cd /tmp || abort "Cannot cd /tmp"
+
+# Extract everything except the installer metadata.
+if ! unzip -o "$ZIPFILE" -x 'META-INF/*' -d "$MODPATH" > "$UI" 2>&1; then
+  ui_print "! unzip failed:"
+  cat "$UI"
+  rm -f "$UI"
+  abort "Extraction failed"
+fi
+rm -f "$UI"
+
+# The zip stores the module files at the root, but the update-binary /
+# updater-script also live under META-INF (excluded above). Make sure the
+# module tree is where it belongs.
+if [ -d "$MODPATH/system" ] || [ -f "$MODPATH/module.prop" ]; then
+  :
+else
+  # Some recoveries unpack into a single top folder; flatten if needed.
+  INNER="$(ls "$MODPATH" 2>/dev/null | grep -v '^META-INF$' | head -n 1)"
+  if [ -n "$INNER" ] && [ -d "$MODPATH/$INNER" ]; then
+    ui_print "[*] Flattening nested folder: $INNER"
+    (cd "$MODPATH" && cp -a "$INNER"/. . && rm -rf "$INNER")
+  fi
+fi
+
+[ -f "$MODPATH/module.prop" ] || abort "module.prop missing after extraction"
+[ -f "$MODPATH/system/framework/framework.jar" ] || abort "patched framework.jar missing"
+[ -f "$MODPATH/system/framework/services.jar" ] || abort "patched services.jar missing"
+
+# ---------------------------------------------------------------------------
+# 3) Permissions and SELinux labels
+# ---------------------------------------------------------------------------
+ui_print "[*] Setting permissions and SELinux labels"
+
+chmod 0755 "$MODPATH" 2>/dev/null
+chmod 0644 "$MODPATH/module.prop" 2>/dev/null
+chmod 0755 "$MODPATH/service.sh" 2>/dev/null
+chmod 0755 "$MODPATH/action.sh" 2>/dev/null
+chmod 0755 "$MODPATH/customize.sh" 2>/dev/null
+chmod 0755 "$MODPATH/starlight_test.sh" 2>/dev/null
+chmod 0644 "$MODPATH/system.prop" 2>/dev/null
+chmod 0644 "$MODPATH/system/etc/permissions/com.kousei.kaorios.xml" 2>/dev/null
+chmod 0644 "$MODPATH/system/framework/framework.jar" 2>/dev/null
+chmod 0644 "$MODPATH/system/framework/services.jar" 2>/dev/null
+chmod 0755 "$MODPATH/system/priv-app/KaoriosToolbox/KaoriosToolbox.apk" 2>/dev/null
+chmod 0644 "$MODPATH/system/lib64/"*.so 2>/dev/null
+chmod 0644 "$MODPATH/system/lib/"*.so 2>/dev/null
+
+# Directories 0755
+find "$MODPATH" -type d -exec chmod 0755 {} \; 2>/dev/null
+
+# SELinux: everything under a KSU module is system_file.
+if command -v chcon >/dev/null 2>&1; then
+  chcon -R u:object_r:system_file:s0 "$MODPATH" 2>/dev/null
+fi
+
+# KernelSU reads this flag; make sure it is absent so the module is active.
+rm -f "$MODPATH/disable" 2>/dev/null
+rm -f "$MODPATH/remove" 2>/dev/null
+
+# Stale staging dir from a previous (failed) install would shadow this one.
+rm -rf "/data/adb/modules_update/$MODID" 2>/dev/null
+
+ui_print ""
+ui_print "[*] Installed to: $MODPATH"
+ui_print "[*] Reboot to activate. Then run:"
+ui_print "    sh $MODPATH/starlight_test.sh"
+ui_print ""
+ui_print "[*] First boot after install will be slower (ART recompiles"
+ui_print "    framework.jar / services.jar)."
+ui_print ""
+
+exit 0

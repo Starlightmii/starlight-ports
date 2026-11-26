@@ -1,0 +1,97 @@
+fix_id: starlight-charging-animation
+name: "Starlight quickboot offline-charging animation"
+rom: coloros
+component: quickboot
+severity: cosmetic
+status: applied-v2-tree-not-boot-tested
+v8_live_status: "V8 live charging animation works perfectly; V9 keeps the V8 frames unchanged. Do not regenerate or replace them."
+version: v1.0
+date: "2026-11-01"
+target_tree: /data/DNA/DNA_V2_FINAL
+
+symptom: >-
+  The ColorOS 17 port boots into the OPPO quickboot charger UI. The normal wired
+  charging animation is a bare grey ring with a green progress arc and no
+  Starlight identity; sweet's 33 W wired charging capability is not shown.
+
+goal: >-
+  Restyle the primary wired charging animation in the Starlight theme (dark
+  blue/purple nebula, twinkling starfield, gold 33 W badge, Starlight wordmark,
+  gold progress arc) while preserving the OPPO originals and keeping the exact
+  frame count, canvas size, ring geometry, and file names so libquickboot
+  composites the battery percentage digits exactly as before.
+
+asset_schema:
+  runtime_lookup: >-
+    libquickboot.so references /my_product/media/quickboot/ and
+    system_ext/etc/media/quickboot/ (plus op818/); my_product is the
+    product-level override. _back.png names are referenced but absent from both
+    shipped directories.
+  sets:
+    boot_charger_NN: normal wired gauge, no text, green arc (HERO for 33 W sweet)
+    boot_charger_s_NN: VOOC
+    boot_charger_s_v_NN: SUPERVOOC
+    boot_charger_s_v_2_NN: SUPERVOOC 2.0 (1440x3216 in my_product)
+    boot_charger_f_v_NN, boot_charger_f_s_v_NN: FLASHCHARGE (system_ext, 1080x2400)
+    boot_charger_wireless_NN, boot_charger_wireless_novooc_NN: wireless
+    boot_charger_number_*: percentage digit sprites (60x96 RGBA) + '%' (60x56)
+  hero_set:
+    dir: my_product/media/quickboot
+    files: boot_charger_01..25.png, boot_charger_empty.png, boot_charger_full.png
+    canvas: 1440x3168 RGBA, fully opaque
+    ring: centre 719.5,1581.5; centreline radius 218; stroke 12; track #222222
+    animation: green arc grows clockwise from top; frame 1 = 0 deg, frame i =
+      i/25*360, frame 25 = full ring; digits are composited at ring centre.
+  why_not_vooc: >-
+    sweet has no OPPO VOOC/SuperVOOC charge IC. libquickboot falls back to the
+    normal animation when the OPPO fastcharger node is unavailable ("open
+    fastcharger failed, set normal anim"), so the plain set is the wired hero.
+
+design: >-
+  Full-canvas deep-space nebula (#0b1026 / #2a1a5e family) with a faint gold
+  halo behind the ring, ~190 twinkling stars (white / ice blue / gold) plus
+  seven 4-point sparkles. The gauge keeps the OPPO ring centre, radius and
+  stroke; the charged arc is a gold gradient (#ffd76a -> #ff9a3d) with a white
+  comet head, and the uncharged track stays cool grey-blue. A gold
+  "33W FAST CHARGE" pill sits above the ring; a gradient "Starlight" wordmark
+  sits below it; "STARLIGHT" and "STARLIGHT PORTS // SWEETIN // SM7150" frame the
+  screen. The centre 300x180 area is kept clear for the percentage digits.
+
+implementation: >-
+  scripts/make-quickboot-frames.py renders all 27 frames procedurally with
+  Pillow + NumPy (1440x3168 RGBA, optimize). It refuses to run unless every
+  source frame is present at 1440x3168. Frames are staged, checksum-verified,
+  then copied over the my_product originals with cp -f, chown 0:0, chmod 0644
+  and chcon u:object_r:system_file:s0. system_ext/etc/media/quickboot is left
+  untouched as the OPPO fallback.
+
+replaced_files:
+  dir: my_product/media/quickboot
+  count: 27
+  names: boot_charger_01..25.png, boot_charger_empty.png, boot_charger_full.png
+  count_before: 193
+  count_after: 193
+
+backup:
+  dir: /data/DNA/v2_work/quickboot_oppo_original
+  my_product: 193 files
+  system_ext: 238 files
+  checksum_manifest: /data/DNA/v2_work/quickboot_oppo_original/replaced_files.sha256
+
+verification:
+  - all 27 placed files sha256-match the host-rendered frames
+  - all 27 backup originals pass sha256sum -c replaced_files.sha256
+  - system_ext (238 files) is byte-identical to its backup
+  - pulled samples decode as PNG 1440x3168 RGBA
+  - 0644 root:root u:object_r:system_file:s0
+  - directory count unchanged at 193; du 14127 KB (was 7343 KB)
+
+not_done: >-
+  No reboot, no flash, no live runtime test: the running v1 DSU mounts
+  read-only /my_product, so the new frames are verified on disk only. The v2
+  image repack and a charger-boot test are required to see them.
+
+notes: >-
+  OPPO originals are preserved in the backup and in the untouched system_ext
+  copy. If a future change needs the old animation active again, copy the
+  backup back and reapply the SELinux label.

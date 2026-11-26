@@ -1,0 +1,128 @@
+fix_id: starlight-camera-upscale
+name: "Starlight Camera v2.0 — real Tensei port, auto-upscale fix, circular star button"
+rom: coloros
+component: camera
+severity: feature
+status: staged-not-device-tested
+registration_status: staged
+version: "v2.0 (versionCode 64764892)"
+date: "2026-11-12"
+updated: "2026-11-12"
+
+purpose: >-
+  Replace the previous LMC 8.4 R17 upscale path with the actual pipeline used
+  by the Tensei app, fix the auto-upscale trigger that never fired unless the
+  filename contained "_Starlight", and replace the old UP chip with a circular
+  star button (tap = ON/OFF, hold = process latest). The APK is built from the
+  live v37 APK so all existing Starlight Camera features remain.
+
+background:
+  tensei_finding: >-
+    Tensei (com.tensei.upscale 1.0) is not an AI upscaler. It has no model
+    assets, no TFLite/ONNX/NCNN/MNN runtime, and only
+    libandroidx.graphics.path.so as native code. Its pipeline is Canvas
+    drawBitmap with FILTER_BITMAP_FLAG, ColorMatrix saturation 1.15 + contrast
+    1.15 (translate -19.125), RenderScript ScriptIntrinsicConvolve3x3 cross
+    kernel [0,-1,0,-1,5,-1,0,-1,0], 24 MP cap, and JPEG q100.
+  previous_build: >-
+    v32/v35 used a stronger full 3x3 kernel (-0.22/1.88) and q96, which
+    produced halos and amplified noise. The auto trigger was also gated on a
+    filename token that normal captures never contain.
+  evidence:
+    - /tmp/opencode/tensei_work/tensei-upscale.apk
+    - /tmp/opencode/tensei_port/tensei_src/sources/com/tensei/upscale/ImageProcessor.java
+    - /tmp/opencode/tensei_work/enhance.asm
+    - agents/results/lmc84-upscale-v2/TENSEI_ANALYSIS.md
+
+payload:
+  apk:
+    path: agents/results/lmc84-upscale-v2/artifacts/Starlight-Camera-v2.0.apk
+    archive_copy: /home/starlight/lmc_archive/Starlight-Camera-v2.0.apk
+    size: 138323074
+    sha256: 8da84b66dd5b6381787c7ebf16c918bedde1e4d2dd582195dc6146e6af00afa2
+    package: com.google.android.GoogleCameraLMCR17
+    versionCode: 64764892
+    versionName: 8.4.300.414775575.19-Starlight
+    min_sdk: 29
+    target_sdk: 29
+    signer_dn: "CN=Starlight Ports, OU=Ports, O=Starlight, C=IN"
+    signer_sha256: c4765c669fd97b6dcfd32d1cb600dd3174d7009138797ba9f1a6e47600a39186
+    classes4_dex_sha256: b74e1b72c58d82f9f3c1ab0cc62b1dbed151578a0ff66617bb1ef446d51a90cf
+    classes4_classes: 29
+  config:
+    path: roms/coloros/fixes/starlight-camera-upscale/files/Starlight_Master.xml
+    staged_copy: agents/results/lmc84-upscale-v2/artifacts/Starlight_Master.xml
+    sha256: 1dfa83924d66cd50ccedbb4f58a80aa27f4fbb885a30c465a3d9ac44cf3f7ddc
+    original_sha256: cfc523b4fbcfbcfde1b2663f8960b8482fc09482194ae174b73d09505737d61c
+  source:
+    - agents/results/lmc84-upscale-v2/src/StarlightProvider.java
+    - agents/results/lmc84-upscale-v2/src/StarlightSR.java
+  patch:
+    - agents/results/lmc84-upscale-v2/patches/Starlight_Master.v1-to-v2.diff
+
+changes:
+  provider:
+    - "UPSCALE_JPEG_QUALITY: 96 -> 98"
+    - "upscaleOnce(): return StarlightSR.process() result instead of unconditional true"
+    - "nameImage(): auto-upscale on every capture when PREF_UPSCALE is true; no _Starlight filename gate"
+    - "circular 56x56 star button, tag starlight_upscale_button, tap toggles, long-press processes latest"
+    - "button hidden in video and when pref_starlight_upscale_button_key=false"
+  sr:
+    - "EXIF orientation baked into pixels"
+    - "multi-step 2x resampling for 3x/4x"
+    - "exact Tensei color matrix (sat 1.15, contrast 1.15, translate -19.125)"
+    - "edge-gated luma unsharp (amount 0.35, threshold 3)"
+    - "96-row banded processing"
+    - "JPEG q98, atomic .tmp rename, MediaScanner"
+    - "24 MP cap, OOM retry halves cap up to 3 attempts"
+  resources:
+    - "camera_preferences.xml: Auto upscale (Starlight SR) title/summary"
+    - "camera_preferences.xml: Show upscale button switch"
+    - "apktool.yml: versionCode 64764892, versionName 8.4.300.414775575.19-Starlight"
+  config:
+    - "pref_ois_key 1 -> 0 (no OIS hardware)"
+    - "pref_4k_60fps_key 1 -> 0 (HAL has no 4K60)"
+    - "pref_video_resolution RES_1080P -> RES_2160P (4K30 verified)"
+    - "pref_max_zoom_key 16 -> 30"
+    - "pref_camera_picturesize_5th_key 4000x3000 -> 9000x12000 (108MP S5KHM2; experimental)"
+
+verification:
+  build:
+    - "javac -source 8 -target 8 -> 0"
+    - "d8 --min-api 29 -> 0, 29 classes"
+    - "apktool b --use-aapt2 -> 0"
+    - "apksigner verify --min-sdk-version 24 -v -> v2 true, v3 true"
+    - "aapt2 dump badging -> versionCode 64764892"
+    - "xmllint --noout Starlight_Master.xml -> OK"
+    - "APK entry list matches live v37 except META-INF signature files"
+  device:
+    - "adb devices -> empty"
+    - "ssh 172.30.226.81:8022 -> Connection refused"
+    - "ssh 10.112.96.103:8022 -> Connection refused"
+    - "not installed, not captured, not logcatted"
+
+install:
+  fresh:
+    - "adb uninstall com.google.android.GoogleCameraLMCR17"
+    - "adb install agents/results/lmc84-upscale-v2/artifacts/Starlight-Camera-v2.0.apk"
+  update:
+    - "adb install -r will fail: signature changed from CN=Test to CN=Starlight Ports"
+    - "use fresh install, or re-sign with the original CN=Test private key"
+  config:
+    - "push Starlight_Master.xml to the LMC external config directory and restart the camera"
+  rollback:
+    - "uninstall v2.0, install /home/starlight/lmc_archive/v37_upscale_cycle.apk"
+
+risks:
+  - "No device test; the jadx-derived provider may still have a runtime-only decompilation bug."
+  - "New signing key breaks in-place update; app data/settings are lost on uninstall."
+  - "pref_camera_picturesize_5th_key=9000x12000 is experimental; revert to 4000x3000 if 108MP mode misbehaves."
+  - "24 MP cap means 12 MP 2x output is about 1.41x (4242x5656), not true 2x."
+  - "Output JPEG has no EXIF; orientation is baked into pixels."
+  - "No AI model was added; this is the real Tensei graphics pipeline, not neural SR."
+
+pending:
+  - "Install on a reachable device, import config, capture with auto ON, verify Upscaled_*.jpg."
+  - "Test tap OFF and long-press latest."
+  - "Check logcat for StarlightSR/StarlightProvider FATAL or ANR."
+  - "If 108MP mode fails, restore pref_camera_picturesize_5th_key=4000x3000."

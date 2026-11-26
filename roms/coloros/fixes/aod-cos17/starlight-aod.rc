@@ -1,0 +1,15 @@
+# Starlight — ColorOS 17 AOD first-boot enabler (sweetin).
+# Install to /vendor/etc/init/starlight-aod.rc, script to
+# /vendor/bin/starlight-aod.sh (0755, u:object_r:vendor_qti_init_shell_exec:s0),
+# rc 0644 u:object_r:vendor_configs_file:s0.
+# Not baked in V8; apply.sh is the live path until the next image build.
+
+service starlight-aod /system/bin/sh /vendor/bin/starlight-aod.sh
+    user root
+    group root system
+    seclabel u:r:init:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start starlight-aod

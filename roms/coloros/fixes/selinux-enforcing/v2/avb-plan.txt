@@ -1,0 +1,20 @@
+# V2 AVB / vbmeta / cmdline plan (not executed)
+
+## Boot cmdline (baseline Lunaris AOSP, 2026-11-19)
+No `androidboot.selinux=permissive` token is present — good. Do not add it.
+Keep existing tokens unchanged; only change kernel/dtbo if V2-09 proves compatibility.
+
+## vbmeta (generate in V2-09)
+avbtool is available at /usr/bin/avbtool. Use unsigned flags=3 images:
+  avbtool make_vbmeta_image --flags 3 --output vbmeta.img
+  avbtool make_vbmeta_image --flags 3 --output vbmeta_system.img
+flags=3 disables hashtree verification and vbmeta verification. This is independent of SELinux mode.
+
+## Firmware
+MIUI Global firmware zip contains boot.img but no vbmeta files; generate new ones.
+Do not reuse donor vbmeta (wrong device).
+
+## Safety
+- Recovery partition untouched.
+- Keep V8/MIUI rollback assets off-phone.
+- Verify with avbtool info_image before packing.

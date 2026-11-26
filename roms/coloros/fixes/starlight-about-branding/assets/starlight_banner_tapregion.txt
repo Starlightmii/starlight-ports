@@ -1,0 +1,22 @@
+Starlight banner — Developer button tap region
+================================================
+Canvas: 1080 x 1080 (starlight_banner.mp4 and starlight_banner.png)
+
+Primary pill (gold, visible):
+  x = 96
+  y = 898
+  w = 552
+  h = 100
+  => left 96, top 898, right 648, bottom 998
+
+Padded touch target (dark socket, recommended for Android hit-testing / a11y 48dp+):
+  x = 86
+  y = 888
+  w = 572
+  h = 120
+
+URL: https://github.com/starlightmii
+SVG: <a href="https://github.com/starlightmii" target="_blank"> wraps the button group.
+
+The button layer is composited last and is static in every video frame, so the
+gold pixel mask does not move.

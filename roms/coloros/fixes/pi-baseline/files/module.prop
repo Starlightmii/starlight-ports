@@ -1,0 +1,6 @@
+id=starlight_pi_baseline
+name=Starlight Integrity Baseline
+version=v1.0
+versionCode=1
+author=Starlight Ports
+description=Applies the OEM lock-state properties Play Integrity reads (ro.boot.flash.locked=1, verifiedbootstate=green, vbmeta.device_state=locked, veritymode, secureboot.lockstate, oem_unlock_allowed=0) on every boot, using resetprop -n. Does not touch the build identity, because spoofing that breaks the Play Store licensing and makes every Play Integrity verdict read UNEVALUATED.

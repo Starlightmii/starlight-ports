@@ -1,0 +1,121 @@
+fix_id: starlight-gsidfix-unencrypted-data
+name: "Starlight GSIDFix for Android 17 unencrypted /data"
+rom: coloros
+component: dsu
+severity: critical
+status: dsu-boot-verified-unstable
+boot_verified: "2026-10-30"
+boot_report: ../../logs/2026-10-30-x9u-dsu-boot-success.md
+version: v17.1-starlight.1
+date: "2026-10-29"
+
+symptom: >-
+  DSU installation on sweetin fails because stock gsid refuses to map images
+  when /data is unencrypted F2FS directly on /dev/block/sda34. libfiemap
+  reports: "Cannot map image: /data must be mounted on top of device-mapper."
+
+root_cause: >-
+  Android 14+ libfiemap removed the loop-device fallback for /data that is not
+  backed by device-mapper. sweetin's ColorOS 17 /data is unencrypted and mounted
+  directly from /dev/block/sda34 with ro.crypto.state=unsupported, so the stock
+  Android 17 gsid cannot create the DSU backing images.
+
+implementation: >-
+  Runtime KernelSU Next module. At sys.boot_completed=1 it creates a tmpfs at
+  /dev/gsid-fix17, copies the patched arm64 gsid binary, applies gsid_exec,
+  bind-mounts it over /system/bin/gsid in the init mount namespace, and runs a
+  gsi_tool status health check. No boot-image patch, no system overlay, and no
+  write to the on-disk stock gsid.
+
+upstream: >-
+  stelios333/gsid-fix-magisk (original project) and
+  Maga-King/gsid-fix-android17-hyperos (Android 17 adaptation, v17.1-local).
+  Starlight Ports repacked the module, added credits, and performed the sweetin
+  validation and documentation.
+
+affected_files:
+  - path: /system/bin/gsid
+    action: tmpfs bind mount after sys.boot_completed=1
+    source: module/bin/gsid
+    sha256: a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48
+    stock_sha256: 9d6983167c6e904601540021f2ab4d9e3eaec88be8e24f5bbc979352c1ac7312
+    persistent: false
+  - path: /dev/gsid-fix17/gsid
+    action: runtime tmpfs staging copy
+    source: module/bin/gsid
+    sha256: a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48
+    persistent: false
+
+changes:
+  - description: "Add Android 17 native gsid loop fallback for unencrypted /data."
+    command: "ksud module install Starlight-GSIDFix-Android17-sweetin-v17.1-starlight.1.zip"
+    reversible: true
+  - description: "Activate the patched gsid after boot without replacing the on-disk stock file."
+    command: "sh /data/adb/modules/GSIDFix/service.sh"
+    reversible: true
+  - description: "Starlight repack credits upstream authors in module.prop and STARLIGHT-CREDITS.md."
+    command: ""
+    reversible: true
+
+verification:
+  - "After reboot, activation.log records: normal, [0] dsu, Active: native GSID with loop fallback."
+  - "/system/bin/gsid, /dev/gsid-fix17/gsid, and module/bin/gsid all have SHA-256 a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48."
+  - "/dev/gsid-fix17 is a tmpfs and /system/bin/gsid is a runtime tmpfs bind mount."
+  - "gsi_tool status returns normal / [0] dsu after activation."
+  - "ro.crypto.state=unsupported and /data is directly mounted from /dev/block/sda34, confirming the target layout."
+  - "DSU boot verified on 2026-10-30: sys.boot_completed=1, ro.gsid.image_running=1, ColorOS Setup completed, and a KernelSU root SSH shell is available."
+  - "The live DSU is unstable; see ../../logs/2026-10-30-x9u-dsu-boot-success.md."
+
+current_state: >-
+  The module is installed and active on sweetin. The first DSU boot failed into
+  fastboot because the installed system_gsi image contained stock gsid and the
+  KernelSU module only patches gsid after normal boot. At 23:51 IST the
+  installed system_gsi was replaced with the working ext4 system image patched
+  to contain the Starlight gsid; the image was padded to the existing
+  7,609,503,744-byte DSU size and gsi_tool enable -s set the one-shot boot flag.
+  The X9U DSU booted on 2026-10-30, Setup completed, and a KernelSU root shell
+  is available. gsi_tool status reports running/installed/disabled; disabled is
+  the consumed one-shot flag. The live DSU is unstable: DSU /data is 99% full
+  (~30 MB free), mi_ric_run/vendor.atfwd crash loops are runtime-stopped only,
+  and telephony/camera/NFC remain broken. See the 2026-10-30 boot report.
+
+rollback:
+  - "Run /data/adb/modules/GSIDFix/rollback.sh to unmount the runtime bind for the current boot."
+  - "Create /data/adb/modules/GSIDFix/disable or remove the module directory, then reboot."
+  - "If boot fails, use KernelSU Next safe mode or recovery and remove both /data/adb/modules/GSIDFix and /data/adb/modules_update/GSIDFix. Do not format /data."
+  - "The on-disk /system/bin/gsid is untouched; removing the module restores the stock binary on the next boot."
+
+artifacts:
+  - path: artifacts/Starlight-GSIDFix-Android17-sweetin-v17.1-starlight.1.zip
+    status: installed-boot-verified
+    sha256: e9ec01c9928de9fa3735d2f463330ae39c444accc24eff97f28fa800ffc731f3
+  - path: artifacts/upstream/GSID-Fix-Android17-HyperOS-v17.1-local.zip
+    status: upstream-reference
+    sha256: 0f8063d1845ada2e25add58e4551669ca062917d209aca85dca0510e52a61c27
+  - path: module/bin/gsid
+    status: patched-binary
+    sha256: a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48
+
+source_artifacts:
+  - path: provenance/upstream-module.prop
+    origin: "Upstream GSIDFix v17.1-local module metadata"
+  - path: module/patch-report.json
+    origin: "Upstream native patch report; source sha256 7dd2a8fb91af345d6e7b8cdb2ea4f64f583421d16041af212abdbc7d06f574ea; output a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48"
+  - path: module/LICENSE
+    origin: "GPL-2.0"
+
+references:
+  - "https://github.com/stelios333/gsid-fix-magisk"
+  - "https://github.com/Maga-King/gsid-fix-android17-hyperos"
+  - "roms/coloros/logs/2026-10-29-coloros17-sweet-v1-port-analysis.md"
+  - "docs/reports/2026-10-29-coloros17-sweet-v1-no-boot-log-analysis.md"
+
+credits:
+  upstream:
+    - "stelios333 — original gsid-fix-magisk"
+    - "Maga-King — Android 17 / HyperOS adaptation"
+    - "OPPO / ColorOS / HyperOS and AOSP — original gsid binary and platform interfaces"
+  starlight:
+    - "Starlight Ports — sweetin validation, DSU diagnosis, repack, logs, documentation"
+
+author: "Starlight Ports; upstream stelios333 and Maga-King"

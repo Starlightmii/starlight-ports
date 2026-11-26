@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.starlight.torchnative"
+    android:versionCode="6"
+    android:versionName="2.3">
+
+    <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="35" />
+
+    <application
+        android:label="Starlight Native Torch"
+        android:hasCode="true">
+
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription"
+            android:value="Native ColorOS 17 flashlight strength slider (mLevelAdjustSupport + flicker-free LED current control)" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposedscope" android:value="com.android.systemui" />
+    </application>
+</manifest>

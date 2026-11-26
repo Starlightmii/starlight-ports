@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings owns this switch (com.android.settings:bool), read only by
+         SystemUpdatePreferenceController and OtaUpdateController. false makes
+         both controllers report unsupported, so the dashboard row is hidden by
+         the controller itself (keeps the XML key so displayPreference cannot
+         hit Intrinsics.checkNotNull on a missing preference). -->
+    <bool name="config_show_system_update_settings">false</bool>
+</resources>

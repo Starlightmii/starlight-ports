@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pill inside the About banner. Lower-case + star matches the user's last OS. -->
+    <string name="about_phone_already_last_version">developer: starlight ⭐</string>
+</resources>

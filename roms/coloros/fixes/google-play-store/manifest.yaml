@@ -1,0 +1,133 @@
+fix_id: google-play-store
+name: "Google Play Store (com.android.vending) baked into the v2 my_product"
+rom: coloros
+component: google-stack
+severity: feature
+status: applied-to-v2-tree
+registration_status: applied
+version: "53.3.21-24 [PR] 986224237 (versionCode 85332100, minSdk 24, targetSdk 37)"
+date: "2026-11-02"
+updated: "2026-11-02"
+
+purpose: >-
+  TASK-014 Google stack. The v2 tree already ships Google Play services as the
+  product APEX plus GSF/updater/overlays, but it had no Play Store. Add the Play
+  Store APK that is already working on the live ROM as a privileged system app
+  in my_product, with fs_config/file_contexts entries and the three missing
+  privileged-permission allowlist entries. No reboot, no flash.
+
+gms_already_present:
+  form: "product APEX (not a loose priv-app; the earlier v1 note 'GmsCore' referred to the stub)"
+  apex: product/apex/com.google.android.gmssystem.prodvic.apex
+  bytes: 146501632
+  sha256: 6c8f360eda21ba39ffc8a4a4e4ed45e6084ad95de2a4e8e3bfce059a79d86833
+  live_sha256: 6c8f360eda21ba39ffc8a4a4e4ed45e6084ad95de2a4e8e3bfce059a79d86833
+  active_gms_on_live: >-
+    /data/app/~~4JEhMRTTWpS3Ojr9Ky6C9Q==/com.google.android.gms-.../ (data update,
+    26.11.36) over the APEX base @361800000
+  companions:
+    - my_product/non_overlay/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk
+    - my_product/priv-app/GmsCore/m/independent/AndroidPlatformServices.apk (policy_sidecar_aps stub, 29543426 B)
+    - my_product/priv-app/GooglePlayServicesUpdater/GooglePlayServicesUpdater.apk (25247 B stub)
+    - my_product/app/WebViewGoogle64CN
+    - my_product/etc/permissions/privapp-permissions-google-{product,system,system_ext}.xml
+    - my_product/etc/sysconfig/google.xml, default-permissions-google.xml, GMS overlays
+
+source:
+  apk: "/data/app/~~TW3P0c6mZ65zwJTL9HoC-A==/com.android.vending-R7oTVddsbuxtTnG3EsiaFA==/base.apk"
+  bytes: 108782693
+  sha256: 134e371023705f1057e4d32d4d4f1ce1cc0232572f1ea7aa545c59f8be46ffc7
+  versionName: "53.3.21-24 [PR] 986224237"
+  versionCode: 85332100
+  minSdk: 24
+  targetSdk: 37
+  signer: "Google (matches live install; no sharedUserId)"
+  note: >-
+    Single base APK on the live install (all native libs inside it); no config
+    splits were present, so base.apk alone is the complete package for this device.
+
+changes:
+  - path: my_product/priv-app/PlayStore
+    type: dir
+    mode: "0755"
+    owner: "root:root"
+    selinux: u:object_r:system_file:s0
+  - path: my_product/priv-app/PlayStore/PlayStore.apk
+    type: file
+    bytes: 108782693
+    sha256: 134e371023705f1057e4d32d4d4f1ce1cc0232572f1ea7aa545c59f8be46ffc7
+    mode: "0644"
+    owner: "root:root"
+    selinux: u:object_r:system_file:s0
+  - path: config/my_product_fs_config
+    change: "appended 2 entries (dir 0755, apk 0644, uid/gid 0)"
+  - path: config/my_product_file_contexts
+    change: "appended 2 entries (system_file:s0)"
+  - path: my_product/etc/permissions/privapp-permissions-google-product.xml
+    change: >-
+      added 3 privileged permissions to the com.android.vending block:
+      ACCESS_DOWNLOAD_MANAGER, ACCESS_DOWNLOAD_MANAGER_ADVANCED, BIND_REMOTEVIEWS.
+      Vending requests 100 permissions; the other 61 not listed are non-privileged,
+      and LAUNCH_TWO_PANE_SETTINGS_DEEP_LINK / MANAGE_DEFAULT_SEARCH_ENGINE /
+      READ_APP_BADGE are not defined on this platform (ignored).
+    before_sha256: b013eade15fa82c13dec76dc6e89b21e8521bf299df32f0b817d9573f85bbde5
+    after_sha256: b5466bda032399dcc3d1a3e832334c65bf1eb0148034e519557397166239192b
+    before_bytes: 35174
+    after_bytes: 35392
+
+space:
+  method: >-
+    mkfs.erofs -zlz4hc -C 16384 on the current tree (device erofs-utils 1.8.3),
+    one image per partition; my_stock is the 2026-11-01 image (0 regular files
+    newer than it). Full detail in agents/results/TASK-014/STATE.md.
+  packed_bytes:
+    system: 1017454592
+    system_ext: 967442432
+    vendor: 916566016
+    my_product: 1318047744
+    my_stock: 3609497600
+    product: 166801408
+    my_region: 7159808
+    odm: 4169728
+    my_manifest: 630784
+    my_bigball_carrier_engineering_heytap: 200000
+  total_bytes: 8007970112
+  total_gb_decimal: 8.008
+  budget_gb: 8.90
+  headroom_mb: 892
+  super_bytes: 9126805504
+  super_margin_mb: 1119
+  conclusion: >-
+    Play Store fits. GMS was never a candidate for removal/addition: it is already
+    baked as the gmssystem product APEX and is counted in the product image.
+
+verification:
+  - "tree sha256 == live source sha256: 134e3710...46ffc7"
+  - "ls -lZ: PlayStore dir 0755 root:root system_file:s0; apk 0644 root:root system_file:s0"
+  - "mkfs.erofs my_product v3 (with PlayStore) -> 1318047744 B; dump.erofs --path=/priv-app/PlayStore/PlayStore.apk -> Size: 108782693, On-disk size: 64798720"
+  - "privapp XML parses (ElementTree); vending block 39 -> 42 permissions"
+  - "fs_config/file_contexts have exactly 2 PlayStore entries each, 0 duplicates"
+  - "du -sk /data/DNA/DNA_V2_FINAL -> 10477126 KiB after the change"
+  - "no reboot, no flash"
+
+risks:
+  - >-
+    Pre-existing: config/my_product_file_contexts has non-ASCII (Chinese WeChat
+    icon) filenames around line 3262; mkfs.erofs 1.8.3 rejects the file with
+    'Non-ASCII characters found'. This blocks any build that passes
+    --file-contexts for my_product; it is not caused by this fix. The size
+    measurement above therefore omitted file-contexts. Needs a separate fix
+    (escape/omit non-ASCII paths) before TASK-007.
+  - >-
+    Play Store is a priv-app now, so the three allowlist additions must stay in
+    the image; ro.control_privapp_permissions is unset and ro.build.type=user,
+    which means enforce. Removing them would bootloop system_server.
+  - >-
+    Google app (com.google.android.googlequicksearchbox / Velvet) is NOT added;
+    it fits in the remaining ~892 MB but there is no local APK (only the Axion
+    product image, which needs a dat.br unpack). Circle to Search therefore
+    remains pending.
+
+revert: fixes/google-play-store/revert.sh
+backup: /data/DNA/v2_work/task014-backup-2026-11-02
+log: agents/results/TASK-014/STATE.md

@@ -1,0 +1,47 @@
+scanned 1925 ELF files (lenient mode)
+MISSING libraries (43 distinct):
+  libaudioroute.so                         needed by 26 file(s), e.g. lib64/liba2dpoffload.so, lib64/libaudioroute_ext.so, lib64/libbatterylistener.so
+  android.hardware.wifi.supplicant@1.0.so  needed by 8 file(s), e.g. bin/mutualex, bin/hw/wpa_supplicant, lib64/vendor.qti.hardware.wifi.hostapd@1.0.so
+  android.hardware.bluetooth.audio@2.0.so  needed by 8 file(s), e.g. lib64/btaudio_offload_if.so, lib64/libbluetooth_audio_session.so, lib/btaudio_offload_if.so
+  android.hardware.wifi.hostapd@1.0.so     needed by 5 file(s), e.g. bin/mutualex, bin/hw/hostapd, lib64/vendor.qti.hardware.wifi.hostapd@1.0.so
+  android.hardware.wifi.supplicant@1.1.so  needed by 4 file(s), e.g. bin/hw/wpa_supplicant, lib64/vendor.qti.hardware.wifi.supplicant@2.0.so, lib64/vendor.qti.hardware.wifi.supplicant@2.1.so
+  android.hardware.automotive.vehicle@2.0.so needed by 4 file(s), e.g. lib64/android.hardware.automotive.vehicle@2.0-manager-lib.so, lib64/vendor.qti.hardware.automotive.vehicle@1.0.so, lib/android.hardware.automotive.vehicle@2.0-manager-lib.so
+  android.hardware.memtrack@1.0.so         needed by 3 file(s), e.g. bin/hw/android.hardware.memtrack@1.0-service, lib64/hw/android.hardware.memtrack@1.0-impl.so, lib/hw/android.hardware.memtrack@1.0-impl.so
+  android.hardware.soundtrigger@2.0.so     needed by 3 file(s), e.g. lib64/hw/android.hardware.soundtrigger@2.2-impl.so, lib/hw/android.hardware.soundtrigger@2.1-impl.so, lib/hw/android.hardware.soundtrigger@2.2-impl.so
+  android.hardware.soundtrigger@2.0-core.so needed by 3 file(s), e.g. lib64/hw/android.hardware.soundtrigger@2.2-impl.so, lib/hw/android.hardware.soundtrigger@2.1-impl.so, lib/hw/android.hardware.soundtrigger@2.2-impl.so
+  android.hardware.soundtrigger@2.1.so     needed by 3 file(s), e.g. lib64/hw/android.hardware.soundtrigger@2.2-impl.so, lib/hw/android.hardware.soundtrigger@2.1-impl.so, lib/hw/android.hardware.soundtrigger@2.2-impl.so
+  android.hardware.tetheroffload.config@1.0.so needed by 2 file(s), e.g. bin/ipacm, lib64/liboffloadhal.so
+  android.hardware.tetheroffload.control@1.0.so needed by 2 file(s), e.g. bin/ipacm, lib64/liboffloadhal.so
+  android.hardware.neuralnetworks@1.0.so   needed by 2 file(s), e.g. bin/hw/android.hardware.neuralnetworks@1.3-service-qti, lib64/unnhal-acc-common.so
+  android.hardware.neuralnetworks@1.1.so   needed by 2 file(s), e.g. bin/hw/android.hardware.neuralnetworks@1.3-service-qti, lib64/unnhal-acc-common.so
+  android.hardware.neuralnetworks@1.2.so   needed by 2 file(s), e.g. bin/hw/android.hardware.neuralnetworks@1.3-service-qti, lib64/unnhal-acc-common.so
+  android.hardware.neuralnetworks@1.3.so   needed by 2 file(s), e.g. bin/hw/android.hardware.neuralnetworks@1.3-service-qti, lib64/unnhal-acc-common.so
+  android.hidl.memory.block@1.0.so         needed by 2 file(s), e.g. lib64/vendor.xiaomi.hardware.misys@3.0.so, lib/vendor.xiaomi.hardware.misys@3.0.so
+  android.hardware.audio.effect@2.0.so     needed by 2 file(s), e.g. lib64/hw/android.hardware.audio.effect@2.0-impl.so, lib/hw/android.hardware.audio.effect@2.0-impl.so
+  android.hardware.audio@2.0.so            needed by 2 file(s), e.g. lib64/hw/android.hardware.audio@2.0-impl.so, lib/hw/android.hardware.audio@2.0-impl.so
+  android.hardware.ir@1.0.so               needed by 2 file(s), e.g. lib64/hw/android.hardware.ir@1.0-impl.so, lib/hw/android.hardware.ir@1.0-impl.so
+  android.hardware.soundtrigger@2.2.so     needed by 2 file(s), e.g. lib64/hw/android.hardware.soundtrigger@2.2-impl.so, lib/hw/android.hardware.soundtrigger@2.2-impl.so
+  android.hardware.vibrator@1.0.so         needed by 1 file(s), e.g. bin/test-nusensors_v2
+  android.hardware.vibrator@1.1.so         needed by 1 file(s), e.g. bin/test-nusensors_v2
+  android.hardware.vibrator@1.2.so         needed by 1 file(s), e.g. bin/test-nusensors_v2
+  android.hardware.cas@1.1.so              needed by 1 file(s), e.g. bin/hw/android.hardware.cas@1.2-service
+  android.hardware.cas@1.2.so              needed by 1 file(s), e.g. bin/hw/android.hardware.cas@1.2-service
+  android.hardware.dumpstate@1.1.so        needed by 1 file(s), e.g. bin/hw/android.hardware.dumpstate@1.1-service.xiaomi
+  android.hardware.dumpstate@1.0.so        needed by 1 file(s), e.g. bin/hw/android.hardware.dumpstate@1.1-service.xiaomi
+  android.hardware.light-V1-ndk_platform.so needed by 1 file(s), e.g. bin/hw/android.hardware.lights-service.qti
+  android.hardware.power-V1-ndk_platform.so needed by 1 file(s), e.g. bin/hw/android.hardware.power-service
+  android.hardware.usb@1.0.so              needed by 1 file(s), e.g. bin/hw/android.hardware.usb@1.0-service
+  libwifi-system-iface.so                  needed by 1 file(s), e.g. bin/hw/android.hardware.wifi@1.0-service
+  android.hardware.wifi@1.0.so             needed by 1 file(s), e.g. bin/hw/android.hardware.wifi@1.0-service
+  android.hardware.wifi@1.1.so             needed by 1 file(s), e.g. bin/hw/android.hardware.wifi@1.0-service
+  android.hardware.wifi@1.2.so             needed by 1 file(s), e.g. bin/hw/android.hardware.wifi@1.0-service
+  android.hardware.wifi@1.3.so             needed by 1 file(s), e.g. bin/hw/android.hardware.wifi@1.0-service
+  android.hardware.wifi@1.4.so             needed by 1 file(s), e.g. bin/hw/android.hardware.wifi@1.0-service
+  android.hardware.wifi.hostapd@1.1.so     needed by 1 file(s), e.g. bin/hw/hostapd
+  android.hardware.wifi.hostapd@1.2.so     needed by 1 file(s), e.g. bin/hw/hostapd
+  android.hardware.wifi.supplicant@1.2.so  needed by 1 file(s), e.g. bin/hw/wpa_supplicant
+  android.hardware.wifi.supplicant@1.3.so  needed by 1 file(s), e.g. bin/hw/wpa_supplicant
+  android.hardware.radio.config@1.1.so     needed by 1 file(s), e.g. lib64/libril-qc-hal-qmi.so
+  android.hardware.radio.config@1.2.so     needed by 1 file(s), e.g. lib64/libril-qc-hal-qmi.so
+
+Fix: copy the library from the base ROM that works (VNDK APEX / vendor / system), or add the right VNDK APEX.

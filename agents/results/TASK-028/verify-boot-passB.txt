@@ -1,0 +1,102 @@
+== boot images ==
+6f8d04deea1f496d03a026096e0c13ad5f2633484f8ca29cd4ed0b78e8c961d4  boot_current.img
+3f6eceb02e49fd7eedd99d2a748df029cb24920dffcc0d94264fe6949b911c4b  boot_new.img
+== kernel ==
+7b16f51d4b32e64c5ccf8f5055be33527664f812746cfe6f0535bb94e70b51b0  orig/kernel
+7b16f51d4b32e64c5ccf8f5055be33527664f812746cfe6f0535bb94e70b51b0  new/kernel
+PASS: kernel byte-identical
+== dtb ==
+78341c2a54ebb0ebfd5332798e36edf9a3bd6fcc66e5e657980eb7b59fe13dd4  orig/dtb
+78341c2a54ebb0ebfd5332798e36edf9a3bd6fcc66e5e657980eb7b59fe13dd4  new/dtb
+PASS: dtb byte-identical
+PASS: dtb FDT magic 0xd00dfeed
+== header args ==
+PASS: header args identical
+== ramdisk metadata ==
+orig entries: 14  new entries: 14
+45a46,61
+> my_product                                            /my_product              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_product                                            /my_product              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               erofs ro                                                 wait,logical,first_stage_mount,nofail
+45a46,61
+> my_product                                            /my_product              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_product                                            /my_product              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               erofs ro                                                 wait,logical,first_stage_mount,nofail
+== fstab.default ==
+orig: 61 lines, 21 entries, 0 my_*
+new : 77 lines, 37 entries, 16 my_*
+-- added lines (orig -> new):
+> my_product                                            /my_product              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_product                                            /my_product              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               erofs ro                                                 wait,logical,first_stage_mount,nofail
+PASS: fstab.default has 16 my_* lines
+PASS: fstab.default has 8 distinct my_* partitions
+PASS: fstab.default my_* fs types = ext4+erofs
+PASS: fstab.default no duplicate (source,mountpoint,type) triples
+PASS: fstab.default retains all original entries
+== fstab.emmc ==
+orig: 61 lines, 21 entries, 0 my_*
+new : 77 lines, 37 entries, 16 my_*
+-- added lines (orig -> new):
+> my_product                                            /my_product              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_product                                            /my_product              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_stock                                              /my_stock                erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_region                                             /my_region               erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_manifest                                           /my_manifest             erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_engineering                                        /my_engineering          erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_carrier                                            /my_carrier              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_bigball                                            /my_bigball              erofs ro                                                 wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               ext4  ro,barrier=1,discard                               wait,logical,first_stage_mount,nofail
+> my_heytap                                             /my_heytap               erofs ro                                                 wait,logical,first_stage_mount,nofail
+PASS: fstab.emmc has 16 my_* lines
+PASS: fstab.emmc has 8 distinct my_* partitions
+PASS: fstab.emmc my_* fs types = ext4+erofs
+PASS: fstab.emmc no duplicate (source,mountpoint,type) triples
+PASS: fstab.emmc retains all original entries
+== result ==
+ALL CHECKS PASSED

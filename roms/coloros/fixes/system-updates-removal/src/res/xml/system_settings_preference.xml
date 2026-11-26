@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@com.android.settings:string/system_and_update_settings" android:key="parent_screen" settings:keywords="@com.android.settings:string/keywords_other_advanced_settings"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+    <com.oplus.settings.widget.preference.SettingsPreferenceCategory android:key="key_common" android:order="100">
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:title="@com.android.settings:string/system_navigation_method" android:key="navigation_mode" android:order="250" android:fragment="com.oplus.settings.feature.navbar.NavigationBarSettingsFragment" settings:keywords="@com.android.settings:string/keywords_navigation_method" settings:layoutCategory="no_icon" settings:showNormalColor="true" />
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:title="@com.android.settings:string/system_language" android:key="system_language" android:order="450" android:fragment="com.oplus.settings.feature.language.LocaleSettingFragment" settings:activity="com.android.settings.Settings$LocalePickerActivity" settings:layoutCategory="no_icon" settings:showNormalColor="true" />
+        <com.oplus.settings.widget.preference.SettingJumpPreference android:title="@com.android.settings:string/app_locale_picker_title_oplus" android:key="apps_language" android:order="850" android:fragment="com.android.settings.applications.manageapplications.ManageApplications">
+            <extra android:name="classname" android:value="com.android.settings.applications.appinfo.AppLocaleDetails" />
+        </com.oplus.settings.widget.preference.SettingJumpPreference>
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:layout="@com.android.settings:layout/coui_preference" android:title="@com.android.settings:string/oplus_inputmethod_settings_category" android:key="language_settings" android:order="1050" android:fragment="com.oplus.settings.feature.othersettings.input.InputMethodSettingsFragment" settings:layoutCategory="no_icon_and_summary" />
+        <com.oplus.settings.widget.preference.SettingJumpPreference android:persistent="false" android:title="@com.android.settings:string/physical_keyboard_title_new" android:key="hard_keyboard" android:order="1150" android:fragment="com.oplus.settings.feature.othersettings.input.OplusPhysicalKeyboardFragment" settings:couiAssignment="R.string.disconnected" />
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:layout="@com.android.settings:layout/coui_preference" android:title="@com.android.settings:string/oplus_trackpad" android:key="trackpad_settings" android:order="1250" android:fragment="com.oplus.settings.feature.othersettings.trackpad.TrackpadSettingsFragment" settings:layoutCategory="no_icon_and_summary" />
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:title="@com.android.settings:string/date_and_time_settings_title" android:key="date_time_settings" android:order="1650" android:fragment="com.oplus.settings.feature.othersettings.datetime.DateTimeSettingFragment" settings:layoutCategory="no_icon_and_summary">
+            <extra android:name="attach_to_base_layout" android:value="true" />
+        </com.oplus.settings.widget.preference.SettingsSimpleJumpPreference>
+    </com.oplus.settings.widget.preference.SettingsPreferenceCategory>
+    <com.oplus.settings.widget.preference.SettingsPreferenceCategory android:key="advanced_category" android:order="2300">
+        <com.oplus.settings.widget.preference.RestrictedJumpPreference android:layout="@com.android.settings:layout/coui_preference" android:title="@com.android.settings:string/settings_reset_phone" android:key="master_clear" android:order="2310" settings:keywords="@com.android.settings:string/keywords_factory_data_reset_os12" settings:useAdminDisabledSummary="true" settings:userRestriction="no_factory_reset" />
+        <com.oplus.settings.widget.preference.RestrictedJumpPreference android:layout="@com.android.settings:layout/coui_preference" android:title="@com.android.settings:string/settings_reset_phone" android:key="privacy_settings" android:order="2320" settings:useAdminDisabledSummary="true" settings:userRestriction="no_factory_reset" />
+        <com.oplus.settings.widget.preference.SettingJumpPreference android:title="@com.android.settings:string/repair_title" android:key="maintenance_space" android:order="2350" />
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:title="@com.android.settings:string/development_settings_title" android:key="development_settings" android:order="2450" android:fragment="com.oplus.settings.feature.othersettings.development.OplusDevelopmentSettingsDashboardFragment" settings:layoutCategory="no_icon_and_summary">
+            <intent android:targetPackage="com.android.settings" android:action="android.settings.APPLICATION_DEVELOPMENT_SETTINGS" />
+        </com.oplus.settings.widget.preference.SettingsSimpleJumpPreference>
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:persistent="false" android:title="@com.android.settings:string/recommend_service" android:key="pref_system_more_service" android:order="2650" settings:layoutCategory="no_icon_and_summary">
+            <intent android:targetPackage="com.android.settings" android:action="oplus.intent.action.settings.SYSTEM_MORE_SERVICE" />
+        </com.oplus.settings.widget.preference.SettingsSimpleJumpPreference>
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:persistent="false" android:title="@com.android.settings:string/system_strengthen_service" android:key="strengthen_service" android:order="2850" settings:layoutCategory="no_icon_and_summary">
+            <intent android:targetPackage="com.android.settings" android:action="oplus.intent.action.settings.STRENGTHEN_SERVICE" />
+        </com.oplus.settings.widget.preference.SettingsSimpleJumpPreference>
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:layout="@com.android.settings:layout/coui_preference" android:title="@com.android.settings:string/title_google_settings" android:key="google_settings" android:order="3050" settings:layoutCategory="no_icon_and_summary">
+            <intent android:action="com.android.settings.action.EXTRA_SETTINGS" />
+        </com.oplus.settings.widget.preference.SettingsSimpleJumpPreference>
+        <com.oplus.settings.widget.preference.SettingsSimpleJumpPreference android:layout="@com.android.settings:layout/coui_preference" android:title="@com.android.settings:string/google_settings_title" android:key="oplus_google_settings" android:order="3250" android:fragment="com.oplus.settings.feature.othersettings.googlesettings.OplusGoogleSettingsFragment" settings:layoutCategory="no_icon_and_summary" />
+    </com.oplus.settings.widget.preference.SettingsPreferenceCategory>
+    <com.android.settings.applications.SpacePreference android:layout_height="@com.android.settings:dimen/dimen_16" android:order="3350" />
+    <com.oplus.settings.widget.preference.RecommendedPreference android:key="system_settings_bottom_recommended" android:order="3500" />
+</PreferenceScreen>

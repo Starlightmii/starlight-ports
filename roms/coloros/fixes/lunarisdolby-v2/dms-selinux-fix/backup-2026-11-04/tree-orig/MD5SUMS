@@ -1,0 +1,4 @@
+3e78af5fabce00ecba863e170f391d91  ./config/vendor_file_contexts
+9684a49198813c03cb1eb15d52118702  ./vendor/etc/init/dms-hal-2-0.rc
+1ccf278492e4b9cf3e23aae368a15f23  ./vendor/etc/selinux/vendor_file_contexts
+8bcdedba59cd2b286d57636f1ea69641  ./vendor/etc/selinux/vendor_hwservice_contexts

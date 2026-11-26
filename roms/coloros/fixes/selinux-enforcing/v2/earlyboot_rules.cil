@@ -1,0 +1,35 @@
+;; Starlight COS17 V2 - enforcing-mode safety rules (candidate CIL)
+;; Source evidence: roms/coloros/fixes/cts-quickshare-fix/modules/starlight-selinux-enforcing/sepolicy.rule
+;; and roms/coloros/logs/2026-11-09-selinux-enforcing-status.md
+;; secilc 3.11 compile-tested 2026-11-23 against the V9 split policy
+;; (plat + system_ext + product + vendor + plat_pub_versioned). Not boot-tested.
+;; Do not add wildcard * if secilc rejects it; replace with the relevant attribute.
+
+(allow system_server hal_audio_hwservice (hwservice_manager (find)))
+(allow system_server vendor_hal_perf_hwservice (hwservice_manager (find)))
+(allow surfaceflinger vendor_hal_perf_hwservice (hwservice_manager (find)))
+(allow vendor_dpmd vendor_hal_dpmqmi_hwservice (hwservice_manager (find)))
+
+;; EROFS root inode can resolve to unlabeled; search/mounton are required for zygote and HALs.
+(allow domain unlabeled (dir (search getattr)))
+(allow zygote unlabeled (dir (mounton)))
+
+(allow hal_allocator_default hal_allocator_default (netlink_kobject_uevent_socket (read)))
+(allow hal_allocator_default device (chr_file (ioctl)))
+(allow hal_graphics_allocator_default device (chr_file (ioctl)))
+(allow surfaceflinger hal_allocator_default (binder (call)))
+(allow gatekeeperd hal_allocator_default (binder (call)))
+(allow hal_allocator_default sysfs (file (open read getattr)))
+(allow hal_displayfeature_xiaomi_default vendor_display_vendor_data_file (dir (search)))
+(allow vendor_hvdcp sysfs (file (open read getattr)))
+
+(allow vendor_init tombstone_data_file (dir (getattr search setattr)))
+(allow init tombstone_data_file (dir (setattr)))
+(allow vendor_init anr_data_file (dir (setattr)))
+(allow init anr_data_file (dir (setattr)))
+(allow generate_runtime_prop cache_file (lnk_file (getattr read)))
+(allow init cache_file (lnk_file (getattr read)))
+(allow init vendor_sys_qti_display_exec (file (getattr)))
+(allow init sysfs (file (open read getattr)))
+(allow zygote vendor_default_prop (file (read)))
+(allow zygote vendor_file (dir (read open getattr search)))

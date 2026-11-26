@@ -1,0 +1,90 @@
+fix_id: lunarisdolby-v2/dms-selinux-fix
+name: "Dolby DMS HAL — init SELinux context fix (V4)"
+rom: coloros
+component: audio-dolby
+severity: blocker
+status: blocked-tree-apply
+date: "2026-11-04"
+owner: OpenCode
+apply_blocker: >-
+  The tree is on the main userdata (/dev/block/sda34). It is readable through a
+  read-only dm-linear mapping (dm-11), but three writable mappings/mounts on the
+  live V4 DSU each preceded a spontaneous reboot,dynsystem. No writes were
+  issued; the tree remains unmodified. Apply on the main OS or a host extract.
+device_verified: dd89fda1, live V4 DSU, CP2A.260605.016 Starlight build
+
+symptom: >-
+  hwservicemanager: "Tried to start vendor.dolby.hardware.dms@2.0::IDms/default
+  as a lazy service, but was unable to"; dmesg: init "Could not get process
+  context" for ctl.start/ctl.interface_start of dms-hal-2-0; org.lunaris.dolby
+  crash-loops because the DAP effect is absent.
+
+root_cause: >-
+  The HAL binary carries the xattr u:object_r:hal_dms_default_exec:s0. That type
+  is not present in the running policy (vendor_sepolicy.cil, plat_sepolicy.cil,
+  system_ext_sepolicy.cil, precompiled_sepolicy). init validates the derived
+  process context with security_check_context(), gets EINVAL, and aborts the
+  service start before fork/exec. This is not a missing allow rule: the system
+  is permissive, so AVC denials are logged but allowed; the context string
+  itself is invalid.
+
+live_proof:
+  - "runcon u:r:hal_dms_default:s0 <hal> -> 'Could not set context: Invalid argument'"
+  - "runcon u:r:hal_audio_default:s0 <hal> -> process runs; lshal lists vendor.dolby.hardware.dms@2.0::IDms/default"
+  - "direct exec as root -> lshal lists IDms/default (binary + registration are good)"
+  - "start dms-hal-2-0 -> 'Unable to start service'; dmesg 'Could not get process context'"
+  - "grep hal_dms in all *_file_contexts -> no match; strings /sys/fs/selinux/policy | grep -i dms -> only hal_aidl_dms_server"
+
+user_group: >-
+  NOT the cause. Failure happens before fork/exec, and a manual run registers
+  IDms. user media / group audio media matches the audio-HAL role; /data/vendor/dolby
+  is media:media 0770 and /vendor/etc/dolby/dax-default.xml is
+  vendor_configs_file 0644.
+
+changes:
+  - file: vendor/etc/init/dms-hal-2-0.rc
+    action: insert
+    line_after_group: "    seclabel u:r:hal_audio_default:s0"
+    reason: "pin a valid, existing audio-HAL domain so init can create the service context"
+  - file: config/vendor_file_contexts
+    action: replace
+    old: "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service u:object_r:hal_dms_default_exec:s0"
+    new: "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service u:object_r:hal_audio_default_exec:s0"
+    reason: "relabel to an exec type that exists in policy"
+  - file: vendor/etc/selinux/vendor_file_contexts
+    action: append
+    new: "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service u:object_r:hal_audio_default_exec:s0"
+    reason: "shipped file_contexts had no dms entry at all; keep runtime relabel consistent"
+  - file: vendor/etc/selinux/vendor_hwservice_contexts
+    action: append
+    new: "vendor.dolby.hardware.dms@2.0::IDms u:object_r:hal_audio_hwservice:s0"
+    reason: "hal_audio_default is in hal_audio_server, which already has hwservice_manager add/find on hal_audio_hwservice"
+  - file: config/vendor_fs_config
+    action: ensure
+    new: "vendor/etc/init/dms-hal-2-0.rc 0 0 0644"
+    reason: "idempotent guard; entry already existed from V4 fix #2"
+
+why_hal_audio_default: >-
+  The policy has no dms/dolby domain and no file_contexts entry, so "the domain
+  that owns hal_dms_default_exec" does not exist. hal_audio_default is the only
+  existing domain whose exec type (hal_audio_default_exec) matches this audio
+  HAL's role; plat policy has (allow init hal_audio_default (process transition))
+  and (allow hal_audio_default hal_audio_default_exec (file (read getattr map
+  execute open entrypoint))). No policy recompilation needed.
+
+enforcing_caveat: >-
+  Current V4 DSU is globally permissive (androidboot.selinux=permissive). This
+  fix makes the service start/register now. For an enforcing build, hal_audio_default
+  still needs read access to /vendor/etc/dolby/dax-default.xml (vendor_configs_file)
+  and /data/vendor/dolby (vendor_data_file); those allows are not present. The
+  clean long-term fix is to carry the donor's dms domain + rules and compile the
+  policy (secilc), which was impossible here: the V2_FINAL tree is readable but
+  not writable from the live DSU, the donor images are not mounted, and no
+  secilc/checkpolicy exists on host or device.
+
+repack:
+  - "run apply.sh <vendor_tree> [config_dir]"
+  - "repack vendor.img with config/vendor_fs_config + config/vendor_file_contexts"
+  - "after boot: getprop init.svc.dms-hal-2-0 == running; lshal | grep IDms/default"
+
+rollback: revert.sh

@@ -1,0 +1,159 @@
+fix_id: camera-tint-fix
+name: "sweetin camera tint fix — S5KGW3 (64 MP) vendor overlay"
+rom: coloros
+component: camera
+severity: medium
+status: not-applicable-108mp-unit
+registration_status: not-baked
+version: "v1.0 (module id sweetintintfix, versionCode 100)"
+date: "2026-11-02"
+updated: "2026-11-02"
+
+summary: >-
+  A Magisk/MMT-Extended module that replaces the Qualcomm camera sensor
+  driver and sensor-module blobs and adds the two wide chromatix tuning
+  blobs for the Samsung S5KGW3 64 MP main sensor
+  (vendor/lib[64]/camera/*s5kgw3*). It targets the green/pink tint seen
+  when a 64 MP sweetin runs a global (108 MP HM2-oriented) vendor.
+
+source:
+  zip: "My Collected data/sweetin_camera_tint_fix.zip"
+  bytes: 6990252
+  sha256: 0f337afe9a826e12ee424e705741b60c7175160dfc942d2648f943551aa37c3d
+  module_prop:
+    id: sweetintintfix
+    name: Sweetin camera tint fix
+    version: v1.0
+    version_code: 100
+    author: Avik_Sweetin
+    description: "Fix camera tint on global-vendor based ROMs on 64MP sweetin"
+  installer: "Magisk v20+ / MMT Extended (customize.sh template, REPLACE empty, no set_permissions)"
+  contents: "10 payload files under system/vendor/lib[64]/camera; no props, scripts, APKs or HAL patches"
+  hal_context: >-
+    The port and stock vendor both run android.hardware.camera.provider@2.4-service_64
+    + camera.qcom.so; the payload is sensor plugin/tuning data loaded by
+    camx/CHIUSECASE. The zip does not modify the provider or camera.qcom.so.
+
+payload:
+  - source: system/vendor/lib/camera/com.qti.sensor.sweet_s5kgw3.so
+    target: vendor/lib/camera/com.qti.sensor.sweet_s5kgw3.so
+    bytes: 4760
+    sha256: c8e2c1056c858ff9563a5c384a3f1033bb93f75e0d4f10fb8a18d1aacd31518d
+    tree_status: "replaces existing (tree sha256 d080db19b2728557ee66f6bbf89808c8ed9138c8d18c638721060bc85349afa1)"
+  - source: system/vendor/lib/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin
+    target: vendor/lib/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin
+    bytes: 1069512
+    sha256: 94ffc65b23234e75340faf7394dd6adfde1926f3b38c257ca0361e4fbc3e01ef
+    tree_status: identical
+  - source: system/vendor/lib/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin
+    target: vendor/lib/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin
+    bytes: 1069624
+    sha256: 01a64170a11db24535f9cfbab0ecee128a54ecda0ac981fd5eb1440ae7279f4b
+    tree_status: identical
+  - source: system/vendor/lib/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin
+    target: vendor/lib/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin
+    bytes: 26830440
+    sha256: e007442113de67fae1d7c3fa83e8f274c257673ea2e02c4f8401f2240148a1da
+    tree_status: "new (absent from tree)"
+  - source: system/vendor/lib/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin
+    target: vendor/lib/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin
+    bytes: 26830440
+    sha256: c6cff40783127c0812e8456f4b7d7dc73d2c35aec9bc43713321a67539ff7970
+    tree_status: "new (absent from tree)"
+  - source: system/vendor/lib64/camera/com.qti.sensor.sweet_s5kgw3.so
+    target: vendor/lib64/camera/com.qti.sensor.sweet_s5kgw3.so
+    bytes: 11008
+    sha256: 630e10caae9cfb3dda1663323807b7b7e00339b3ffc4dd86b2f944315a9c5329
+    tree_status: "replaces existing (tree sha256 5c785e1b76453072ca53949cd8e92c5b363891f0217a9d921756a5c569ffcb85)"
+  - source: system/vendor/lib64/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin
+    target: vendor/lib64/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin
+    bytes: 1069512
+    sha256: 94ffc65b23234e75340faf7394dd6adfde1926f3b38c257ca0361e4fbc3e01ef
+    tree_status: identical
+  - source: system/vendor/lib64/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin
+    target: vendor/lib64/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin
+    bytes: 1069624
+    sha256: 01a64170a11db24535f9cfbab0ecee128a54ecda0ac981fd5eb1440ae7279f4b
+    tree_status: identical
+  - source: system/vendor/lib64/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin
+    target: vendor/lib64/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin
+    bytes: 26830440
+    sha256: e007442113de67fae1d7c3fa83e8f274c257673ea2e02c4f8401f2240148a1da
+    tree_status: "new (absent from tree)"
+  - source: system/vendor/lib64/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin
+    target: vendor/lib64/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin
+    bytes: 26830440
+    sha256: c6cff40783127c0812e8456f4b7d7dc73d2c35aec9bc43713321a67539ff7970
+    tree_status: "new (absent from tree)"
+
+device_observed:
+  ro.boot.cert: M2101K6I
+  ro.boot.hwc: INDIA
+  ro.boot.product.hardware.sku: pro
+  ro.product.model: M2101K6G
+  ro.product.device: sweet
+  persist.vendor.camera.mi.module.info: "WIDE=Samsung_s5khm2_I;FRONT=Sony_imx471_I;ULTRA=Sony_imx355_I;"
+  persist.vendor.camera.mi.module.ext: "DEPTH=GC_gc02m1_I;MACRO=OV_ov5675_I;"
+  hal_log: "CHIUSECASE: GetModuleName() physical camera 0 name WIDE=Samsung_s5khm2_I;"
+  conclusion: "108 MP Samsung S5KHM2 (Redmi Note 10 Pro Max / M2101K6I), not 64 MP S5KGW3"
+
+decision: >-
+  NOT APPLICABLE to this unit and NOT baked. The zip contains no S5KHM2
+  payload, and the tree already has the HM2 tuned blobs
+  (com.qti.tuned.sweet_{ofilm,sunny}_s5khm2_wide.bin, 39,767,224 B /
+  39,725,168 B). Baking it would add ~54 MB of unused GW3 tuning to vendor
+  and replace a sensor driver the HM2 camera never loads. The presence of
+  *s5kgw3* files in /vendor is normal on the unified sweet vendor and is
+  not evidence of GW3 hardware.
+
+why_not_baked: >-
+  1) Sensor mismatch (HM2 vs GW3). 2) It is a runtime Magisk/KSU module, not
+  an in-tree fix; for the unit it targets, post-ROM installation is simpler
+  and reversible. 3) Baking would require new vendor_fs_config and
+  vendor_file_contexts entries plus a vendor image repack for zero benefit.
+
+post_rom_recommendation:
+  applies_to: "64 MP S5KGW3 sweetin only (e.g. Redmi Note 10 Pro India 64 MP)"
+  action: "install sweetin_camera_tint_fix.zip as a KSU/Magisk module after first boot; do not bake"
+  verify_sensor: "ro.boot.cert must not be M2101K6I; HAL must report WIDE=Samsung_s5kgw3_I"
+  revert: "uninstall the module (Magisk/KSU) and reboot with owner approval"
+
+bake_recipe_for_gw3_build:
+  note: "Only for a dedicated 64 MP GW3 image. Copy the 10 files, back up originals, set mode 0644 root:root, label u:object_r:vendor_file:s0, add fs_config + file_contexts entries, then repack vendor with the real tool."
+  paths:
+    - vendor/lib/camera/com.qti.sensor.sweet_s5kgw3.so
+    - vendor/lib/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin
+    - vendor/lib/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin
+    - vendor/lib/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin
+    - vendor/lib/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin
+    - vendor/lib64/camera/com.qti.sensor.sweet_s5kgw3.so
+    - vendor/lib64/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin
+    - vendor/lib64/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin
+    - vendor/lib64/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin
+    - vendor/lib64/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin
+  modes: "0644 root:root; configured SELinux label u:object_r:vendor_file:s0 per vendor_file_contexts (the /data working tree shows the host system_data_root_file label until repack)"
+  fs_config_entries:
+    - "vendor/lib/camera/com.qti.sensor.sweet_s5kgw3.so 0 0 0644"
+    - "vendor/lib/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin 0 0 0644"
+    - "vendor/lib/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin 0 0 0644"
+    - "vendor/lib/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin 0 0 0644"
+    - "vendor/lib/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin 0 0 0644"
+    - "vendor/lib64/camera/com.qti.sensor.sweet_s5kgw3.so 0 0 0644"
+    - "vendor/lib64/camera/com.qti.sensormodule.sweet_ofilm_s5kgw3.bin 0 0 0644"
+    - "vendor/lib64/camera/com.qti.sensormodule.sweet_sunny_s5kgw3.bin 0 0 0644"
+    - "vendor/lib64/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin 0 0 0644"
+    - "vendor/lib64/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin 0 0 0644"
+  file_context_entries:
+    - "/vendor/lib/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin u:object_r:vendor_file:s0"
+    - "/vendor/lib/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin u:object_r:vendor_file:s0"
+    - "/vendor/lib64/camera/com.qti.tuned.sweet_ofilm_s5kgw3_wide.bin u:object_r:vendor_file:s0"
+    - "/vendor/lib64/camera/com.qti.tuned.sweet_sunny_s5kgw3_wide.bin u:object_r:vendor_file:s0"
+
+image_changes: none
+backup: none-needed (nothing in the image was modified)
+verification:
+  - "getprop ro.boot.cert -> M2101K6I"
+  - "logcat -b all | grep CHIUSECASE -> physical camera 0 name WIDE=Samsung_s5khm2_I"
+  - "ls vendor/lib64/camera | grep tuned | grep s5kgw3 -> empty (not applicable)"
+  - "du -sk /data/DNA/DNA_V2_FINAL -> 10823032 (unchanged)"
+log: agents/results/TASK-019/STATE.md

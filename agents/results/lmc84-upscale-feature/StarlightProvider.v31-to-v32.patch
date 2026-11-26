@@ -1,0 +1,341 @@
+--- /tmp/opencode/r2/native/src/com/starlight/camera/StarlightProvider.java.v31.bak	2026-11-08 08:22:48.842890424 +0530
++++ /tmp/opencode/r2/native/src/com/starlight/camera/StarlightProvider.java	2026-11-08 10:56:59.957016366 +0530
+@@ -18,8 +18,13 @@
+ import android.database.Cursor;
+ import android.graphics.Bitmap;
+ import android.graphics.BitmapFactory;
++import android.graphics.Canvas;
+ import android.graphics.Color;
++import android.graphics.ColorMatrix;
++import android.graphics.ColorMatrixColorFilter;
+ import android.graphics.Matrix;
++import android.graphics.Paint;
++import android.graphics.Rect;
+ import android.graphics.Outline;
+ import android.graphics.Typeface;
+ import android.graphics.drawable.Drawable;
+@@ -65,7 +70,9 @@
+ 
+ import java.io.BufferedReader;
+ import java.io.File;
++import java.io.FileOutputStream;
+ import java.io.FileReader;
++import java.io.OutputStream;
+ import java.lang.reflect.Field;
+ import java.lang.reflect.Method;
+ import java.text.SimpleDateFormat;
+@@ -99,6 +106,10 @@
+     private static final String PREF_GLASS_INTENSITY = "pref_starlight_glass_intensity";
+     private static final String PREF_MOTION = "pref_starlight_motion_key";
+     private static final String PREF_DOCK = "pref_starlight_dock_key";
++    private static final String PREF_UPSCALE = "pref_starlight_upscale_key";
++    private static final String PREF_UPSCALE_SCALE = "pref_starlight_upscale_scale_key";
++    private static final int UPSCALE_MAX_PIXELS = 24000000;
++    private static final int UPSCALE_JPEG_QUALITY = 96;
+     private static final String PREF_AUX = "pref_aux_key";
+     private static final String PREF_HDR = "pref_hdrnet_key";
+     private static final String PREF_FLASH = "pref_camera_back_flashmode_key";
+@@ -107,8 +118,11 @@
+     private static final Pattern DONE = Pattern.compile("^(Person|Selfie|Macro|Wide|Night|Photo|Video|Timelapse|108MP|B&W)_\\d{8}_\\d{6}_Starlight\\.[A-Za-z0-9]+$");
+ 
+     private static final Set<String> SEEN = Collections.synchronizedSet(new HashSet<String>());
++    private static final Set<String> UPSCALED = Collections.synchronizedSet(new HashSet<String>());
+     private HandlerThread worker;
+     private Handler workerHandler;
++    private HandlerThread upscaleThread;
++    private Handler upscaleHandler;
+     private Handler mainHandler;
+     private long lastCpuSet = 0;
+     private static long[] sLastCpu;
+@@ -125,6 +139,11 @@
+         worker.start();
+         workerHandler = new Handler(worker.getLooper());
+ 
++        upscaleThread = new HandlerThread("starlight-upscale", android.os.Process.THREAD_PRIORITY_BACKGROUND);
++        upscaleThread.start();
++        upscaleHandler = new Handler(upscaleThread.getLooper());
++        Log.i(TAG, "upscale worker started");
++
+         try {
+             Application app = (Application) ctx.getApplicationContext();
+             app.registerActivityLifecycleCallbacks(new Lifecycle());
+@@ -1279,6 +1298,7 @@
+                 final String name = cur.getString(1);
+                 final String data = cur.getString(2);
+                 if (name == null || data == null) continue;
++                if (name.contains("_Upscaled")) continue;
+                 if (name.indexOf("_Starlight") < 0 && !name.startsWith("DSC_") && !name.startsWith("IMG_")
+                         && !name.startsWith("VID_") && !name.startsWith("TIMELAPSE_")) continue;
+                 if (!data.contains("/DCIM/")) continue;
+@@ -1319,7 +1339,9 @@
+                 Log.w(TAG, "image not written: " + name);
+                 return;
+             }
+-            rename(uri, name, classify(f));
++            String tag = classify(f);
++            File renamed = rename(uri, name, tag, f);
++            if (renamed != null) maybeUpscale(renamed);
+         } catch (Throwable t) {
+             Log.w(TAG, "nameImage: " + t);
+         }
+@@ -1339,7 +1361,7 @@
+                 Thread.sleep(500);
+             }
+             String tag = name.contains("TIMELAPSE") ? "Timelapse" : "Video";
+-            rename(uri, name, tag);
++            rename(uri, name, tag, f);
+         } catch (Throwable t) {
+             Log.w(TAG, "nameVideo: " + t);
+         }
+@@ -1453,10 +1475,10 @@
+         }
+     }
+ 
+-    private void rename(Uri uri, String oldName, String tag) {
++    private File rename(Uri uri, String oldName, String tag, File original) {
+         try {
+             Context ctx = getContext();
+-            if (ctx == null) return;
++            if (ctx == null) return null;
+             int dot = oldName.lastIndexOf('.');
+             String ext = dot >= 0 ? oldName.substring(dot) : "";
+             String ts = null;
+@@ -1465,11 +1487,14 @@
+             if (ts == null) ts = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+             String clean = "B&W".equals(tag) ? "B&W" : tag.replaceAll("[^A-Za-z0-9]", "");
+             String newName = clean + "_" + ts + "_Starlight" + ext;
+-            if (newName.equals(oldName)) return;
++            if (newName.equals(oldName)) return original;
+             ContentValues cv = new ContentValues();
+             cv.put(MediaStore.MediaColumns.DISPLAY_NAME, newName);
+             int rows = ctx.getContentResolver().update(uri, cv, null, null);
+             Log.i(TAG, "rename " + oldName + " -> " + newName + " rows=" + rows);
++            File parent = original != null ? original.getParentFile() : null;
++            File dst = parent != null ? new File(parent, newName) : null;
++            if (dst != null && dst.exists() && dst.length() > 0) return dst;
+             if (rows <= 0) {
+                 Cursor cur = ctx.getContentResolver().query(uri,
+                         new String[]{MediaStore.MediaColumns.DATA}, null, null, null);
+@@ -1478,19 +1503,219 @@
+                     if (cur.moveToFirst()) data = cur.getString(0);
+                     cur.close();
+                 }
+-                if (data != null) {
+-                    File src = new File(data);
+-                    File dst = new File(src.getParentFile(), newName);
++                File src = data != null ? new File(data) : original;
++                if (src != null) {
++                    if (dst == null) dst = new File(src.getParentFile(), newName);
+                     if (src.renameTo(dst)) {
+                         MediaScannerConnection.scanFile(ctx, new String[]{dst.getAbsolutePath()}, null, null);
+                         try { ctx.getContentResolver().delete(uri, null, null); } catch (Throwable ignored) { }
+                         Log.i(TAG, "file rename fallback " + dst);
++                        return dst;
+                     }
+                 }
+             }
++            if (original != null && original.exists() && original.length() > 0) return original;
++            return dst != null && dst.exists() ? dst : null;
+         } catch (Throwable t) {
+             Log.w(TAG, "rename: " + t);
+         }
++        return null;
++    }
++
++    // ------------------------------------------------------------- upscaling
++
++    /**
++     * TenSei-style local super-resolution: 2x (or chosen factor) canvas
++     * resample with mild saturation/contrast lift, then a 3x3 sharpening
++     * convolution. Runs on its own background thread and never blocks naming.
++     */
++    private void maybeUpscale(File f) {
++        try {
++            Context ctx = getContext();
++            if (ctx == null || f == null || !f.exists() || f.length() == 0) return;
++            if (!prefBool(ctx, PREF_UPSCALE, false)) return;
++            String name = f.getName();
++            if (name.contains("_Upscaled")) return;
++            String key;
++            try { key = f.getCanonicalPath(); } catch (Throwable t) { key = f.getAbsolutePath(); }
++            synchronized (UPSCALED) {
++                if (!UPSCALED.add(key)) return;
++            }
++            final int scale = Math.max(2, Math.min(4, prefInt(ctx, PREF_UPSCALE_SCALE, 2)));
++            Log.i(TAG, "upscale queued " + name + " scale=" + scale);
++            final File src = f;
++            upscaleHandler.post(new Runnable() {
++                @Override public void run() {
++                    try { upscalePhoto(src, scale); }
++                    catch (Throwable t) { Log.w(TAG, "upscale: " + t); }
++                }
++            });
++        } catch (Throwable t) {
++            Log.w(TAG, "upscale queue: " + t);
++        }
++    }
++
++    private void upscalePhoto(File srcFile, int factor) {
++        long cap = UPSCALE_MAX_PIXELS;
++        for (int attempt = 0; attempt < 3; attempt++) {
++            try {
++                if (upscaleOnce(srcFile, factor, cap)) return;
++            } catch (OutOfMemoryError oom) {
++                cap /= 2;
++                System.gc();
++                Log.w(TAG, "upscale OOM, retry cap=" + cap);
++            } catch (Throwable t) {
++                Log.w(TAG, "upscale failed: " + t);
++                return;
++            }
++        }
++        Log.w(TAG, "upscale skipped after retries: " + srcFile.getName());
++    }
++
++    private boolean upscaleOnce(File srcFile, int factor, long maxPixels) {
++        Context ctx = getContext();
++        if (ctx == null) return true;
++        long started = System.currentTimeMillis();
++        BitmapFactory.Options bounds = new BitmapFactory.Options();
++        bounds.inJustDecodeBounds = true;
++        BitmapFactory.decodeFile(srcFile.getAbsolutePath(), bounds);
++        int sw = bounds.outWidth, sh = bounds.outHeight;
++        if (sw <= 0 || sh <= 0) return true;
++        if ((long) sw * sh > UPSCALE_MAX_PIXELS) {
++            Log.i(TAG, "upscale skip huge source " + sw + "x" + sh);
++            return true;
++        }
++
++        Bitmap bmp = null;
++        Bitmap big = null;
++        try {
++            bmp = BitmapFactory.decodeFile(srcFile.getAbsolutePath());
++            if (bmp == null) return true;
++
++            int orientation = 1;
++            try {
++                ExifInterface ex = new ExifInterface(srcFile.getAbsolutePath());
++                orientation = ex.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
++            } catch (Throwable ignored) { }
++            if (orientation == 6 || orientation == 3 || orientation == 8) {
++                Matrix m = new Matrix();
++                if (orientation == 6) m.postRotate(90);
++                else if (orientation == 3) m.postRotate(180);
++                else m.postRotate(270);
++                Bitmap rotated = Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), m, true);
++                if (rotated != bmp) { bmp.recycle(); bmp = rotated; }
++            }
++
++            int iw = bmp.getWidth(), ih = bmp.getHeight();
++            long targetPixels = (long) iw * ih * factor * factor;
++            double k = targetPixels > maxPixels ? Math.sqrt((double) maxPixels / targetPixels) : 1.0d;
++            int tw = Math.max(iw, (int) Math.round(iw * factor * k));
++            int th = Math.max(ih, (int) Math.round(ih * factor * k));
++            if ((long) tw * th > maxPixels) {
++                double k2 = Math.sqrt((double) maxPixels / ((long) tw * th));
++                tw = Math.max(iw, (int) Math.floor(tw * k2));
++                th = Math.max(ih, (int) Math.floor(th * k2));
++            }
++            if (tw <= iw && th <= ih) {
++                Log.i(TAG, "upscale skip, source already at cap " + iw + "x" + ih);
++                return true;
++            }
++
++            big = Bitmap.createBitmap(tw, th, Bitmap.Config.ARGB_8888);
++            Canvas canvas = new Canvas(big);
++            ColorMatrix cm = new ColorMatrix();
++            cm.setSaturation(1.15f);
++            float c = 1.15f;
++            float tr = (-0.5f * c + 0.5f) * 255f;
++            ColorMatrix contrast = new ColorMatrix(new float[]{
++                    c, 0, 0, 0, tr,
++                    0, c, 0, 0, tr,
++                    0, 0, c, 0, tr,
++                    0, 0, 0, 1, 0
++            });
++            cm.postConcat(contrast);
++            Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
++            paint.setColorFilter(new ColorMatrixColorFilter(cm));
++            paint.setFilterBitmap(true);
++            canvas.drawBitmap(bmp, null, new Rect(0, 0, tw, th), paint);
++            bmp.recycle();
++            bmp = null;
++
++            Bitmap sharpened = null;
++            try { sharpened = RsSharpen.apply(ctx, big); }
++            catch (Throwable t) { Log.w(TAG, "sharpen unavailable: " + t); }
++            if (sharpened != null) { big.recycle(); big = sharpened; }
++
++            String name = srcFile.getName();
++            int dot = name.lastIndexOf('.');
++            String stem = dot > 0 ? name.substring(0, dot) : name;
++            stem = stem.replace("_Starlight", "").replace("_Upscaled", "");
++            if (stem.startsWith("DSC_") || stem.startsWith("IMG_") || stem.startsWith("VID_") || stem.startsWith("TIMELAPSE_")) {
++                stem = stem.substring(stem.indexOf('_') + 1);
++            }
++            String outName = "Upscaled_" + stem + ".jpg";
++            File parent = srcFile.getParentFile();
++            File dst = new File(parent, outName);
++            int n = 1;
++            while (dst.exists()) {
++                dst = new File(parent, "Upscaled_" + stem + "_" + n + ".jpg");
++                n++;
++            }
++            File tmp = new File(parent, outName + ".tmp");
++            OutputStream os = null;
++            boolean ok = false;
++            try {
++                os = new FileOutputStream(tmp);
++                ok = big.compress(Bitmap.CompressFormat.JPEG, UPSCALE_JPEG_QUALITY, os);
++                os.flush();
++            } catch (Throwable t) {
++                Log.w(TAG, "upscale write: " + t);
++            } finally {
++                if (os != null) try { os.close(); } catch (Throwable ignored) { }
++            }
++            if (!ok) { tmp.delete(); return true; }
++            if (!tmp.renameTo(dst)) {
++                Log.w(TAG, "upscale rename failed " + tmp);
++                tmp.delete();
++                return true;
++            }
++            MediaScannerConnection.scanFile(ctx, new String[]{dst.getAbsolutePath()},
++                    new String[]{"image/jpeg"}, null);
++            Log.i(TAG, "upscale done " + dst.getName() + " " + tw + "x" + th
++                    + " bytes=" + dst.length() + " ms=" + (System.currentTimeMillis() - started));
++            return true;
++        } finally {
++            if (bmp != null) bmp.recycle();
++            if (big != null) big.recycle();
++        }
++    }
++
++    private static final class RsSharpen {
++        static Bitmap apply(Context ctx, Bitmap in) {
++            android.renderscript.RenderScript rs = null;
++            try {
++                rs = android.renderscript.RenderScript.create(ctx);
++                android.renderscript.Allocation ain =
++                        android.renderscript.Allocation.createFromBitmap(rs, in);
++                android.renderscript.Allocation aout =
++                        android.renderscript.Allocation.createTyped(rs, ain.getType());
++                android.renderscript.ScriptIntrinsicConvolve3x3 script =
++                        android.renderscript.ScriptIntrinsicConvolve3x3.create(
++                                rs, android.renderscript.Element.U8_4(rs));
++                script.setCoefficients(new float[]{
++                        0f, -0.22f, 0f,
++                        -0.22f, 1.88f, -0.22f,
++                        0f, -0.22f, 0f
++                });
++                script.setInput(ain);
++                script.forEach(aout);
++                Bitmap out = Bitmap.createBitmap(in.getWidth(), in.getHeight(), Bitmap.Config.ARGB_8888);
++                aout.copyTo(out);
++                return out;
++            } finally {
++                if (rs != null) rs.destroy();
++            }
++        }
+     }
+ 
+     // ----------------------------------------------------------------- prefs

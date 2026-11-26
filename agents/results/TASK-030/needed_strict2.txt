@@ -1,0 +1,5 @@
+scanned 1925 ELF files (STRICT mode)
+MISSING libraries (1 distinct):
+  libselinux.so                            needed by 176 file(s), e.g. bin/acpi, bin/base64, bin/basename
+
+Fix: copy the library from the base ROM that works (VNDK APEX / vendor / system), or add the right VNDK APEX.

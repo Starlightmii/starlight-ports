@@ -1,0 +1,36 @@
+;; Starlight COS17 V9 - AVC allow candidates from V8/V2 boot logs
+;; Source: roms/coloros/logs/* (deduplicated), vendor/HAL/rild domains only.
+;; Not yet boot-tested under Enforcing. Compile-test with compile-policy.sh.
+
+;; Qualcomm diag access used by telephony/audio/sensor/wifi HALs.
+(allow hal_audio_default vendor_diag_device (chr_file (read write)))
+(allow hal_bluetooth_default vendor_diag_device (chr_file (read write)))
+(allow hal_sensors_default vendor_diag_device (chr_file (read write)))
+(allow rild vendor_diag_device (chr_file (read write)))
+(allow vendor_adpl vendor_diag_device (chr_file (read write)))
+(allow vendor_cnd vendor_diag_device (chr_file (read write)))
+(allow vendor_dpmd vendor_diag_device (chr_file (read write)))
+(allow vendor_hal_imsrtp vendor_diag_device (chr_file (read write)))
+(allow vendor_hal_rcsservice vendor_diag_device (chr_file (read write)))
+(allow vendor_ims vendor_diag_device (chr_file (read write)))
+(allow vendor_netmgrd vendor_diag_device (chr_file (read write)))
+(allow vendor_qti vendor_diag_device (chr_file (read write)))
+
+;; Debug/trace properties read by vendor services.
+(allow hal_wifi_default persist_vendor_debug_wifi_prop (file (read)))
+(allow rild default_prop (file (read)))
+(allow rild vendor_pd_locater_dbg_prop (file (read)))
+(allow vendor_hal_capabilityconfigstore_qti_default vendor_cap_configstore_dbg_prop (file (read)))
+(allow vendor_hal_gnss_qti vendor_pd_locater_dbg_prop (file (read)))
+(allow vendor_qtidataservices_app default_prop (file (read)))
+(allow vendor_init default_prop (property_service (set)))
+
+;; Firmware and kernel monitor access.
+(allow surfaceflinger vendor_firmware_file (dir (search)))
+(allow vendor_hvdcp kmsg_device (chr_file (getattr write)))
+
+;; Starlight performance script writes these proc nodes from vendor_qti_init_shell.
+(allow vendor_qti_init_shell proc_dirty (file (write)))
+(allow vendor_qti_init_shell proc_extra_free_kbytes (file (write)))
+(allow vendor_qti_init_shell proc_overcommit_memory (file (write)))
+(allow vendor_qti_init_shell proc_page_cluster (file (write)))

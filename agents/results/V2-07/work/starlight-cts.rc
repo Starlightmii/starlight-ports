@@ -1,0 +1,17 @@
+# Starlight - Circle to Search: ASSISTANT role + assist flags (V4 fix #3)
+# CTS GatewayActivity gates screenshot/context sharing on Settings.Secure
+# assist_screenshot_enabled / assist_structure_enabled. ColorOS ships no static
+# default for these keys, so enable them once after boot completes (root can
+# write secure settings). The script keeps a /data/system marker so a later
+# user change is not overwritten on every boot. Since 2026-11-04 the same
+# script also grants android.app.role.ASSISTANT to Velvet (idempotent, runs
+# before the marker check).
+service starlight-cts /system/bin/sh /system/bin/starlight-cts.sh
+    user root
+    group root system
+    seclabel u:r:init:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start starlight-cts

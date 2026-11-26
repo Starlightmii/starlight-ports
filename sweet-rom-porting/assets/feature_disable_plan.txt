@@ -1,0 +1,23 @@
+# feature_disable_plan.txt -- regexes for <feature name="..."/> entries to COMMENT OUT (disable) with scripts/xml_feature_toggle.py
+# STALE as of 2026-11-01: most lines below use '.' where the real XML names use '_'
+# (e.g. oplus.software.vibrator.lmvibrator vs the actual oplus.software.vibrator_lmvibrator),
+# so they match nothing. Verified names live in agents/results/TASK-026/feature_disable_plan_task026.txt.
+# Source: owner's notes (typos normalised: 'opticial', 'resoultion'). [U] = not verified on sweet; review each hit.
+# sweet facts (general knowledge, verify on your unit): 4G only (no 5G), side-mounted fingerprint, flat AMOLED 120 Hz
+# FHD+, no alert slider, no LM-vibrator, no ADFR/LTPO.
+^oplus\.software\.vibration_threestage_key$
+^oppo\.hardware\.fingerprint\.optical\.support$
+^oppo\.common\.support\.curved\.display$
+^oplus\.software\.vibrator\.lmvibrator$
+^oplus\.software\.radio\.support_5g$
+^oplus\.software\.display\.origin_roundcorner_support$
+^oplus\.software\.fingerprint_opti[a-z]+_enabled$
+^oplus\.software\.display\.adfr_v32_hp$
+^oplus\.software\.audio\.alert_slider$
+^oplus\.software\.display\.multi_device_decrease_refresh_rate$
+^oplus\.software\.display\.refreshrate_default_smart$
+^oplus\.software\.display\.adfr$
+^oplus\.software\.display\.reso[a-z]+tion_switch_support$
+^oplus\.software\.display\.wm_size_resolution_switch_support$
+^oplus\.software\.app_resolution_switch$
+^oplus\.software\.display\.sharpness_switch$

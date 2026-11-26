@@ -1,0 +1,11 @@
+# Starlight Native Torch - SELinux additions (magisk/KernelSU sepolicy.rule syntax)
+# SystemUI (platform_app) publishes the slider level.
+allow platform_app vendor_default_prop property_service set
+# init executes the "on property:vendor.torch.set=N" writes (injected rc).
+allow init sysfs file { open read write getattr }
+allow init sysfs_type file { open read write getattr }
+# v2.1: the LSPosed hook (SystemUI, platform_app) writes the level handoff
+# file; the root daemon (ksu domain) owns the LED sysfs writes.
+allow platform_app shell_data_file file { open read write getattr }
+allow platform_app shell_data_file dir { search getattr }
+allow ksu sysfs file { open read write getattr }

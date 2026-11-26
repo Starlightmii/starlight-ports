@@ -1,0 +1,13 @@
+--- full_ota/sys_all/system/etc/selinux/plat_property_contexts	1970-01-01 05:30:00.000000000 +0530
++++ live_diff/plat_property_contexts	2026-11-26 08:43:32.839924011 +0530
+@@ -1972,10 +1972,3 @@
+ thermal.dynamic_config_profile    u:object_r:thermal_profile_prop:s0 exact enum default setup kids_setup kids
+ #line 1 "out/soong/.intermediates/system/sepolicy/contexts/plat_property_contexts/android_common/newline"
+ 
+-# p2604_ext_s
+-ro.appcompat_override.          u:object_r:exported3_system_prop:s0
+-ro.vendor.config.oplus.disable_fast_kernel_wakelock_reporting u:object_r:suspend_prop:s0 exact bool
+-ro.camera.req.fmq.size          u:object_r:exported_camera_prop:s0 exact int
+-ro.camera.res.fmq.size          u:object_r:exported_camera_prop:s0 exact int
+-persist.nfc_vendor_extn.        u:object_r:nfc_prop:s0
+-# p2604_ext_e

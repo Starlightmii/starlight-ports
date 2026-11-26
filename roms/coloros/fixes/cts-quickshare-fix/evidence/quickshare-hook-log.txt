@@ -1,0 +1,36 @@
+Quick Share hook — device evidence (serial dd89fda1, 2026-11-08)
+
+LSPosed module log (Modules Logs, search "StarlightQSHook"):
+  11-08 22:41:40  LSPosedFramework (com.google.android.gms.persistent)
+    StarlightQSHook: forced ModuleInitializer.a() = true
+
+(First attempts, before the packaging fixes — kept for the record:
+  StarlightQSHook: hook failed: java.lang.NoClassDefFoundError:
+    Failed resolution of: Lcom/starlight/quicksharehook/Hook$1;
+  StarlightQSHook: hook failed: java.lang.NoSuchMethodError:
+    No static method findAndHookMethod(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    in class Lde/robv/android/xposed/XposedHelpers;)
+
+Crash before the hook:
+  E OplusExceptionHelper: [OPLUS]FATAL EXCEPTION: main
+  E OplusExceptionHelper: bgqf: 17: API: Nearby.SHARING_API is not available on
+    this device. Connection failed with: ConnectionResult{statusCode=CANCELED,
+    resolution=null, message=null, clientMethodKey=null}
+
+After the hook:
+  - com.google.android.gms/.nearby.sharing.unified.UnifiedActivity opens:
+      "Quick Share", "You'll appear as Redmi Note 10 Pro Max",
+      "Temporarily visible to everyone", "Ready to receive", Send / Receive.
+  - adb logcat -d -b all | grep -E "FATAL|Nearby.SHARING_API"  -> no matches
+  - adb shell cmd package query-activities --brief \
+      -a android.intent.action.SEND -t image/jpeg
+      -> com.google.android.gms/.nearby.sharing.main.MainActivity
+  - system share sheet (SEND image/jpeg) shows the Quick Share icon.
+  - GMS re-enabled its sharing components on process start:
+      sui2.SetupWizardActivity, receive.ReceiveActivity,
+      ReceiveSurfaceService, NotificationActionActivity, GcmBroadcastReceiver
+      (SetEnabledSetting state=1)
+
+Artifact: quickshare-hook/artifacts/Starlight-QuickShare-Hook-v1.3.apk
+sha256: 7b4b433f1aaffd5d5ec1d5cb66a4fa49d5178bdd22c0a142bf68db3f2fa331f4
+Screenshots: quickshare-ui-verified.png, quickshare-share-sheet.png

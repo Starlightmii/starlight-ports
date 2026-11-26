@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Target: android:string/config_defaultContextualSearchPackageName (0x01040298)
+      Value: GSA package name. SystemServer starts ContextualSearchManagerService
+      at boot only when this is non-empty; GSA on SDK 37 accepts only the
+      CONTEXTUAL_SEARCH_SERVICE invocation type, which requires this package.
+    -->
+    <string name="config_defaultContextualSearchPackageName" translatable="false">com.google.android.googlequicksearchbox</string>
+</resources>

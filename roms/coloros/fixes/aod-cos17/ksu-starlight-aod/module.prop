@@ -1,0 +1,6 @@
+id=starlight_aod_cos17
+name=Starlight AOD (ColorOS 17 / sweetin)
+version=v1.0
+versionCode=1
+author=Starlight Ports
+description=Enables the ColorOS 17 AOD feature gates and keeps the all-day panoramic AOD runtime flag set. Works around the missing OPLUS display-panel-feature HAL that otherwise hides the AOD after 5 seconds.

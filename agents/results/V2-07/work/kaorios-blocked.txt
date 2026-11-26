@@ -1,0 +1,24 @@
+V2-07 Kaorios prebuilt framework/services jars — STAGED, NOT ACTIVE (BLOCKED)
+
+These two jars come from the V8 (old ColorOS 17 base) Kaorios module and are
+byte-different from the new donor's framework:
+  module framework.jar  52,513,424 B  bf5003e81989e2ab4f965a36b9b1ad8156cae02faaeb0ee799afc896a171d65a
+  donor  framework.jar  52,163,911 B  33b57c1750189a76a58ed00563fa5fa7bfe7860187055754fc32ad32b7db89dc
+  module services.jar   44,688,441 B  8d72e21ba1b04df241e682dfe2659b36706ccd24b417f3ceac2ff46576462cbb
+  donor  services.jar   44,661,475 B  016c7b843d52c69531f4713361076b40228f2fe49d0404f76e2bd4f5c7483306
+
+Replacing the donor jars with these is not safe: framework.jar carries resource
+IDs and boot-classpath classes compiled against a different build; a mismatch
+bootloops system_server, and the old Kaorios experiment also failed to improve
+Play Integrity on this ROM (2026-11-14-kaorios-removed.md).
+
+The safe parts ARE baked in /system: KaoriosToolbox.apk + privapp XML, both
+libkaoripif libs (32/64), kaorihelper, kaorios-toolbox, and the early-boot
+property rc/script. They do not affect boot if the jars are absent.
+
+To finish BASIC/UPI later either:
+  (a) rebuild the hooks against THIS donor's framework.jar/services.jar with the
+      host-side kaorios patch tool, verify 5/5 hooks by re-disassembly, then bake
+      the patched jars into /system/framework; or
+  (b) keep these jars out and rely on native Play Integrity (BASIC/UPI only).
+Do not enable a keybox/strong-integrity module for this task.

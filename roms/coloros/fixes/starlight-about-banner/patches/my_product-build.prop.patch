@@ -1,0 +1,7 @@
+--- a/system/my_product/build.prop
++++ b/system/my_product/build.prop
+@@ -83,3 +83,3 @@
+-ro.oplus.display.screenhole.positon=679,40:762,123
++ro.oplus.display.screenhole.positon=507,40:573,123
+ ro.density.screenzoom.fdh=380,420,440,480,510,540
+ ro.oplus.density.fhd_default=440

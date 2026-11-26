@@ -1,0 +1,6 @@
+id=starlight_doubletap_lock
+name=Starlight Double-Tap Lock (ColorOS 17)
+version=v1.0
+versionCode=1
+author=Starlight Ports
+description=Pins gesture_newdoubletap_support=0 so the Launcher double-tap-to-sleep switch is authoritative, keeps the OPLUS gesture gates at their working values, and presets the Launcher preference at boot.

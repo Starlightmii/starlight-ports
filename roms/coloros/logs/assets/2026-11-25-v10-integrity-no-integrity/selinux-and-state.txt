@@ -1,0 +1,18 @@
+# SELinux / live state — 2026-11-25T18:15:30Z
+Enforcing
+11
+permissive
+green
+1
+locked
+53ea4aee4a0f0fd0dc0dc4556bf3143f39ae7799aa55f35dbe8eb9ee482873f3
+11904
+=== labels
+u:object_r:vendor_audio_data_file:s0 /data/vendor/dolby
+u:object_r:vendor_audio_data_file:s0 /data/vendor/dolby/dax_sqlite3.db
+u:object_r:ion_device:s0             /dev/ion
+=== processes
+3034
+21346
+14729
+14246

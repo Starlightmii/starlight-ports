@@ -1,0 +1,2 @@
+/system/system/bin/starlight-aod\.sh u:object_r:system_file:s0
+/system/system/etc/init/starlight-aod\.rc u:object_r:system_file:s0

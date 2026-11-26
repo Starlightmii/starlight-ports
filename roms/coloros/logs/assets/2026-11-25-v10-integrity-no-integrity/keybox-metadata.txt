@@ -1,0 +1,6 @@
+# OTA/live keybox metadata
+059a99e975644ba3d36d4e75d34f70f74ae70005cbfa2dc576079850fc30590b  /data/adb/tricky_store/keybox.xml
+059a99e975644ba3d36d4e75d34f70f74ae70005cbfa2dc576079850fc30590b  /data/misc/oplus_hal/keybox.xml
+c30c81e3d3cb9a704bad6bfb4915f5dc38b5972324d6672e4de36108d97dbe76  /system/etc/security/cos_attest.xml
+---
+DeviceID="integritybox"

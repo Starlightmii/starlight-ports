@@ -1,17 +1,17 @@
-# ROM binaries and firmware (far too large for git)
-base-firmware/**/*.zip
-base-firmware/**/*.img
-roms/*/base/*.img
-roms/*/target/*.img
-# Target ROM archives (ColorOS OTA is currently under base/)
-roms/*/base/*.zip
-roms/*/target/*.zip
-roms/*/merged/*
-roms/*/build/*
-!roms/*/merged/.gitkeep
-!roms/*/build/.gitkeep
+# ─────────────────────────────────────────────────────────────────────────────
+# Starlight Ports — backup repo .gitignore
+# Goal: push the whole project (mods, patches, tools, docs, agent state) while
+# keeping giant ROM / firmware / build binaries OFF GitHub.
+# ─────────────────────────────────────────────────────────────────────────────
 
-# Extracted / intermediate artifacts
+# ── ROM & firmware binaries (far too large for git) ─────────────────────────
+roms/*/base/
+roms/*/build/
+roms/*/merged/*
+!roms/*/merged/.gitkeep
+base-firmware/
+
+# Extracted / intermediate partition artifacts
 *.new.dat
 *.new.dat.br
 *.transfer.list
@@ -19,92 +19,34 @@ roms/*/build/*
 *.raw
 *.sparse
 *.ext4
+*.img
+*.img.zst
 
-# Logs
+# ── Build output ────────────────────────────────────────────────────────────
+out/
+.build-tmp/
+
+# ── Nested repos & caches ───────────────────────────────────────────────────
+docs/.git/
+.opencode/node_modules/
+__pycache__/
+*.pyc
+
+# ── Logs (keep the .md write-ups, drop raw dumps) ───────────────────────────
 roms/*/logs/*.log
 roms/*/logs/*.txt
 
-# Agent locks (ephemeral)
+# ── Agent locks (ephemeral) ─────────────────────────────────────────────────
 agents/locks/*
 !agents/locks/.gitkeep
 
-# Temp
+# ── Temp / OS noise ─────────────────────────────────────────────────────────
 *.tmp
 *.bak
 .DS_Store
 Thumbs.db
-
-# Python
-__pycache__/
-*.pyc
-
-# Option A staging (above data/ only)
-roms/coloros/merged/optA/
-
-# ---------------------------------------------------------------------------
-# Public showcase branch (release-showcase)
-# Internal ports, agent workspace, tooling, docs and build data are NOT public.
-# The published tree is only: README.md, assets/**, release/LINK,
-# CHECKSUMS.sha256 and this .gitignore.
-# ---------------------------------------------------------------------------
-agents/
-.opencode/
-opencode.json
-goal.md
-
-AGENTS.md
-PROJECT.md
-README.developer.md
-docs/
-skills/
-skill/
-tools/
-sweet-rom-porting/
-Ports/
-base-firmware/
-
-# Entire ROM port tree (manifests, debloat lists, fixes, logs, merged, base,
-# target, build output) is internal.
-roms/
-
-# Live-lyrics guide is public (part of the release bundle)
-!release/docs/
-!release/docs/**
-
-# Local captures, vendor dumps and scratch archives
-My Collected data/
-Collected logs from my cos 17 port not booted/
-*.zip
-*.log
-*.img
-*.img.zst
-*.tar
-*.tar.gz
-*.7z
-.build-tmp/
 opencode.json.backup-*
 
-# ---------------------------------------------------------------------------
-# Integrity kit + engineering reports are public (part of the release bundle).
-# Binary release payloads (.zip/.apk) stay out of git and are attached to the
-# GitHub release instead; every source file and document is committed here so
-# nothing is ever lost.
-# ---------------------------------------------------------------------------
-!release/assets/
-!release/assets/**
-!release/assets/**/docs/
-!release/assets/**/docs/**
-!release/assets/**/module/
-!release/assets/**/module/**
-!release/assets/**/keyboxes/
-!release/assets/**/keyboxes/**
-!release/assets/**/props/
-!release/assets/**/props/**
-!release/assets/**/play/
-!release/assets/**/play/**
-!release/assets/**/upstream/
-!release/assets/**/upstream/**
-!release/assets/**/strong/
-!release/assets/**/strong/**
-!release/docs/reports/
-!release/docs/reports/**
+# ── Single file over GitHub's 100 MB hard limit ─────────────────────────────
+# (kept locally; too big to push without Git LFS)
+roms/coloros/fixes/miuicamera-ksu/system/priv-app/MiuiCamera/MiuiCamera.apk

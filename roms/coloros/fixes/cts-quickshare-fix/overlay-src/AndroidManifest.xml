@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.starlight.overlay.quickshare"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="37" android:targetSdkVersion="37" />
+
+    <application
+        android:hasCode="false"
+        android:extractNativeLibs="false" />
+
+    <!--
+      Static RRO against framework-res. OPPO IntentResolver reads
+      android:string/config_defaultNearbySharingComponent when the
+      Settings.Secure nearby_sharing_component key is unset. On this ROM the
+      stock value is empty and the GMS config overlay that would supply it is
+      disabled. Optional alternative to the boot-script secure-setting write.
+    -->
+    <overlay
+        android:priority="10"
+        android:targetPackage="android"
+        android:isStatic="true" />
+</manifest>

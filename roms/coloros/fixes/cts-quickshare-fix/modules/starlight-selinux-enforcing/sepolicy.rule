@@ -1,0 +1,59 @@
+# Starlight ColorOS 17 - vendor allow rules for SELinux enforcing.
+# KernelSU policy grammar: allow <source> <target> <class> <perm-set>
+# Multiple words in { braces }. One statement per line. '#' comments allowed.
+# Evidence: /home/starlight/tmp/selinux/earlyboot (2026-11-09 enforcing boots).
+
+# CRITICAL (round 1): SoundTriggerService find() loop under enforcing made
+# Watchdog kill system_server (black screen / boot hang at ~31s).
+allow system_server hal_audio_hwservice hwservice_manager find
+
+# CRITICAL (round 2): the root inode of dm-2 (= /, erofs system) has no
+# security.selinux xattr, so it resolves to u:object_r:unlabeled:s0. Every
+# process that traverses /system/... needs search on it; without this, zygote
+# and HALs fail under enforcing and the boot stops at ~31s.
+# '*' is the ksud wildcard over all types.
+allow * unlabeled dir { search getattr }
+
+# Secondary denials seen in the same enforcing windows.
+allow surfaceflinger vendor_hal_perf_hwservice hwservice_manager find
+allow vendor_dpmd vendor_hal_dpmqmi_hwservice hwservice_manager find
+allow hal_allocator_default hal_allocator_default netlink_kobject_uevent_socket read
+allow hal_allocator_default device chr_file ioctl
+allow hal_graphics_allocator_default device chr_file ioctl
+allow surfaceflinger hal_allocator_default binder call
+allow hal_allocator_default sysfs file { open read getattr }
+allow gatekeeperd hal_allocator_default binder call
+allow hal_displayfeature_xiaomi_default vendor_display_vendor_data_file dir search
+allow vendor_hvdcp sysfs file { open read getattr }
+
+# init / vendor_init denials from the early-boot attempts.
+allow vendor_init tombstone_data_file dir { getattr search }
+allow init vendor_sys_qti_display_exec file getattr
+allow init sysfs file { open read getattr }
+
+# CRITICAL (round 3 - boot freeze at ~30.8s): init's post-fs-data creates
+# /data/tombstones and /data/anr with encryption=Require. AOSP init aborts the
+# boot when the fscrypt policy cannot be applied, and setting the policy is a
+# dir setattr. Evidence: same avc is permissive=0 on failed enforcing boots
+# (logs stop at 30.8s) and permissive=1 on the permissive boot, which completes
+# boot_completed at 59.3s.
+allow vendor_init tombstone_data_file dir setattr
+allow init tombstone_data_file dir setattr
+allow vendor_init anr_data_file dir setattr
+allow init anr_data_file dir setattr
+
+# Secondary denials seen in the same post-fs-data window.
+allow generate_runtime_prop cache_file lnk_file { getattr read }
+allow init cache_file lnk_file { getattr read }
+
+# CRITICAL (round 4 - zygote abort under enforcing): zygote's
+# nativeInitNativeState() runs mount("rootfs", "/", MS_SLAVE|MS_REC) and
+# RuntimeAbort()s on failure ("Failed to mount() rootfs as MS_SLAVE"). On this
+# port the / inode of dm-2 is u:object_r:unlabeled:s0, so mounton is denied and
+# BOTH zygotes (app_process32/64) abort -> system_server never stays up.
+# Evidence: avc denied { mounton } ... path="/" dev="dm-2" tcontext=unlabeled
+# tclass=dir permissive=0, repeated every zygote restart.
+allow zygote unlabeled dir mounton
+# zygote also reads the vendor property area and /vendor/bin/hw listings.
+allow zygote vendor_default_prop file read
+allow zygote vendor_file dir { read open getattr search }

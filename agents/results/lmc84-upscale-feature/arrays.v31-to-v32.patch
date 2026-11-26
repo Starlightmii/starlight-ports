@@ -1,0 +1,17 @@
+--- /tmp/opencode/r2/backup/v31_files/arrays.xml.v31.bak	2026-11-08 02:00:58.465083002 +0530
++++ /tmp/opencode/r2/check_v25/res/values/arrays.xml	2026-11-08 10:57:21.341637170 +0530
+@@ -16054,4 +16054,14 @@
+         <item>1</item>
+         <item>2</item>
+     </string-array>
++    <string-array name="starlight_upscale_entries">
++        <item>2x (fast)</item>
++        <item>3x (slower)</item>
++        <item>4x (slowest, small images)</item>
++    </string-array>
++    <string-array name="starlight_upscale_values">
++        <item>2</item>
++        <item>3</item>
++        <item>4</item>
++    </string-array>
+ </resources>

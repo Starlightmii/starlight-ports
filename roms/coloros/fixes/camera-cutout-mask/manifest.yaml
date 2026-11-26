@@ -1,0 +1,49 @@
+id: camera-cutout-mask
+component: display-cutout
+status: built-verified-tree-applied
+version: v1.0
+target_package: oplus.frameworkres.overlay.display.product
+summary: >-
+  Remove the donor black disc that the enabled `oplus` static RRO paints over
+  sweet's camera punch-hole. The overlay's opaque `oplus_rc_cutout` (170x168,
+  ~89 px disc at centre (85,80)) is replaced with a fully transparent 170x168
+  PNG; resources.arsc, manifest, IDs and the four 132 px corner drawables stay
+  byte-identical. Re-signed with the project overlay key.
+overlay:
+  package: oplus.frameworkres.overlay.display.product
+  apk: my_product/overlay/oplus_framework_res_overlay.display.product.25022.apk
+  also_at: product/overlay/oplus_framework_res_overlay.display.product.25022.apk
+  target_package: oplus
+  is_static: true
+  priority: 700
+  version_code: 33
+  source_sha256: 9fe0d573e7d68d152e067fdfa677443086ae9d66753f30f90b22118b0af0f495
+  patched_sha256: d29444ff5b8d601f890f7bb0e6d05f6ba0532b284031b8861c3a38a4dacd040b
+  signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+  signer_sha256: 2713bcfc20acb0272e78772f12b0770dd61521e334b10a533d57b7d2705a062b
+  mode: "0644"
+  owner: "root:root"
+  selinux: u:object_r:vendor_overlay_file:s0
+change: >-
+  patch/oplus_rc_cutout.png (transparent, 170x168) replaces
+  res/drawable-xxhdpi-v4/oplus_rc_cutout.png in the APK; zipalign -p 4;
+  apksigner with ~/.cache/work/keys/overlay.jks. The four drawables
+  oplus_rc_{top,bottom}_{left,right} are pixel-identical and deliberately kept
+  (170x170, 132 px radius, currently in use on sweet).
+evidence:
+  - "dumpsys display: cutoutSpec M -24.5 51.75 a 24.5 24.5 ... (49 px hole), boundingRect Rect(507,0-573,93)"
+  - "cmd overlay dump oplus.frameworkres.overlay.display.product: target=oplus, STATE_NO_IDMAP, mIsEnabled=true, /my_product/overlay/..."
+  - "zipalign -c -p 4 rc=0; apksigner verify rc=0; idmap2 0x0c0802e5 -> 0x7f010002 (drawable/oplus_rc_cutout)"
+  - "ScreenDecorOverlay child[4] display_cutout 455,0-625,170 -> donor disc screen bbox 496..584 x 37..125 vs hole 507..573 x 0..93"
+  - "stock oplus-framework-res.apk oplus_rc_cutout.png is 320x320 fully transparent; overlay corners 170x170 match live topRoundedSize"
+verification:
+  - "./build.sh -> apksigner verify OK, cutout alpha bbox None, resources.arsc/manifest/corners byte-identical"
+  - "./verify.sh -> zipalign rc=0, idmap2 maps all five drawables"
+  - "live android_frameworkres static RRO is signed with the same Starlight Overlay key and loads, proving static-RRO test-key signing works on this build"
+apply:
+  - "APPLIED 2026-11-04 (V5 task 4) to /data/DNA/DNA_V3_MERGED/system/my_product/overlay/ and /data/DNA/DNA_V2_FINAL/my_product/overlay/ via apply.sh --apply, rc=0"
+  - "repack system.img (and product.img if it carries the duplicate) with existing fs_config/file_contexts; exclude *.bak-2026-11-04"
+rollback: "restore <target>.bak-2026-11-04, or /data/DNA/v2_work/v5-fix-backups-2026-11-04/camera/"
+pending: V5 repack + boot visual check (ring gone, hole unchanged, corners intact); no flash/reboot/live-file edit performed.
+blocked_on: none (tree applied 2026-11-04 on main OS; pack + DSU visual check remain)
+log: roms/coloros/logs/2026-11-04-camera-ring-overlay-fix.md, roms/coloros/logs/2026-11-04-v5-task4-camera-applied.md

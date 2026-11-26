@@ -1,0 +1,7 @@
+# Appcompat selected props
+enforcing
+Pixel 6a
+bluejay
+google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys
+green
+1376ab7eef4e0aa412854276492aa0c62fc02b963bab18603ae8e1f3f10b7f32

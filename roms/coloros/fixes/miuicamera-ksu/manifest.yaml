@@ -1,0 +1,136 @@
+fix_id: miuicamera-ksu
+name: "MiuiCamera (AxionOS 2.9 sweet) — v2 priv-app bake-in reference"
+rom: coloros
+component: camera
+severity: feature
+status: prepared
+registration_status: not-applied
+version: v0.2
+date: "2026-11-01"
+
+purpose: >-
+  Bake MiuiCamera (com.android.camera) from AxionOS 2.9 sweet into the v2
+  ColorOS 17 system image as a priv-app, together with its privileged-permission
+  whitelist and hidden-API allowlist, and carry the sweet device identity the
+  app's device-model guard requires. The KSU module in this folder is now a
+  secondary delivery path built from the same verified files.
+
+# Authoritative bake-in inputs (this folder is the single source of truth).
+bake_in:
+  script: bake-in.sh
+  usage: "./bake-in.sh [--dry-run] [--props-out FILE] <extracted-system-tree>"
+  idempotent: true            # sha256-compares before writing; re-runs report "unchanged"
+  base_rom_untouched: true    # only the extracted tree passed on the CLI is written
+  installs:
+    - src: system/priv-app/MiuiCamera/MiuiCamera.apk
+      dst: priv-app/MiuiCamera/MiuiCamera.apk
+      mode: "0644"
+      uid_gid: "0:0"
+      selinux: "u:object_r:system_file:s0"
+    - src: system/etc/permissions/privapp-permissions-MiuiCamera.xml
+      dst: etc/permissions/privapp-permissions-MiuiCamera.xml
+      mode: "0644"
+      uid_gid: "0:0"
+      selinux: "u:object_r:system_file:s0"
+    - src: system/etc/sysconfig/miuicamera-hiddenapi-package-allowlist.xml
+      dst: etc/sysconfig/miuicamera-hiddenapi-package-allowlist.xml
+      mode: "0644"
+      uid_gid: "0:0"
+      selinux: "u:object_r:system_file:s0"
+
+source:
+  # The Axion build is the one verified NOT to hit OPLUS Canvas crashes on COS17.
+  origin: "AxionOS 2.9 sweet — /system/priv-app/MiuiCamera/MiuiCamera.apk"
+  host_cache: "/home/starlight/.cache/work/axion_miuicamera.apk"
+  in_folder: "system/priv-app/MiuiCamera/MiuiCamera.apk"
+  sha256: "21de5c4c6e57883a2c3f76c6743c6a9cf8841b3f0f79e1abf2576dee959cd04c"
+  size: 108368332
+  package: com.android.camera
+  versionName: "4.5.003000.2"
+  versionCode: 450030002
+  minSdk: 29
+  targetSdk: 31
+  extractNativeLibs: false
+  sharedUserId: none
+  signature: "CERT.RSA (Axion community signature; priv-app works via the whitelist)"
+  native_libs: 23             # entries under lib/ inside the APK
+  not_this: >-
+    "My Collected data/MiuiCamera_6.8_Sweet_R1_By_mostafameesr.apk" (190 MB,
+    v6.8.001770.0) is the OLD build; it crashes on COS17 because of OPLUS
+    Canvas hooks. Do not use it for the bake-in.
+
+configs:
+  - path: system/etc/permissions/privapp-permissions-MiuiCamera.xml
+    size: 777
+    sha256: "6f1cd0074352dd11596e2a61a952847a91a4ea43da7547886cd9491c485c8bc8"
+    origin: "AxionOS 2.9 sweet system/etc/permissions/privapp-permissions-miuicamera.xml"
+    grants: WRITE_MEDIA_STORAGE, WRITE_SECURE_SETTINGS, INTERACT_ACROSS_USERS,
+      mediatek.permission.ACCESS_APU_SYS, LOG_COMPAT_CHANGE,
+      READ_COMPAT_CHANGE_CONFIG, START_ACTIVITIES_FROM_BACKGROUND,
+      SYSTEM_CAMERA, TURN_SCREEN_ON
+  - path: system/etc/sysconfig/miuicamera-hiddenapi-package-allowlist.xml
+    size: 122
+    sha256: "07dc71c08e623be30b1f681084139dfaede011484e2f9fe848c99a839ad6064b"
+    origin: "AxionOS 2.9 sweet system/etc/sysconfig/miuicamera-hiddenapi-package-allowlist.xml"
+    grants: "hidden-api-whitelisted-app for com.android.camera"
+
+identity_props:
+  # Guard set verified live 2026-11-01 (resetprop + fresh process):
+  # the camera stays open and captures once a NEW process starts with these.
+  device_model_guard:
+    ro.product.device: sweet
+    ro.product.model: M2101K6G
+    ro.product.name: sweet_global
+    ro.product.marketname: "Redmi Note 10 Pro"
+    ro.product.brand: Xiaomi
+    ro.product.manufacturer: Xiaomi
+    ro.product.mod_device: sweet
+    ro.product.board: bengal
+    ro.hardware: qcom
+    ro.build.product: sweet
+  aux_camera_exposure:
+    vendor.camera.aux.packagelist: "android,com.android.camera,com.oneplus.camera,com.oppo.camera,com.oplus.engineercamera,com.oplus.camera"
+    persist.vendor.camera.privapp.list: "com.android.camera,com.oneplus.camera,com.oppo.camera,com.oplus.engineercamera,com.oplus.camera"
+  emitted_by: "bake-in.sh (stdout, and --props-out FILE)"
+
+known_conflict:
+  summary: >-
+    goal.md §3.1 locks the project identity to sweetin / M2101K6I, while the
+    Axion MiuiCamera guard was only satisfied with sweet / M2101K6G. The script
+    does NOT patch build.prop; it emits the guard props into a separate snippet
+    so the v2 build owner decides how the two identities coexist (per-process
+    reset at boot, product overlay, or accepting sweet globally).
+  reference: "goal.md §3.1 vs 'MiuiCamera source & feasibility' (2026-11-01)"
+
+vendor_readiness:
+  - "/vendor/lib64/camera/: full sweet QC sensor stack (s5khm2, imx355, imx471_front, ov5675_macro, gc02m1, ov02b1b) + tuned bins + FD configs."
+  - "/vendor/lib64/: Xiaomi algorithm libs (libmialgoengine.so, libmialgo_fs/rfs/sd/utils.so, libxmi_hdr_checker.so, libxmi_high_dynamic_range.so)."
+  - "vendor already exports persist.vendor.camera.mi.module.info / .infoext for WIDE/FRONT/ULTRA/DEPTH/MACRO."
+
+ksu_module:
+  id: miuicamera_sweet
+  path_on_device: /data/adb/modules/miuicamera_sweet
+  builder: build.sh
+  status: secondary / testing-stage
+  note: >-
+    KernelSU mount over COS17's read-only /system did not materialise in the
+    earlier test, so the image bake-in is the primary path. build.sh now packs
+    the same Axion APK + both XMLs, including the hidden-API allowlist.
+
+verification_plan:
+  image:
+    - "bake-in.sh run against the extracted system tree; re-run prints unchanged"
+    - "sha256 of <tree>/priv-app/MiuiCamera/MiuiCamera.apk == 21de5c4c..."
+    - "both XMLs present, non-empty, matching the sha256 values above"
+    - "fs_config entries + u:object_r:system_file:s0 label on all three files"
+    - "build.prop carries the 10 device_model_guard props before first boot"
+  device (after the v2 image is built and DSU-tested — NOT this task):
+    - "dumpsys package com.android.camera: codePath=/system/priv-app/MiuiCamera,
+       grantedPermissions include SYSTEM_CAMERA and WRITE_SECURE_SETTINGS"
+    - "cold start camera, confirm no exit_version_hint / CameraExitHintDialog"
+    - "photo capture on main s5khm2; aux lenses visible; front imx471 captures"
+    - "logcat: no OPLUS Canvas NoSuchMethodError, no avc denials for camera"
+
+notes:
+  - "APK stays unmodified (no re-sign, no patch) — byte-identical to the Axion source."
+  - "Do not delete the 6.8 APK from 'My Collected data'; it is legacy reference only."

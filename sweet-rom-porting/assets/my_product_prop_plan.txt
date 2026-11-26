@@ -1,0 +1,43 @@
+# my_product_prop_plan.txt  --  used with scripts/apply_prop_plan.py
+# Source: the owner's "Big Research on Porting ROMs" notes (step: prune my_product/build.prop), with typos normalised
+# into typo-tolerant regexes. The REAL donor file is the source of truth: run the dry run, READ the matches, then apply.
+# Evidence tag: [U] = owner's notes / community tutorial, NOT independently verified on sweet.
+#
+# Why these: they describe donor-only hardware (Find X9 Ultra: LTPO OLED 1264x2780, optical UD sensors, Dolby DAX
+# tuned for its speakers, alert slider, ADFR/VRR). sweet: 1080x2400 AMOLED 120 Hz, side fingerprint, no slider.
+
+# --- keep list (evaluated first; add anything you want to protect) ---
+KEEP ^ro\.product\.first_api_level$
+
+# --- Dolby / audio tuning of the donor [U] ---
+DELETE ^ro\.vendor\.dolby\.(dax\.version|model|device|manufacture|brand)$
+DELETE ^ro\.oplus\.audio\.effect\.type$
+
+# --- alert slider: sweet has none [U] ---
+SET ro.oplus.audio.alertslider.position 0
+SET persist.oplus.software.alertslider.location 0
+
+# --- display tuning that references donor panel [U] ---
+DELETE ^ro\.oplus\.wcg1\.customized_hdr$
+DELETE ^ro\.oplus\.display\.de[ns]+ity\.s[cr]+eenzoom\.(fdh|qdh)$
+DELETE ^ro\.oplus\.display\.screen\.heteromorphism$
+DELETE ^ro\.display\.underscreen\.lightsensor\.(support|screenshot\.period)$
+DELETE ^ro\.(oplus\.)?lcd\.display\.screen\.underlightsensor\.region$
+DELETE ^ro\.vendor\.display\.sensortype$
+DELETE ^vendor\.display\.svi\.config(_path)?$
+DELETE ^persist\.oplus\.display\.vrr(\.adfr(\.scale)?)?$
+DELETE ^vendor\.display\.use_layout_ext$
+DELETE ^persist\.sys\.feature\.(dolby_vision|dolby_vision_app|hdr_vision_app|colormanager\.v1\.plus)$
+DELETE ^ro\.oplus\.density\.(qhd|fhd)_default$
+DELETE ^ro\.oplus\.resolution\.(low|high)$
+DELETE ^ro\.oplus\.display\.wm_size_resolution_switch\.support$
+DELETE ^ro\.density\.screenzoom\.(qdh|fdh)$
+DELETE ^vendor\.display\.(force_dv_support|enable_rc_support|enable_rounded_corner|smomo_game_support)$
+DELETE ^persist\.sys\.renderengine\.maxLumin[a-z]*$
+
+# --- density: sweet panel is 1080x2400, LineageOS uses 440 dpi [V: BoardConfig TARGET_SCREEN_DENSITY := 440] ---
+# donor value was 560 (QHD+). Set the one your design wants; 440 is the safe default.
+SET ro.sf.lcd_density 440
+
+# --- animation level suggested by the notes (keep, do not delete) ---
+SET persist.sys.oplus.anim_level 2

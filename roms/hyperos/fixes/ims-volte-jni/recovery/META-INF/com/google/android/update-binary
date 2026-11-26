@@ -1,0 +1,87 @@
+#!/sbin/sh
+# ============================================================
+#  Sweetin IMS VoLTE Fix v1.2 — TWRP / OrangeFox recovery installer
+#  No KernelSU needed — writes the patched lib directly to /system_ext
+#  Called by recovery as: update-binary <api> <outfd> <zippath>
+# ============================================================
+OUTFD=$2
+ZIPFILE=$3
+
+ui_print() { printf 'ui_print %s\nui_print\n' "$1" > /proc/self/fd/$OUTFD 2>/dev/null; }
+
+ui_print "=================================="
+ui_print " Sweetin IMS VoLTE Fix v1.2"
+ui_print " recovery install (no root needed)"
+ui_print "=================================="
+
+# ---------- locate busybox (TWRP/OrangeFox always ship it) ----------
+BB=/sbin/busybox
+[ -x "$BB" ] || BB=$(command -v busybox 2>/dev/null)
+[ -x "$BB" ] || BB=/system/bin/busybox
+if [ ! -x "$BB" ]; then
+  ui_print "ERROR: busybox not found."
+  ui_print "Please use TWRP or OrangeFox recovery."
+  exit 1
+fi
+
+# ---------- extract payload ----------
+WORK=/tmp/sweetin_ims
+$BB rm -rf $WORK
+$BB mkdir -p $WORK
+cd $WORK || { ui_print "ERROR: cannot create workdir"; exit 1; }
+$BB unzip -o "$ZIPFILE" "system/*" > /dev/null 2>&1
+if [ ! -f system/system_ext/lib64/libimsmedia_jni.so ]; then
+  ui_print "ERROR: package extraction failed."
+  exit 1
+fi
+
+# ---------- mount system_ext read-write ----------
+TGT=/system_ext/lib64/libimsmedia_jni.so
+if ! $BB grep -q " /system_ext " /proc/mounts; then
+  DEV=/dev/block/mapper/system_ext
+  [ -e "$DEV" ] || DEV=/dev/block/bootdevice/by-name/system_ext
+  $BB mkdir -p /system_ext
+  $BB mount -t ext4 "$DEV" /system_ext 2>/dev/null
+fi
+SEDEV=$($BB grep " /system_ext " /proc/mounts | $BB awk '{print $1}' | $BB head -n 1)
+if [ -n "$SEDEV" ]; then
+  $BB mount -o remount,rw /system_ext 2>/dev/null
+  $BB mount -o remount,rw "$SEDEV" /system_ext 2>/dev/null
+fi
+if [ ! -f "$TGT" ]; then
+  ui_print "ERROR: $TGT not found."
+  ui_print "Is this the HyperOS 4 sweetin port?"
+  exit 1
+fi
+if ! $BB touch "$TGT" 2>/dev/null; then
+  ui_print "ERROR: /system_ext is read-only (verity enabled?)."
+  ui_print "This direct-write installer needs verity disabled"
+  ui_print "(stock on custom ROM ports; use the KSU zip otherwise)."
+  exit 1
+fi
+ui_print "/system_ext mounted read-write"
+
+# ---------- backup original (once) ----------
+if [ ! -f "$TGT.orig" ]; then
+  if $BB cp -a "$TGT" "$TGT.orig"; then
+    ui_print "Original backed up: libimsmedia_jni.so.orig"
+  fi
+fi
+
+# ---------- install ----------
+# plain cp into the existing path keeps the inode (permissions,
+# ownership and SELinux context of the original stay intact)
+$BB cp system/system_ext/lib64/libimsmedia_jni.so "$TGT"
+GOT=$($BB md5sum "$TGT" | $BB awk '{print $1}')
+if [ "$GOT" = "39408902ca9571802101438dda251bb7" ]; then
+  ui_print "Patched lib installed — md5 verified."
+  ui_print "Reboot and check: VoLTE HD icon + incoming calls."
+else
+  ui_print "ERROR: md5 mismatch after write: $GOT"
+  ui_print "Your original is safe at $TGT.orig"
+  exit 1
+fi
+ui_print "=================================="
+ui_print " Done!"
+ui_print "=================================="
+exit 0

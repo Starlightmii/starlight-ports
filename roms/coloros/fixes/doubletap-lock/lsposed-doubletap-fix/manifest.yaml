@@ -1,0 +1,64 @@
+fix_id: doubletap-lock-lsposed
+name: "Double-tap to sleep + Circle to Search — SystemUI LSPosed hook"
+rom: coloros
+component: systemui
+severity: bug
+status: runtime-verified
+registration_status: prepared
+version: v1.2
+date: "2026-11-09"
+target_device: sweetin
+
+purpose: >-
+  Two SystemUI hooks: (1) make double-tap-to-sleep work on the lockscreen
+  (keyguard) on top of the launcher double-tap fix without undoing the launcher
+  fix; (2) start Circle to Search when the ColorOS gesture handle is
+  long-pressed, bypassing the unregistered SpeedChassist listener.
+
+root_cause: >-
+  Double-tap: the launcher fix pins the global gesture_newdoubletap_support=0.
+  The keyguard / black-screen double-tap controllers gate on
+  BlackScreenGestureUtil.isSupportNewDoubleTap(), which reads that same global
+  flag and requires 1. With 0 the new double-tap path is disabled, so the
+  lockscreen sleep stops working and the Lockscreen toggle resets.
+  CTS: GestureHomeHandleEventController.onLongClick() dispatches only to
+  registered HomeHandleTouchEvent listeners. SpeedChassistMainBusiness never
+  registers on this port because SpeedChassistMainObserver.mIsChassistEnable is
+  only set by onChange() and AbstractObserver does not call onChange() at
+  registration; the listener set is empty, so onLongPressed never fires. The
+  OCR business is unavailable because com.coloros.colordirectservice is absent.
+
+fix: >-
+  LSPosed module in com.android.systemui:
+  - hooks BlackScreenGestureUtil.isSupportNewDoubleTap() to always return true;
+  - hooks GestureHomeHandleEventController.onLongClick() after the original
+    method and calls IContextualSearchManager.startContextualSearch(
+    2, ContextualSearchConfig.DEFAULT_CONFIG) via reflection. This bypasses the
+    empty listener set. AssistRestore supplies the system_server
+    CONTROL_CONTEXTUAL_SEARCH bypass; LSPosed scope is com.android.systemui;
+  - sets NavigationGestureDetector.mLongPressThreshold to 450 ms (default 800)
+    and plays an 18 ms / amplitude 45 haptic tick after a successful CTS call.
+
+files:
+  - lsposed-doubletap-fix/src/com/starlight/doubletapfix/Hook.java
+  - lsposed-doubletap-fix/AndroidManifest.xml
+  - lsposed-doubletap-fix/build.sh
+  - lsposed-doubletap-fix/starlight-doubletap-fix.apk
+  - lsposed-doubletap-fix/artifacts/Starlight-DoubleTap-CTS-v1.2.apk
+  - lsposed-doubletap-fix/artifacts/Starlight-DoubleTap-CTS-v1.1.apk
+  - lsposed-doubletap-fix/artifacts/Starlight-DoubleTap-Lockscreen-v1.0.apk
+  - lsposed-doubletap-fix/artifacts/cts-handle-longpress-v1.2.png
+  - lsposed-doubletap-fix/artifacts/cts-handle-longpress.png
+
+install: >-
+  adb install -r artifacts/Starlight-DoubleTap-CTS-v1.2.apk; enable in LSPosed
+  Manager with scope com.android.systemui; restart SystemUI or reboot.
+
+verify: >-
+  grep 'StarlightDTF: hooked' /data/adb/lspd/log/verbose_*.log; double-tap
+  lockscreen -> dumpsys power shows Dozing; a 600 ms handle hold ->
+  topResumedActivity becomes
+  com.google.android.googlequicksearchbox/com.google.android.apps.lens.ContextualSearchEntrypoint
+  and the module log shows 'handle long-press -> CTS started=true haptic=true'.
+  A 300 ms hold or a tap must not add a trigger. Haptic is confirmed by an
+  18 ms SystemUI TOUCH effect in 'dumpsys vibrator_manager'.

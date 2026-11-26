@@ -1,0 +1,110 @@
+fix_id: torch-native
+name: "Native variable flashlight — 20-step OPLUS slider (12..500 mA) + blink speed slider"
+rom: coloros
+component: flashlight
+severity: feature
+status: installed-live (module update staged for reboot)
+registration_status: staged
+version: "v2.3"
+date: "2026-11-10"
+updated: "2026-11-12"
+
+purpose: >-
+  Runtime (LSPosed + KernelSU) variable torch for V8. The OPLUS strength panel
+  is gated on FlashlightControllerImpl.mLevelAdjustSupport (false because the
+  camx HAL reports strengthMaximumLevel=1); the hook forces it and remaps the
+  slider to 20 levels. The qpnp-flash-v2 driver only writes the current
+  register on a switch edge (qpnp_flash_led_switch_set early-returns when the
+  switch is already on), so a supervised root daemon does
+  switch_2=0 -> torch_0/1=current -> switch_2=255 in ~1 ms. A second SeekBar
+  in the detail panel controls blink speed (40..1090 ms).
+
+background:
+  device:
+    sysfs:
+      - "/sys/class/leds/led:torch_0/brightness (system:system 0644, max 500; writes >500 clamp to 500)"
+      - "/sys/class/leds/led:torch_1/brightness (system:system 0644, max 500)"
+      - "/sys/class/leds/led:switch_2/brightness (system:system 0644, max 255)"
+      - "SELinux: all three u:object_r:sysfs:s0"
+    hal: "dumpsys media.camera -> android.flash.info.strengthMaximumLevel = 1"
+    ui_levels: >-
+      Stock OplusFlashLightLevelHelper.maxFlashLightLevel = 4; the hook forces
+      20 (mapToLevel$default, getMaxFlashLightLevel, mapFromLevel).
+    driver: >-
+      leds-qpnp-flash-v2.c: qpnp_flash_led_node_set() updates only software
+      state; the current register is programmed only by
+      qpnp_flash_led_switch_set(), which returns early when snode->enabled ==
+      on. Requests below ~12 mA are clamped to 12 mA.
+  signature_blocker: >-
+    SystemUI.apk and framework-res.apk are signed with OPPO's release platform
+    key (SHA-256 e4980240...0bf9e). SystemUI requests ~100 pure signature
+    permissions from the android package, so a re-signed APK cannot be used on
+    this release-keys build. The dev zip's "re-sign as platform" step is
+    impossible without the key; their README points to DSV/signature bypass for
+    the same reason.
+
+payload:
+  ksu_module:
+    zip: build/native-torch-ksu-v2.3.zip
+    sha256: 518938cadf533a3cc3fdfa4b470a5973fb1d6000526c2c0adb9449b976de1e3c
+    size: 9222
+    contents:
+      - "bin/torchd.sh (supervised daemon: single inotifyd, switch re-arm, 20-entry mA table, generation-guarded blink)"
+      - "service.sh (0666 files + supervisor restart loop)"
+      - "post-fs-data.sh (level/blink/gen files)"
+      - "initrc/native-torch.rc (legacy vendor.torch.set fallback, 0..5)"
+      - "sepolicy.rule (platform_app shell_data_file, ksu sysfs)"
+      - "module.prop v2.3 / versionCode 230"
+      - "apk/SystemUI.apk intentionally excluded from the zip (bake-in only)"
+  lsposed_module:
+    apk: hook/StarlightNativeTorch-v2.3.apk
+    sha256: d5ca065c53bb6a989330e79012b44381a44465c6a3cd11d0b12dbd90d74f860e
+    package: com.starlight.torchnative
+    version: "2.3 (versionCode 6)"
+    signer: "CN=Starlight Overlay (overlay.jks)"
+    scope: com.android.systemui
+    hooks:
+      - "getCameraId() after -> mLevelAdjustSupport = true"
+      - "setLevel(int) before -> clamp 1..20, write level file, skip camera"
+      - "setFlashlight(ZZ) after -> on: re-apply mMemoryFlashlightLevel after 250 ms; off: blink 0 + level 0"
+      - "setFlashlightWithUsageTrack(false) before -> blink 0 + level 0"
+      - "mapToLevel$default / getMaxFlashLightLevel / mapFromLevel -> 20 steps"
+      - "inflateSecondaryLayout() after -> blink SeekBar (writes native_torch.blink)"
+  bakein:
+    systemui_apk: files/SystemUI-patched.apk
+    systemui_apk_sha256: e2136201cd2acf0aea1960aac2c2fa720d068bce86a98a51b0947fe177491c7c
+    classes2_dex: files/patched/classes2.dex
+    classes2_dex_sha256: 10a31647df7175299e20a88073ac1bee0ee749e53ce0c694cfc2e342c3ee584a
+    controller_smali: files/patched/FlashlightControllerImpl.smali
+    init_rc: files/init/torch.rc
+    sepolicy_cil: files/sepolicy/torch.cil
+    property_contexts: files/vendor_property_contexts.add
+    apply_script: bakein/apply-to-tree.sh
+
+level_table_ma: [12, 15, 19, 24, 30, 37, 45, 55, 67, 82, 100, 122, 148, 178, 213, 253, 300, 355, 420, 500]
+blink_period_ms: {0: off, 1: 1090, 25: 835, 50: 570, 75: 305, 100: 40}
+
+verification:
+  device_live:
+    - "level 1/2/3/10/20 -> torch_0 12/15/19/82/500 mA, switch_2 255"
+    - "level 0 -> switch_2 0"
+    - "blink 1 -> ~1090 ms (sampled), blink 50 -> ~570 ms, blink 100 -> 40 ms toggling at 20 ms sampling"
+    - "blink 0 -> switch stays on at the current level; tile off -> blink file 0 + level 0 + switch 0"
+    - "UI swipe produced levels 13..1; blink slider label shows the new period (e.g. 28% = 804 ms)"
+    - "tile on after a panel session re-applied the remembered level (13 -> 148 mA)"
+  module_install: >-
+    ksud module install -> /data/adb/modules_update/native_torch (staged);
+    active /data/adb/modules/native_torch is still v1.0 until reboot.
+  hook_install: >-
+    pm install -r -> versionCode 6 / versionName 2.3; SystemUI restarted; the
+    new blink label formula and 20-step mapping observed live.
+  not_verified:
+    - "Physical brightness/blink appearance was not measured; the user confirmed v2.2 visibly works and the v2.3 writes are the same mechanism with a new table."
+    - "Module v2.3 boot path (service.sh supervisor, post-fs-data files) needs one reboot to activate."
+    - "Torch current >500 mA: rejected by the driver (write 600 -> readback 500)."
+
+first_boot:
+  - "KernelSU: modules_update/native_torch is applied on reboot; check `cat /sys/class/leds/led:torch_0/max_brightness` and the supervisor in `ps -A`."
+  - "Check logcat -s starlight-torch-native for level/blink lines."
+  - "LSPosed: module enabled with scope com.android.systemui (already set)."
+revert: revert.sh

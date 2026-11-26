@@ -1,0 +1,71 @@
+fix_id: doubletap-lock
+name: "Double-tap to sleep — ColorOS 17 Launcher switch fix"
+rom: coloros
+component: launcher
+severity: bug
+status: runtime-verified
+registration_status: prepared
+version: v1.0
+date: "2026-11-06"
+target_device: sweetin
+
+purpose: >-
+  Make double-tap-to-turn-off (double-tap to sleep) work and keep the Launcher
+  Settings switch from resetting. Delivered as a standalone KernelSU/Magisk
+  module; no system image changes.
+
+root_cause: >-
+  com.android.launcher.settings.LauncherSettingsUtils.k() returns the Launcher
+  preference is_double_click_lock only when the OPLUS global flag
+  gesture_newdoubletap_support is 0. The port ships 1, so the switch writes a
+  pref that the double-tap handler never reads, while the settings observer
+  rewrites oplus_customize_gesture_double_touch_off_launcher and the pref back.
+  Pinning the global flag to 0 makes the Launcher pref authoritative.
+
+fix:
+  global:
+    gesture_newdoubletap_support: "0"          # authoritative switch selector
+  secure:
+    oplus_customize_gesture_double_touch_off: "0"
+    oplus_customize_gesture_double_touch_off_launcher: "1"
+  launcher_pref:
+    file: /data/user_de/0/com.android.launcher/shared_prefs/com.android.launcher_unique_shared_prefs.xml
+    key: is_double_click_lock
+    value: true
+    one_time: true                              # marker /data/adb/starlight_doubletap_lock.initialized
+    preserve:
+      uid_gid: "10144:10144"
+      mode: "0660"
+      selinux: "u:object_r:app_data_file:s0:c512,c768"
+
+files:
+  - path: fixes/doubletap-lock/module.prop
+  - path: fixes/doubletap-lock/post-fs-data.sh
+    mode: "0755"
+    purpose: one-time Launcher preference enable, metadata-preserving rewrite
+  - path: fixes/doubletap-lock/service.sh
+    mode: "0755"
+    purpose: boot wait, secure/global gates, 10 s re-assert of the global flag
+  - path: fixes/doubletap-lock/build.sh
+    mode: "0755"
+    purpose: builds the standalone zip
+
+deliverable:
+  path: fixes/doubletap-lock/starlight-doubletap-lock-v1.0.zip
+  install: "KernelSU/Magisk app -> Modules -> Install from storage (or ksud module install)"
+  requires_reboot: true            # post-fs-data.sh
+  id: starlight_doubletap_lock
+
+verification:
+  - "settings get global gesture_newdoubletap_support -> 0"
+  - "settings get secure oplus_customize_gesture_double_touch_off -> 0"
+  - "settings get secure oplus_customize_gesture_double_touch_off_launcher -> 1"
+  - "pref is_double_click_lock=true; stat/context preserved"
+  - "switch OFF -> pref false -> double-tap leaves mWakefulness=Awake"
+  - "switch ON -> pref true -> double-tap -> mWakefulness=Dozing"
+  - "switch state persists after reopening Launcher settings"
+
+image_changes: none
+uninstall:
+  action: remove module, reboot
+  note: global flag keeps the last value; set gesture_newdoubletap_support back to 1 for stock behavior.

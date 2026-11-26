@@ -1,0 +1,6 @@
+id=cos17_ota_integrity
+name=COS17 OTA Integrity/AppCompat
+version=v1
+versionCode=1
+author=opencode
+description=Ports the ColorOS 17 v176 OTA appcompat runtime, keybox/attest files, HAL stubs, and override props into Starlight V10.

@@ -1,0 +1,4 @@
+system/my_product/priv-app/InstallerX 0 0 0755
+system/my_product/priv-app/InstallerX/InstallerX.apk 0 0 0644
+system/system/etc/permissions/privapp-permissions-com.rosan.installer.x.revived.xml 0 0 0644
+system/system/etc/sysconfig/installerx-hiddenapi-allowlist.xml 0 0 0644

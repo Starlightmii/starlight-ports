@@ -1,0 +1,4 @@
+# Starlight ColorOS 17 integrity
+persist.sys.kaorios=kousei
+ro.crypto.state=encrypted
+ro.control_privapp_permissions=

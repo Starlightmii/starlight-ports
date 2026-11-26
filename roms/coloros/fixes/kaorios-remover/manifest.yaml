@@ -1,0 +1,73 @@
+fix_id: kaorios-remover
+name: "Starlight Kaorios Remover — recovery-flashable uninstall package"
+rom: coloros
+component: recovery-tool
+severity: cleanup
+status: built-and-recovery-flash-verified
+registration_status: documented
+version: "v1.0"
+date: "2026-11-14"
+target_device: any (built and verified on sweetin / OrangeFox R12)
+purpose: >-
+  Give every user of the Kaorios Toolbox integrity module a single
+  recovery-flashable ZIP that removes the module and all of its traces from
+  any device. Written after the Kaorios module proved unhelpful on the
+  Starlight ColorOS 17 sweetin port (removed from that device on
+  2026-11-14 — see logs/2026-11-14-kaorios-removed.md).
+
+artifact:
+  zip: roms/coloros/fixes/kaorios-remover/Starlight-Kaorios-Remover-v1.0.zip
+  size_bytes: 7159
+  sha256: ab6d9346b5e3ffc601e93ad01b38d5eb19ed822f614e4c0ea72cc9ddd500e35d
+  structure:
+    - META-INF/com/google/android/update-binary   (0755, recovery installer)
+    - META-INF/com/google/android/updater-script  (fallback)
+    - cleanup.sh                                  (standalone logic, also in root)
+    - README.md
+    - file_contexts                               (empty; silences recovery warning)
+
+removes:
+  - KernelSU / KernelSU-Next module matching kaorios/kousei by name or by
+    payload (starlight_kaorios_integrity), removed via ksud when present
+  - the module's self-mounted /system overlay work dirs (/data/adb/starlight_integrity)
+  - scratch copies (/data/local/tmp/old_kaorios_module, kaorios_work)
+  - packages com.kousei.kaorios and com.kaorios.patcher (app dirs, user data,
+    profiles, graphicsstats, splash art, package cache)
+  - payload baked into /system, /system_ext, /product, /vendor, /odm,
+    my_product, my_stock (best effort — EROFS is read-only)
+  - leftover Kaorios zips / APKs / logs in internal storage
+  - KSU staging leftovers in /data/adb/modules_update and /data/adb/ksu/modules
+
+safety:
+  - touches only kaorios / kousei / kaoripif paths
+  - no partition is flashed, no data wipe, no system file is modified
+  - idempotent: safe to flash on a device that never had Kaorios
+  - never deletes itself (Remover-name guard + $ZIPFILE guard)
+
+verification:
+  - "host: zip structure + permissions checked; update-binary and cleanup.sh pass sh -n"
+  - "host: payload placeholder substituted (no @PAYLOAD@ left in the installer)"
+  - "device: cleanup.sh run live in the running system -> exit 0, reports
+     'nothing to remove', device and modules untouched"
+  - "recovery: flashed in OrangeFox R12 via 'twrp install' -> 'Process ended
+     with no errors', status=0, cleanup banner printed"
+  - "recovery: first build deleted its own zip (name matched the kaorios glob);
+     fixed with a Remover-name + $ZIPFILE guard and re-verified — the zip now
+     survives its own install"
+  - "recovery: empty file_contexts added so the recovery stops warning about a
+     missing SELinux contexts file"
+
+install:
+  recovery: "OrangeFox / TWRP -> Install -> Starlight-Kaorios-Remover-v1.0.zip -> Reboot"
+  adb: "adb push cleanup.sh /tmp/kaorios_cleanup.sh && adb shell sh /tmp/kaorios_cleanup.sh"
+  note: "recovery package only - do NOT install from the KernelSU/Magisk manager"
+
+files:
+  - roms/coloros/fixes/kaorios-remover/Starlight-Kaorios-Remover-v1.0.zip
+  - roms/coloros/fixes/kaorios-remover/cleanup.sh
+  - roms/coloros/fixes/kaorios-remover/update-binary.in
+  - roms/coloros/fixes/kaorios-remover/updater-script
+  - roms/coloros/fixes/kaorios-remover/build.sh
+  - roms/coloros/fixes/kaorios-remover/README.md
+  - roms/coloros/fixes/kaorios-remover/manifest.yaml
+  - roms/coloros/logs/2026-11-14-kaorios-removed.md

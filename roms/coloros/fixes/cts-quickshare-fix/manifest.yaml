@@ -1,0 +1,152 @@
+id: cts-quickshare-fix
+path: fixes/cts-quickshare-fix
+version: v1.1
+status: >-
+  Quick Share verified working on the DSU (opens, appears in gallery/share
+  sheet) via the LSPosed hook in quickshare-hook/. CTS: 7 of 8 replicated
+  checks pass; the remaining SELinux check fails by explicit user choice
+  (permissive). build.prop patch still staged for the image build because
+  /data/DNA trees were not mounted in this boot.
+components:
+  - cts-build-props
+  - cts-metadata-encryption
+  - cts-selinux
+  - quickshare-lsposed-hook
+summary: >-
+  CTS (Compatibility Test Suite) release-build props and Quick Share / Nearby
+  Share for ColorOS 17 on sweetin (Redmi Note 10 Pro Max).
+  CTS: ro.debuggable=0, ro.secure=1, ro.adb.secure=1, ro.boot.hardware.sku=pro
+  and ro.crypto.metadata.enabled=true are applied and verified; fingerprint
+  structure passes. SELinux stays permissive at the user's request, so
+  SELinuxHostTest#testGlobalEnforcing still fails by design.
+  Quick Share: GMS disables Nearby.SHARING_API on this CN-services build. An
+  LSPosed hook forces ModuleInitializer.a(Context) to true; Quick Share then
+  opens without crashing and its target appears in the system/gallery share
+  sheet. Previously the hook itself failed with NoClassDefFoundError (missing
+  Hook$1 in the dex) and NoSuchMethodError (wrong stub return type); both are
+  fixed and documented.
+
+device:
+  model: Redmi Note 10 Pro Max (sweetin / M2101K6I)
+  boot: DSU Android 17 / API 37, CP2A.260605.016
+  serial: dd89fda1
+  selinux: Permissive (androidboot.selinux=permissive) — user requirement
+  gms: 26.11.36 (261136035)
+  lsposed: 2.2.1 (7912, API 102), zygisk_lsposed + zygisksu
+
+cts_findings:
+  - test: BuildHostTests#testIsSecureUserBuild
+    source: hostsidetests/os/src/android/os/cts/BuildHostTests.java
+    expects: ["ro.build.type=user", "ro.debuggable=0", "ro.secure=1"]
+    device: ["ro.build.type=user", "ro.debuggable=0", "ro.secure=1"]
+    result: PASS
+    fix: props/cts.prop (applied live with resetprop; module for boot)
+  - test: BuildTest#testBuildFields
+    source: tests/tests/os/src/android/os/cts/BuildTest.java
+    expects: "Build.SKU and Build.ODM_SKU match ^[0-9A-Za-z.,_-]+$ (non-empty)"
+    device: "Build.SKU=pro, Build.ODM_SKU=pro"
+    result: PASS
+    fix: "ro.boot.hardware.sku=pro in props/cts.prop"
+  - test: BuildVersionTest#testBuildFingerprint / #testIncremental
+    source: tests/tests/os/src/android/os/cts/BuildVersionTest.java
+    expects: "BRAND/PRODUCT/DEVICE:RELEASE/ID/INCREMENTAL:TYPE/KEYS, user + release-keys, non-empty incremental"
+    device: "Redmi/sweetin/sweetin:17/CP2A.260605.016/Starlight-test:user/release-keys; incremental=B.30d6865-a9327b-aae421"
+    result: PASS
+  - test: MetadataEncryptionTest#testMetadataEncryptionIsEnabled
+    source: hostsidetests/security/src/android/security/cts/MetadataEncryptionTest.java
+    expects: "ro.crypto.metadata.enabled=true (unless ro.crypto.type=managed)"
+    device: "true"
+    result: PASS
+    evidence: >-
+      /vendor/etc/fstab.default mounts /data with
+      metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption
+      and /metadata exists. DSU reports ro.crypto.state=unsupported because its
+      userdata is not the encrypted physical partition.
+    caveat: "fstab.emmc (eMMC variant) has no metadata encryption — do not ship this prop there."
+  - test: SELinuxHostTest#testGlobalEnforcing / #testAllDomainsEnforcing
+    source: hostsidetests/security/src/android/security/cts/SELinuxHostTest.java
+    expects: "/sys/fs/selinux/enforce=1 and no permissive domains"
+    device: "enforce=0, androidboot.selinux=permissive"
+    result: FAIL (intentional — user requires permissive)
+    fix: "selinux/patch-boot-cmdline.sh exists but must not be applied while permissive is requested"
+  - test: adb authentication (release hardening)
+    expects: "ro.adb.secure=1"
+    device: "1"
+    result: PASS
+    fix: props/cts.prop
+
+quickshare_findings:
+  gate: >-
+    GMS 26.11.36 NearbySharingChimeraService.onCreate() returns early when
+    com.google.android.gms.nearby.sharing.ModuleInitializer.a(Context) is false.
+    With com.google.android.feature.services_updater + cn.google.services the
+    method resolves phenotype flag sharing_supports_latchsky (default false).
+    The client then throws "Nearby.SHARING_API is not available on this device"
+    (ConnectionResult statusCode=CANCELED) and MainActivity crashes. GMS also
+    self-disables MainActivity, SharingSliceProvider, ReceiveSurfaceService and
+    DirectShareService, so no share target is registered.
+  dead_ends:
+    - "phenotype.db flag_overrides + experiment_states_to_overrides injection (flag resolved by chimera registry, not app DB)"
+    - "enabling GMS components / setting nearby_sharing_component alone (service still returns early)"
+  solution: >-
+    LSPosed module com.starlight.quicksharehook forces
+    ModuleInitializer.a(Context) to return Boolean.TRUE. After GMS restart the
+    service initializes, GMS re-enables its sharing components and Quick Share
+    opens normally. The share target resolves for android.intent.action.SEND.
+  hook_bugs_fixed:
+    - "NoClassDefFoundError Hook$1 — d8 was run on Hook.class only; now all compiled classes are dexed"
+    - "NoSuchMethodError findAndHookMethod(...)Ljava/lang/Object; — stub returned Object; real API returns XC_MethodHook.Unhook"
+  result: PASS (user-confirmed working; opens and shows in gallery/share sheet)
+  artifact: quickshare-hook/artifacts/Starlight-QuickShare-Hook-v1.3.apk
+  artifact_sha256: 7b4b433f1aaffd5d5ec1d5cb66a4fa49d5178bdd22c0a142bf68db3f2fa331f4
+  source: quickshare-hook/ (Hook.java, Xposed API stubs, build.sh, README.md)
+
+changes:
+  - file: props/cts.prop
+    change: release-profile props incl. ro.boot.hardware.sku and ro.crypto.metadata.enabled
+  - file: scripts/apply-to-trees.sh
+    change: idempotent build.prop patching with backup (--dry-run, --profile)
+  - file: scripts/verify-live.sh
+    change: lightweight live property check (older)
+  - file: scripts/verify-cts.sh
+    change: adb replica of the AOSP CTS checks with PASS/FAIL/SKIP output
+  - file: selinux/patch-boot-cmdline.sh
+    change: byte-patch androidboot.selinux=permissive -> enforcing (opt-in, AVB warning)
+  - file: quickshare-hook/
+    change: LSPosed module source, reproducible build.sh, signed APK, install/verify README
+  - file: quickshare/starlight-quickshare.rc + .sh
+    change: opt-in boot script that enables components and sets nearby_sharing_component
+  - file: overlay-src + build.sh
+    change: static RRO for android:string/config_defaultNearbySharingComponent
+  - file: evidence/cts-verifier-2026-11-08.txt
+    change: captured verifier output (7 pass, 1 intentional fail)
+  - file: modules/starlight-cts-props/
+    change: KSU module source (v1.1 adds ro.crypto.metadata.enabled) + Starlight-CtsProps-v1.1.zip
+  - file: evidence/quickshare-hook-log.txt + quickshare-*.png
+    change: hook log lines, crash-before/after evidence, verified UI and share-sheet screenshots
+
+apply:
+  - "scripts/apply-to-trees.sh --tree /data/DNA/DNA_V3_MERGED --profile release"
+  - "copy cts.prop values into system/build.prop and the vendor/build.prop duplicate block"
+  - "rebuild images with the normal repack tools; never ship a folder of files"
+  - "device: adb install -r quickshare-hook/artifacts/Starlight-QuickShare-Hook-v1.3.apk; enable in LSPosed Manager (scope com.google.android.gms)"
+  - "selinux/patch-boot-cmdline.sh --boot <boot.img> --yes only if enforcing is ever approved (currently not)"
+
+verification:
+  - "scripts/verify-cts.sh -s <serial> -> 7 pass, 1 fail (SELinux, intentional)"
+  - "adb shell getprop ro.debuggable -> 0"
+  - "adb shell getprop ro.secure -> 1"
+  - "adb shell getprop ro.adb.secure -> 1"
+  - "adb shell getprop ro.boot.hardware.sku -> pro"
+  - "adb shell getprop ro.crypto.metadata.enabled -> true"
+  - "adb shell cmd package query-activities --brief -a android.intent.action.SEND -t image/jpeg | grep nearby.sharing.main.MainActivity"
+  - "adb shell am start -n com.google.android.gms/.nearby.sharing.unified.UnifiedActivity -> Quick Share UI, no FATAL"
+
+risks:
+  - "SELinux permissive: SELinuxHostTest#testGlobalEnforcing will fail. This is a user decision, not an unresolved bug."
+  - "ro.debuggable=0 removes adb root when adbd restarts (adbd checks ro.debuggable; service.adb.root no longer overrides on API 37). Keep the KSU module for boot-time props."
+  - "ro.crypto.metadata.enabled=true is accurate for the UFS fstab.default; do not enable it on the eMMC fstab variant."
+  - "Quick Share depends on LSPosed (zygisk) being installed and the module scoped to com.google.android.gms; without it GMS hides/disables the entry."
+  - "GMS re-checks its components on every process start; force-stop GMS after first enabling the module."
+  - "SELinux enforcing on a ColorOS port can surface neverallow denials and break boot; test a full boot before shipping."
+  - "Any boot.img edit invalidates AVB; re-sign with the ROM key or keep the bootloader unlocked. Never flash in this project."

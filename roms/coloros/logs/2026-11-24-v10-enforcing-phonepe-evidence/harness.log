@@ -1,0 +1,60 @@
+19:51:24 BASELINE boot=1 ss=21985 ui=23033 avc=1884 egl=0 fatal=0
+19:51:25 SETENFORCE1 rc=0 now=Enforcing
+19:51:25 t=0s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1881 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:51:31 t=5s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1885 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:51:37 t=11s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1891 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:51:42 t=17s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1904 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:51:48 t=22s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1904 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:51:54 t=28s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1913 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:52:00 t=34s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1919 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:52:05 t=40s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1921 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:52:11 t=45s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1921 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:52:13 PHONEPE monkey: Events injected: 1 
+19:52:21 PHONEPE after 8s: pid=[7122] focus=[mCurrentFocus=Window{fcf4b77 u0 com.phonepe.app/com.phonepe.login.internal.ui.views.LoginActivity}]
+19:52:22 PHONEPE screenshot 126455 bytes
+19:52:27 t=62s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1948 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:52:33 t=67s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1952 egl=0 fatal=0 | mCurrentFocus=null
+19:52:39 t=73s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1972 egl=0 fatal=0 | mCurrentFocus=Window{d39b7 u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActiv
+19:52:44 t=79s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1972 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:52:50 t=84s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1980 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:52:56 t=90s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1978 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:02 t=96s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1983 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:08 t=102s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1988 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:13 t=108s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1989 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:19 t=113s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1989 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:25 t=119s enf=Enforcing boot=1 ss=21985 ui=23033 avc=1999 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:31 t=125s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2001 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:36 t=131s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2007 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:42 t=136s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2007 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:48 t=142s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2012 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:53 t=148s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2020 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:53:59 t=153s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2030 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:05 t=159s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2040 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:11 t=165s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2052 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:16 t=171s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2065 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:22 t=176s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2068 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:28 t=182s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2086 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:33 t=188s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2092 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:39 t=193s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2099 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:45 t=199s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2105 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:51 t=205s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2118 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:54:56 t=211s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2119 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:55:02 t=216s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2121 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:55:08 t=222s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2125 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:55:14 t=228s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2125 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:55:19 t=234s enf=Enforcing boot=1 ss=21985 ui=23033 avc=2130 egl=0 fatal=0 | mCurrentFocus=Window{bbca82b u0 com.android.launcher/com.android.launcher.Launch
+19:55:20 FINAL enf=Enforcing avc=1884->2129 (+245) egl=0->0 fatal=0->0
+19:55:20 NEW denial lines: 472
+19:55:20 TOP new denials:
+     77 SELinux: avc:  denied  { find } for pid=7035 uid=1000 name=vendor.oplus.hardware.charger.ICharger/default scontext=u:r:midasd:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+     67 SELinux: avc:  denied  { find } for pid=7053 uid=1000 name=vendor.oplus.hardware.cwb.ICwbService/default scontext=u:r:theia_screen_monitor:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+     36 SELinux: avc:  denied  { find } for pid=21985 uid=1000 name=vendor.oplus.hardware.charger.ICharger/default scontext=u:r:system_server:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+     23 SELinux: avc:  denied  { find } for pid=1245 uid=1000 name=vendor.oplus.hardware.performance.IPerformance/default scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+     22 SELinux: avc:  denied  { find } for pid=1245 uid=1000 name=vendor.qti.hardware.perf2.IPerf/default scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+     19 SELinux: avc:  denied  { find } for pid=21985 uid=1000 name=vendor.qti.hardware.perf2.IPerf/default scontext=u:r:system_server:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+     12 SELinux: avc:  denied  { find } for pid=23382 uid=1000 name=vendor.oplus.hardware.communicationcenter.IDmtpService/default scontext=u:r:system_app:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+      6 SELinux: avc:  denied  { find } for pid=21985 uid=1000 name=vendor.oplus.hardware.urcc.IUrcc/default scontext=u:r:system_server:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+      4 SELinux: avc:  denied  { find } for pid=23182 uid=10152 name=vendor.oplus.hardware.urcc.IUrcc/default scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+      2 SELinux: avc:  denied  { find } for pid=23182 uid=10152 name=vendor.oplus.hardware.performance.IPerformance/default scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+      2 SELinux: avc:  denied  { find } for pid=21985 uid=1000 name=vendor.oplus.hardware.stability.oplus_project.IOplusProject/default scontext=u:r:system_server:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+      1 type=1400 audit(1795530313.888:7891015): avc:  denied  { read } for  comm="hvdcp_opti" name="soc_reporting_ready" dev="sysfs" ino=60703 scontext=u:r:vendor_hvdcp:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0

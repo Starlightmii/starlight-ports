@@ -1,0 +1,254 @@
+{
+  "_readme": "Heuristic catalog used by scripts/feature_inventory.py. 'match' regexes are case-insensitive and run against app FOLDER names, <feature name=...> entries, and init service executables found in the donor tree. Matches are heuristics [I]: verify the package/app before acting, and let the OWNER decide. 'sweet_outlook' is an engineering judgement for a Redmi Note 10 Pro (SM7150, Xiaomi vendor, 4G, no NPU): likely | partial | unlikely | n/a.",
+  "default_decisions": {"core": "KEEP", "other": "ASK"},
+  "features": [
+    {
+      "id": "core-system-ui",
+      "title": "Core system apps (SystemUI, Settings, Launcher, Phone, Messages, Contacts, Telecom, PackageInstaller, WebView...)",
+      "category": "core",
+      "match": {"apps": ["^(SystemUI|Settings|OplusSettings|Launcher|OplusLauncher|OPlusLauncher|Telecom|TeleService|Phone|Dialer|OplusDialer|Contacts|Mms|Messages|OplusMms|PackageInstaller|PermissionController|MediaProvider|DownloadProvider|ExternalStorage.*|DocumentsUI|WebView.*|Trichrome.*|NetworkStack.*|CaptivePortal.*|KeyChain|InputDevices|Bluetooth.*|Nfc.*|framework-res.*)$"], "features": [], "services": []},
+      "needs": [],
+      "sweet_outlook": "likely",
+      "why": "Removing these breaks boot or basic use. Never remove.",
+      "options": ["KEEP"],
+      "default": "KEEP"
+    },
+    {
+      "id": "camera-oplus",
+      "title": "OPLUS Camera app (Hasselblad modes, Master mode, portrait, night, video effects)",
+      "category": "camera",
+      "match": {"apps": ["^(OplusCamera.*|OPlusCamera.*|OppoCamera.*|Camera|HasselbladCamera.*|CameraExtension.*|OplusCameraService.*)$"], "features": ["^oplus\\.software\\.camera", "hasselblad", "^oppo\\.camera"], "services": ["vendor\\.oplus\\.hardware\\.camera", "oplus.*camera"]},
+      "needs": ["donor camera HAL extensions (OPLUS vendor tags)", "donor sensor/ISP tuning and algorithm libraries (in the donor's vendor/odm, not in system)", "donor SoC image-processing blocks"],
+      "sweet_outlook": "unlikely",
+      "why": "The app talks to OPLUS-specific camera extensions that sweet's Xiaomi/Qualcomm vendor does not expose. It usually fails to open or crashes. Those pieces live in the donor's VENDOR side, which a port does not bring. Porting 'the OPPO camera from the base ROM' is not possible because the base ROM is Xiaomi's: what the base ROM has is the MIUI/HyperOS camera app.",
+      "options": [
+        "KEEP the OPLUS app as-is (accept that it will likely not work)",
+        "REPLACE:gcam - a Google Camera port built for sweet/SM7150 (community builds exist for many Xiaomi phones; verify one for sweet) plus the Camera2/AOSP camera as fallback",
+        "REPLACE:aosp-camera - AOSP Camera2/Aperture style app (works if the vendor HAL exposes Camera2; basic features)",
+        "CONVERT:miui-camera-port - bring the base ROM's MIUI/HyperOS camera (needs its framework hooks and vendor tags; work-intensive, results vary, camera tint fix module is related)",
+        "REMOVE - no camera app in the ROM (user installs their own)"
+      ],
+      "default": "ASK"
+    },
+    {
+      "id": "gallery-photos",
+      "title": "Gallery / photo editor (including AI editing: eraser, unblur, reflection remover, portrait relight)",
+      "category": "ai",
+      "match": {"apps": ["^(Gallery.*|OplusGallery.*|Photos|PhotoEditor.*|OplusPhotoEditor.*|VideoGallery|Portrait|Pictorial|OplusPortrait.*|AIPhoto.*|AiPhoto.*)$"], "features": ["^oplus\\.software\\.(gallery|photo)", "ai.*(eraser|unblur|reflection)"], "services": []},
+      "needs": ["browsing: nothing special", "AI edits: donor model files (often in my_stock/my_product) and CPU/GPU/NPU, or the manufacturer cloud"],
+      "sweet_outlook": "partial",
+      "why": "The gallery itself normally works. AI edits either run models shipped in the app (slow on SM7150, no NPU) or call the manufacturer cloud (CN accounts/servers) - behaviour varies per feature.",
+      "options": ["KEEP (test each AI tool after boot, hide the ones that fail)", "REPLACE:aosp-gallery - lighter gallery without AI tools", "REMOVE"],
+      "default": "ASK"
+    },
+    {
+      "id": "ai-voice-assistant",
+      "title": "Voice assistant and speech services (Breeno / XiaoAi style, speech recognition, wake word)",
+      "category": "ai",
+      "match": {"apps": ["^(Breeno.*|HeyTapSpeechAssist|YMSpeechService|SpeechAssist.*|OplusSpeech.*|AiUnit.*|OplusAIUnit.*|AIUnit.*|Assistant.*)$"], "features": ["breeno", "speech", "voice.?assist"], "services": ["breeno", "speech"]},
+      "needs": ["manufacturer cloud accounts/servers (largely China)", "on-device ASR models for offline use", "donor audio HAL tuning for wake word"],
+      "sweet_outlook": "unlikely",
+      "why": "CN builds of the assistant depend on China-region cloud services and OPLUS audio plumbing. Outside China it mostly sits idle or fails.",
+      "options": ["REMOVE (and use Google Assistant/Gemini if GMS is added)", "KEEP (will probably not work)", "CONVERT:disable-wakeword - keep the app, turn off background services"],
+      "default": "ASK"
+    },
+    {
+      "id": "ai-notes-recorder",
+      "title": "Notes, voice recorder, call recording and AI summaries / transcription",
+      "category": "ai",
+      "match": {"apps": ["^(Notes?|OplusNote.*|NoteBook|OplusRecorder.*|Recorder|SoundRecorder|CallRecorder.*|OplusCallRecorder.*|AINote.*|OplusAi.*Summary.*)$"], "features": ["call.?record", "summary", "transcri"], "services": []},
+      "needs": ["recording: audio HAL (works)", "call recording: telephony/vendor support and local law", "AI summaries: cloud or on-device models"],
+      "sweet_outlook": "partial",
+      "why": "Basic notes and recording usually work; AI summary/transcription is the fragile part. Call recording support depends on the vendor audio path.",
+      "options": ["KEEP (disable the AI buttons that fail)", "REPLACE:google-recorder/keep", "REMOVE"],
+      "default": "ASK"
+    },
+    {
+      "id": "ai-search-translate-writer",
+      "title": "AI search, translation, writing helpers, 'mind space' style features",
+      "category": "ai",
+      "match": {"apps": ["^(GlobalSearch|OplusSearch.*|Translate.*|OplusTranslate.*|AIWriter.*|AiWriter.*|MindSpace.*|AiMind.*|OplusAiSearch.*)$"], "features": ["translat", "mind.?space", "ai.?writ"], "services": []},
+      "needs": ["manufacturer cloud or on-device models", "regional services"],
+      "sweet_outlook": "unlikely",
+      "why": "Mostly cloud/NPU-backed. Search UI may work, AI layers often do not.",
+      "options": ["KEEP (see what works)", "REMOVE", "REPLACE:google-translate/circle-to-search (needs GMS and OEM hooks)"],
+      "default": "ASK"
+    },
+    {
+      "id": "connectivity-cross-device",
+      "title": "Cross-device and sharing (O+ Connect style, phone link, share screen, cast, car link)",
+      "category": "connectivity",
+      "match": {"apps": ["^(OPSynerg|BeaconLink|ShareScreen|HeyCast|LinktoWindow|OplusConnect.*|OPlusShare.*|OShare.*|OPPOShare.*|InstantService|Instant|CarLink|OCar|OplusCast.*|WirelessSettings.*)$"], "features": ["connect", "cross.?device", "carlink", "cast"], "services": ["opsynerg", "beacon"]},
+      "needs": ["HeyTap/OPLUS account and cloud", "Wi-Fi Direct/BT/UWB features of the donor", "paired OPLUS devices"],
+      "sweet_outlook": "partial",
+      "why": "Nearby share and casting can work over standard Wi-Fi/BT; account-based links and UWB features do not.",
+      "options": ["KEEP", "REMOVE", "REPLACE:google-quick-share/aosp-cast"],
+      "default": "ASK"
+    },
+    {
+      "id": "gaming",
+      "title": "Game center, game assistant, quick games, scene/performance modes",
+      "category": "gaming",
+      "match": {"apps": ["^(OplusGames|Gamecenter|GameCenter|OplusQuickGame|GameSpace.*|GameAssistant.*|SceneMode|OplusGameBooster.*|Hypnus.*)$"], "features": ["^oplus\\.software\\.game", "gameboost", "frame.?boost"], "services": ["game", "hypnus"]},
+      "needs": ["OPLUS kernel interfaces (/proc/oplus_*, scheduler hooks)", "donor GPU/thermal tuning", "cloud for the game center"],
+      "sweet_outlook": "partial",
+      "why": "The overlay/assistant UI often runs, but the performance modes need donor kernel hooks that sweet's kernel does not have, so they do nothing.",
+      "options": ["KEEP (UI only)", "REMOVE", "CONVERT:hide-boost-toggles"],
+      "default": "ASK"
+    },
+    {
+      "id": "performance-battery",
+      "title": "Battery, performance and background management (freezer / smart power / app optimisation)",
+      "category": "system-tuning",
+      "match": {"apps": ["^(OplusBattery.*|Athena|OplusPowerMonitor.*|PowerSaving.*|OplusOptimize.*|OplusPerformance.*|HansManager.*|OplusSecurity.*|OplusSafeCenter.*|SafeCenter.*|PhoneManager.*)$"], "features": ["battery", "power", "hans", "freezer", "athena"], "services": ["athena", "hans", "oplus.*(power|battery)"]},
+      "needs": ["OPLUS kernel hooks (freezer/HANS, wakelock accounting)", "donor battery/charger nodes"],
+      "sweet_outlook": "partial",
+      "why": "Settings pages usually appear; the deep optimisations need donor kernel support. Wrong battery nodes can crash Settings pages.",
+      "options": ["KEEP (test Settings -> Battery)", "REMOVE the optimiser apps, keep AOSP battery settings", "CONVERT:charge-limit-module (owner's Limit-Charging-Fix, after node check)"],
+      "default": "ASK"
+    },
+    {
+      "id": "payments-nfc-wallet",
+      "title": "Payments, wallets, secure-element services (CN)",
+      "category": "cn-services",
+      "match": {"apps": ["^(TasWallet|KekePay|FinShellWallet|SecurePay|UPTsmService|Wallet|NfcWallet|OPPOWallet|OplusWallet.*|TsmService.*)$"], "features": ["wallet", "tsm", "secure.?element"], "services": ["tsm", "wallet"]},
+      "needs": ["donor secure element/eSE and TEE applets", "China payment backends"],
+      "sweet_outlook": "unlikely",
+      "why": "Secure-element payment cannot work through a port; apps will be dead weight.",
+      "options": ["REMOVE", "KEEP (inert)"],
+      "default": "ASK"
+    },
+    {
+      "id": "stores-cloud-themes-cn",
+      "title": "App store, cloud, theme store, browser and community apps (CN/HeyTap ecosystem)",
+      "category": "cn-services",
+      "match": {"apps": ["^(KeKeMarket|OPPOStore|OPPOMarket.*|HeyTapCloud|Cloud|HeyTap.*|OPCommunity|KeKeAppDetail|KeKeThemeSpace|KeKeOplusThemeStore-CN|ThemeStore.*|ThemeSpace.*|Browser|BrowserVideo|HeyTapBrowser|OplusEmail|OplusDocumentsReader|OplusOperationManual)$"], "features": ["heytap", "themestore"], "services": ["heytap"]},
+      "needs": ["HeyTap account and CN servers", "region configuration (my_region)"],
+      "sweet_outlook": "partial",
+      "why": "Often work but are full of CN services/ads; the theme store is how users change themes, so removing it removes theming.",
+      "options": ["REMOVE all but theme store", "KEEP", "REPLACE:google-play/chrome (needs GMS)"],
+      "default": "ASK"
+    },
+    {
+      "id": "family-safety-sos",
+      "title": "Kids space, family guard, SOS helper, blacklist/number recognition",
+      "category": "safety",
+      "match": {"apps": ["^(ChildrenSpace|FamilyGuard|SOSHelper|BlackListApp|NumberRecognition|PhoneNOAreaInquireProvider|SoftsimRedteaRoaming)$"], "features": ["sos", "children", "blacklist"], "services": []},
+      "needs": ["CN carrier databases", "cloud"],
+      "sweet_outlook": "partial",
+      "why": "Mostly region-specific; SOS may be wanted by some users.",
+      "options": ["REMOVE", "KEEP"],
+      "default": "ASK"
+    },
+    {
+      "id": "health-sensors-tools",
+      "title": "Health, compass and sensor tools",
+      "category": "sensors",
+      "match": {"apps": ["^(Health|OppoCompass2|Compass|Sensor.*|OplusSensor.*|StepCounter.*)$"], "features": ["health", "heart", "spo2", "compass"], "services": []},
+      "needs": ["sweet's sensor HAL (magnetometer yes; no heart/SpO2 hardware)"],
+      "sweet_outlook": "partial",
+      "why": "Compass and step counter may work if the sensors exist in the vendor HAL; heart-rate features cannot.",
+      "options": ["KEEP compass, REMOVE health", "REMOVE", "KEEP"],
+      "default": "ASK"
+    },
+    {
+      "id": "keyboard-security-input",
+      "title": "Secure keyboard and input helpers",
+      "category": "input",
+      "match": {"apps": ["^(OplusSecurityKeyboard|Keyboard.*|OplusIme.*|SogouInput.*|BaiduInput.*)$"], "features": [], "services": []},
+      "needs": ["nothing special; some are CN input methods"],
+      "sweet_outlook": "likely",
+      "why": "Check which IME is the default before removing; a ROM without any IME is unusable.",
+      "options": ["KEEP one IME (AOSP/Gboard if GMS)", "REMOVE the CN IMEs"],
+      "default": "ASK"
+    },
+    {
+      "id": "biometrics",
+      "title": "Fingerprint and face unlock",
+      "category": "hardware",
+      "match": {"apps": ["^(Fingerprint.*|OplusFingerprint.*|BiometricsFace.*|OplusFace.*|FaceUnlock.*|OplusBiometrics.*)$"], "features": ["fingerprint", "face", "biometric"], "services": ["fingerprint", "biometrics", "face"]},
+      "needs": ["sweet's own fingerprint HAL (side-mounted); donor optical/ultrasonic UD logic must be off", "face unlock: donor 3D/IR hardware (absent) or a software 2D face (weaker security)"],
+      "sweet_outlook": "partial",
+      "why": "Fingerprint can work if the vendor HAL is picked up by the framework and the optical-FP features are disabled. Donor face unlock relies on hardware sweet lacks.",
+      "options": ["KEEP fingerprint, REMOVE donor face unlock", "KEEP both (face may be 2D/insecure or non-functional)"],
+      "default": "ASK"
+    },
+    {
+      "id": "display-color-hdr",
+      "title": "Display, colour, HDR, refresh-rate and under-screen features",
+      "category": "hardware",
+      "match": {"apps": ["^(OplusDisplay.*|DisplayEnhance.*|ColorManager.*|OplusColor.*|ScreenColor.*)$"], "features": ["display", "refreshrate", "adfr", "hdr", "dolby_vision", "resolution", "sharpness", "roundcorner"], "services": ["display"]},
+      "needs": ["sweet's display HAL and panel calibration", "no LTPO/ADFR, no QHD switch"],
+      "sweet_outlook": "partial",
+      "why": "120 Hz and basic colour modes may work; ADFR, resolution switching and donor HDR/under-screen options cannot. They show up as dead toggles.",
+      "options": ["CONVERT:disable-donor-only-toggles (feature plan)", "KEEP everything (dead toggles)"],
+      "default": "ASK"
+    },
+    {
+      "id": "audio-dolby-haptics",
+      "title": "Audio effects (Dolby), haptics/vibration engine, alert slider",
+      "category": "hardware",
+      "match": {"apps": ["^(Dolby.*|OplusAudio.*|AudioEffect.*|Haptic.*|OplusVibrat.*|AlertSlider.*)$"], "features": ["dolby", "haptic", "vibrat", "alert_slider"], "services": ["dolby", "dax", "vibrator", "haptic"]},
+      "needs": ["Dolby licensed libs + tuning (donor-specific)", "linear-motor HAL (sweet has a basic motor)", "alert slider hardware (absent)"],
+      "sweet_outlook": "unlikely",
+      "why": "Donor Dolby tuning and X-axis/linear haptics do not apply to sweet; the alert slider does not exist.",
+      "options": ["CONVERT:remove-dolby-and-slider-props (prop plan)", "KEEP (dead options)", "REPLACE:aosp-audio-effects"],
+      "default": "ASK"
+    },
+    {
+      "id": "telephony-ims-5g",
+      "title": "Telephony extras: VoLTE/VoWiFi (IMS), 5G, eSIM, cell broadcast",
+      "category": "hardware",
+      "match": {"apps": ["^(Ims.*|OplusIms.*|CellBroadcast.*|OplusTelephony.*|EuiccSupport.*|OplusSim.*)$"], "features": ["radio", "5g", "ims", "volte", "vowifi", "esim"], "services": ["ims", "telephony", "radio"]},
+      "needs": ["sweet vendor RIL/IMS with the region's carrier configs", "5G: not supported by hardware"],
+      "sweet_outlook": "partial",
+      "why": "Do not remove IMS/VoLTE without being asked: calls and data depend on them. Only the 5G flags are hardware-impossible. After flashing, verify calls, data and VoLTE on the owner's carrier.",
+      "options": ["KEEP IMS/VoLTE, CONVERT:disable-5g-feature-flag", "KEEP everything"],
+      "default": "ASK"
+    },
+    {
+      "id": "wallpapers-aod-themes",
+      "title": "Wallpapers, always-on display, lock-screen magazine, live wallpapers",
+      "category": "ui",
+      "match": {"apps": ["^(Wallpapers?.*|LiveWallpaper.*|OplusWallpaper.*|Aod.*|OplusAod.*|AODService|Pictorial|OplusKeyguard.*)$"], "features": ["aod", "wallpaper", "keyguard"], "services": ["aod"]},
+      "needs": ["AOD: AMOLED + display HAL doze support (sweet is AMOLED)", "Pictorial: cloud content/ads"],
+      "sweet_outlook": "likely",
+      "why": "AOD can work (see fixed-aod-fix.sh); lock-screen magazine is cloud/ads.",
+      "options": ["KEEP AOD and wallpapers, REMOVE Pictorial", "KEEP all"],
+      "default": "ASK"
+    },
+    {
+      "id": "google-gms",
+      "title": "Google Mobile Services (Play Store, GMS core, Setup Wizard, Assistant/Gemini hooks)",
+      "category": "google",
+      "match": {"apps": ["^(Phonesky|GmsCore|GoogleServicesFramework|SetupWizard.*|GoogleExtServices|GoogleExtShared|Velvet|GooglePartnerSetup|Gboard|LatinIME)$"], "features": ["^com\\.google\\.android\\.feature"], "services": []},
+      "needs": ["a GMS package matching the Android version", "privapp-permissions and default-permissions XMLs (owner has google_apps_permissions.zip)"],
+      "sweet_outlook": "likely",
+      "why": "CN donors have no GMS; adding it is a deliberate choice that changes what other features can work (Circle-to-Search / Gemini integrations need OEM support).",
+      "options": ["ADD GMS (needs a GMS package)", "KEEP as is (no GMS)", "REMOVE any Google leftovers"],
+      "default": "ASK"
+    },
+    {
+      "id": "xiaomi-hyperos-features",
+      "title": "HyperOS/MIUI donor features (HyperAI, XiaoAi, MIUI camera/gallery, mi cloud, Mi Share)",
+      "category": "xiaomi-donor",
+      "match": {"apps": ["^(MiuiCamera.*|MiuiGallery.*|XiaoAi.*|MiAI.*|HyperAI.*|MiCloud.*|MiShare.*|MiuiBrowser.*|MiuiHome.*|MiSound.*|MiuiSystemUI.*|MiuiScanner.*|Mi.*Wallet.*)$"], "features": ["miui", "hyperos", "xiaomi"], "services": ["miui", "xiaomi"]},
+      "needs": ["same-brand vendor: far more compatible with sweet than OPLUS parts, but each app needs its Xiaomi framework hooks and vendor tags", "Xiaomi cloud accounts"],
+      "sweet_outlook": "partial",
+      "why": "Xiaomi-family donors keep the camera/vendor interfaces closest to sweet's; AI features still depend on Xiaomi cloud/NPU of the donor phone.",
+      "options": ["KEEP what boots and works", "REMOVE cloud/AI apps", "CONVERT:use-sweet-stock-camera (if the donor is HyperOS)"],
+      "default": "ASK"
+    },
+    {
+      "id": "unknown-apps",
+      "title": "Everything not matched above (reviewed individually only on request)",
+      "category": "other",
+      "match": {"apps": [], "features": [], "services": []},
+      "needs": [],
+      "sweet_outlook": "n/a",
+      "why": "Unmatched apps are never removed by the tools unless the owner approves a drop list. Default is KEEP until reviewed.",
+      "options": ["KEEP", "REMOVE only the apps in an owner-approved drop list"],
+      "default": "KEEP"
+    }
+  ]
+}

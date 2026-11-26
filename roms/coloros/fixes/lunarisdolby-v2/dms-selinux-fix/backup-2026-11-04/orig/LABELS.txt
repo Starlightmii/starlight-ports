@@ -1,0 +1,10 @@
+total 1799
+drwxrwxrwx 2 root root u:object_r:system_data_root_file:s0    3452 2026-11-04 10:18 .
+drwxrwxrwx 4 root root u:object_r:system_data_root_file:s0    3452 2026-11-04 10:18 ..
+-rw-r--r-- 1 root root u:object_r:system_data_root_file:s0     787 2026-11-04 10:18 dms-hal-2-0.rc
+-rw-r--r-- 1 root root u:object_r:system_data_root_file:s0  897350 2026-11-04 10:18 precompiled_sepolicy
+-rwxr-xr-x 1 root root u:object_r:system_data_root_file:s0   11752 2026-11-04 10:18 vendor.dolby.hardware.dms@2.0-service
+-rw-r--r-- 1 root root u:object_r:system_data_root_file:s0     215 2026-11-04 10:18 vendor.dolby.hardware.dms@2.0-service.rc
+-rw-r--r-- 1 root root u:object_r:system_data_root_file:s0   86330 2026-11-04 10:18 vendor_file_contexts
+-rw-r--r-- 1 root root u:object_r:system_data_root_file:s0   12648 2026-11-04 10:18 vendor_hwservice_contexts
+-rw-r--r-- 1 root root u:object_r:system_data_root_file:s0  814760 2026-11-04 10:18 vendor_sepolicy.cil

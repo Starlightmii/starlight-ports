@@ -1,0 +1,17 @@
+tree entries: 971 | fs_config known: 1410 | contexts known: 973
+MISSING in fs_config : 12
+   + my_stock/app/NewSoundRecorder 0 0 0755
+   + my_stock/app/OppoCompass2 0 0 0755
+   + my_stock/app/Calculator2 0 0 0755
+   + my_stock/app/Calendar 0 0 0755
+   + my_stock/app/Clock 0 0 0755
+   + my_stock/app/FileManager 0 0 0755
+   + my_stock/app/NewSoundRecorder/NewSoundRecorder.apk 0 0 0644
+   + my_stock/app/OppoCompass2/OppoCompass2.apk 0 0 0644
+   + my_stock/app/Calculator2/Calculator2.apk 0 0 0644
+   + my_stock/app/Calendar/Calendar.apk 0 0 0644
+   + my_stock/app/Clock/Clock.apk 0 0 0644
+   + my_stock/app/FileManager/FileManager.apk 0 0 0644
+MISSING in contexts  : 0
+STALE fs_config entries: 450  STALE context entries: 0
+applied. backups: *.bak

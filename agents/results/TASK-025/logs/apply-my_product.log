@@ -1,0 +1,7 @@
+tree entries: 4336 | fs_config known: 4387 | contexts known: 4338
+MISSING in fs_config : 2
+   + my_product/app/Via 0 0 0755
+   + my_product/app/Via/Via.apk 0 0 0644
+MISSING in contexts  : 0
+STALE fs_config entries: 52  STALE context entries: 0
+applied. backups: *.bak

@@ -1,0 +1,6 @@
+id=native_torch
+name=Starlight Native Torch
+version=v2.3
+versionCode=230
+author=Starlight Ports
+description=20-step native ColorOS 17 flashlight (5..500 mA curved, dim low end) plus a 40..1090 ms blink slider. The LSPosed hook writes the level/blink to 0666 files; a supervised root daemon re-arms switch_2 in ~1 ms to program the qpnp-flash current.

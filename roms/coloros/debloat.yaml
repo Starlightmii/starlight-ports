@@ -1,0 +1,41 @@
+---
+# ColorOS Debloat List
+# Agents: classify every package before removal. Test boot after each batch.
+#
+# No APK-level debloat has been done yet: the first goal is a booting
+# baseline. The removals below are partition-level exclusions made during the
+# port, not reviewed per-package app removals.
+
+packages: []
+
+excluded_partitions:
+  - partition: my_stock
+    size_bytes: 4700000000
+    reason: "ColorOS preinstalled app stock; 4.7 GB. Not needed for boot; can be revisited once a baseline works."
+    reversible: true
+  - partition: my_bigball
+    reason: "ColorOS regional vendor apps; not ported."
+    reversible: true
+  - partition: my_heytap
+    reason: "HeyTap/OPPO services; not ported."
+    reversible: true
+  - partition: my_carrier
+    reason: "Carrier customization; not ported."
+    reversible: true
+  - partition: my_engineering
+    reason: "Engineering/test apps; not ported."
+    reversible: true
+
+excluded_odm_content:
+  - path: "etc/camera"
+    size_bytes: 3500000000
+    reason: "Canoe/SM8850 camera models; sweetin uses MIUI camera blobs, these are unusable."
+  - path: "lib64/camera"
+    reason: "Canoe camera libraries; wrong SoC."
+  - path: "etc/camera_precache"
+    reason: "Canoe camera precache; unused."
+
+notes:
+  - "No package was removed from system/system_ext/product/my_product yet."
+  - "Target my_product and product still contain OPPO/ColorOS apps and services."
+  - "Debloat only after a stable boot; record restores for every removal."

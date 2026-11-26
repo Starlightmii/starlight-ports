@@ -1,0 +1,7 @@
+<overlay>
+  <item target="drawable/about_device_top_bg_normal" value="@ASSETS@/background.png" />
+  <item target="drawable/about_device_top_video_last_frame_17" value="@ASSETS@/background.png" />
+  <item target="drawable/about_device_top_video_placeholder_17" value="@ASSETS@/placeholder.png" />
+  <item target="drawable/brand_logo" value="@ASSETS@/logo.png" />
+  <item target="string/about_phone_already_last_version" value="Developer: starlight" />
+</overlay>

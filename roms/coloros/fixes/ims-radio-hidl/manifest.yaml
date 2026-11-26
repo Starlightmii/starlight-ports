@@ -1,0 +1,338 @@
+fix_id: ims-radio-hidl
+name: "IMS/VoLTE: hybrid HIDL-capable IMS APK for HIDL-only sweetin vendor"
+rom: coloros
+component: ims
+severity: critical
+status: testing
+registration_status: verified-both-sims
+call_status: incoming-verified
+mt_sms_status: verified-live
+mt_sms_latency: verified-subsecond
+ussd_status: verified-response-received
+sms_status: cs-both-directions-verified
+dsu_status: verified-live
+release_tag: ims-v1.9
+release_url: https://github.com/Starlightmii/starlight-ports/releases/tag/ims-v1.9
+release_date: 2026-11-10
+version: v1.9.1
+date: "2026-11-10"
+
+symptom: >-
+  Both Vi India (404-60) SIMs load on LTE with VoLTE enabled and IMS APNs
+  present, but org.codeaurora.ims exposes only EMERGENCY_OVER_MMTEL and
+  SIMULTANEOUS_CALLING, IMS registration technology is -1, VoLTE calls do not
+  connect on IMS, and SMS over IMS is unavailable.
+
+root_cause: >-
+  The ColorOS 17 org.codeaurora.ims APK is AIDL-only: ImsRadioHalFactory can
+  return ImsRadioAidl or ImsRadioNotSupportedHal and has no HIDL fallback. The
+  retained MIUI 14 / Android 13 sweetin vendor provides only the HIDL service
+  vendor.qti.hardware.radio.ims@1.0-1.6 (imsradio0/1), not the AIDL
+  vendor.qti.hardware.radio.ims.IImsRadio service, so the APK selects
+  ImsRadioNotSupportedHal.
+
+hybrid_apk: >-
+  The HOS4 A17 IMS APK supplies the HIDL fallback, but replacing the ColorOS
+  APK directly fails because PackageManager keeps the ColorOS ApplicationInfo,
+  which names org.codeaurora.ims.ImsApp; the HOS4 APK lacks that class. The fix
+  binds a hybrid APK that contains HOS4 classes.dex (HIDL-capable IMS), ColorOS
+  classes2.dex (ImsApp and package glue), android.hidl.manager/base V1.0 dexes
+  (classes3/4), and a TelephonyBaseUtilsStub shim (classes5). PackageManager
+  keeps the ColorOS signature and android.uid.qtiphone shared UID.
+
+v1_1_ineffective: >-
+  v1.1 performed the bind from the root shell mount namespace. zygote64 has a
+  separate mount namespace, so com.qti.phone continued to load the original
+  ColorOS APK even though the shell's md5 check passed.
+
+v1_2_design: >-
+  post-fs-data.sh only logs. service.sh waits for sys.boot_completed, stages
+  the hybrid APK and patched lib in /data/local/tmp/sweetin_ims_hidl, sets mode
+  644, bind-mounts both files inside the zygote64 namespace with nsenter,
+  verifies md5 through that namespace, and restarts com.qti.phone. The original
+  ColorOS files stay in place on disk; if any step fails, the script leaves the
+  original stack running and does not reboot.
+
+v1_3_additions: >-
+  v1.3 keeps the v1.2 runtime bind logic and adds a Starlight banner
+  (banner.png plus banner=banner.png in module.prop) for KernelSU Next, and a
+  TWRP/OrangeFox recovery ZIP. The recovery installer stages the module in
+  /data/adb/modules_update and marks the active module for update; it does not
+  write the hybrid APK to /system_ext. Recovery flashing therefore requires
+  KernelSU Next already installed.
+
+v1_4_additions: >-
+  The X9U ColorOS 17 DSU runs two zygote64 processes, so pidof zygote64 returns
+  two PIDs. v1.3 passed the whole string to nsenter -t and failed with
+  "nsenter: not integer" before any bind. v1.4 reads PPid from the running
+  com.qti.phone, verifies that the parent is zygote64 or zygote, and binds in
+  that namespace; if the app is not running it falls back to the first
+  zygote64 PID. Live DSU validation: installed ColorOS APK md5
+  6a104aa936179b1b965594e0414ead0d and lib md5
+  737fe392191710493a0a237ee23b67b1 matched the source originals; binding in
+  zygote PID 975 and restarting com.qti.phone produced VOLTE registration on
+  both SIMs and MMTEL state READY for subId 1 and 2.
+
+source_permissions: >-
+  The staged APK must be mode 644. With 640 root:root, UID 10103 cannot open
+  it; ResourcesManager logs Permission denied and the process crashes with a
+  null-resources NPE in LoadedApk.getAssets.
+
+bootloop_v1_0: >-
+  v1.0 placed the HOS4 APK/lib under module/system/system_ext and bound them in
+  post-fs-data, before zygote/PackageManager. The ColorOS APK declares
+  sharedUserId android.uid.qtiphone and is signed with the ColorOS/OPPO system
+  key; the HOS4 APK has no sharedUserId and is signed with the Xiaomi MIUI key.
+  PackageManager rejected the replacement, so the device hung at the
+  OPPO/ColorOS logo. The user removed the module from /data/adb and recovered.
+  v1.0 must not be reinstalled.
+
+affected_files:
+  - path: system_ext/priv-app/ims/ims.apk
+    action: bind after boot inside zygote64 namespace
+    source: "module/files/ims.apk (hybrid ColorOS/HOS4/HIDL/stub APK)"
+    md5: 1297a69a578e522ff0b915b1b7a51152
+    sha256: 772373671019adeea98ade6ad750e743ce918808a6d1bb882d705d1c90b24ceb
+  - path: system_ext/lib64/libimsmedia_jni.so
+    action: bind after boot inside zygote64 namespace
+    source: "module/files/libimsmedia_jni.so (patched HOS4 JNI lib)"
+    md5: 39408902ca9571802101438dda251bb7
+    sha256: 865b6e732ef4e185f0fbf7ce6dda4985d2da73a609a7348ba93602f5abdd1bf2
+
+changes:
+  - description: "v1.5: add a watchdog to module/service.sh that re-verifies the zygote bind (md5 + zygote PID) every 15s and re-binds + restarts com.qti.phone on drift."
+    command: "sh /data/adb/modules_update/sweetin_coloros17_ims_radio_hidl/service.sh"
+    reversible: true
+  - description: "v1.4: select the zygote that parented com.qti.phone for the namespace bind; fixes multi-zygote systems such as the X9U DSU."
+    command: "sh /data/adb/modules_update/sweetin_coloros17_ims_radio_hidl/service.sh"
+    reversible: true
+  - description: "v1.2: replace the HOS4-only APK with the hybrid APK (HOS4 + ColorOS + HIDL + stub dexes)."
+    command: ""
+    reversible: true
+  - description: "v1.2: make the bind in the zygote64 mount namespace, not the root shell namespace."
+    command: "sh /data/adb/modules_update/sweetin_coloros17_ims_radio_hidl/service.sh"
+    reversible: true
+  - description: "v1.2: stage files in /data/local/tmp and set mode 644 so UID 10103 can read them."
+    command: ""
+    reversible: true
+  - description: "v1.1 is superseded: its root-namespace bind was not visible to com.qti.phone."
+    command: ""
+    reversible: true
+  - description: "v1.3: add a Starlight KSU Next banner (banner.png + banner=banner.png)."
+    command: "python3 banner/make-banner.py"
+    reversible: true
+  - description: "v1.3: add a TWRP/OrangeFox recovery ZIP that stages the module in modules_update."
+    command: "./build.sh"
+    reversible: true
+
+verification:
+  - "Global /system_ext/priv-app/ims/ims.apk remains 6a104aa936179b1b965594e0414ead0d; the zygote64 namespace reports 1297a69a578e522ff0b915b1b7a51152."
+  - "/data/adb/sweetin_coloros17_ims_hidl.log contains 'bound hybrid APK + patched lib in zygote namespace'."
+  - "logcat shows ImsRadioHidl imsRadioV10-V16 availability: available."
+  - "logcat shows 'VOLTE ims registered' for SUB0 and SUB1 and ImsRegistrationImplBase onRegistered."
+  - "SystemUI logs imsRegistered=true with voiceCapable=true and videoCapable=true."
+  - "User confirmed incoming calls and the HD voice icon on 2026-10-28."
+  - "X9U DSU: pidof zygote64 returned 975 and 23082; v1.4 selected 975 (parent of com.qti.phone) and bound the hybrid APK/lib in that namespace."
+  - "X9U DSU: logcat shows 'VOLTE ims registered' for SUB0/SUB1 and ImsSmsDispatcher onImsConnected; dumpsys phone shows MMTEL state=READY for subId 1 and 2."
+  - "X9U DSU: outgoing call and SMS-over-IMS still pending manual test."
+  - "KSU Next reports banner=banner.png for v1.3; the user confirmed the Starlight banner is showing. banner.png is 864x576 and present in module root and modules_update."
+  - "Recovery ZIP host smoke test stages module.prop, banner.png, service.sh, files/ims.apk and the active update marker."
+  - "Verified: inbound CS SMS sub-second after clearing persist.vendor.radio.mt_sms_ack (v1.7)."
+  - "Pending: outgoing VoLTE call and SMS over IMS."
+  - "Pending: reboot test to confirm service.sh activates automatically."
+  - "Pending: TWRP/OrangeFox recovery-flash test on device."
+
+recovery_install: >-
+  Flash Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.9.zip in TWRP or
+  OrangeFox. The installer requires KernelSU Next (or a compatible module
+  loader) already installed; it extracts the module to
+  /data/adb/modules_update/sweetin_coloros17_ims_radio_hidl, sets root:root
+  ownership and 755/644 modes, copies banner.png and module.prop into the
+  active module directory, and touches the update marker. Reboot promotes it.
+  It never writes /system_ext; direct APK replacement is unsafe and bootloops.
+
+rollback:
+  - "Remove/disable the module in KernelSU Next and reboot (with user approval); the bind mounts are ephemeral and the ColorOS files are untouched."
+  - "If a bootloop occurs, delete /data/adb/modules/sweetin_coloros17_ims_radio_hidl and /data/adb/modules_update/sweetin_coloros17_ims_radio_hidl, then reboot."
+  - "Never reinstall v1.0."
+
+artifacts:
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-KSU-v1.9.1.zip
+    status: verified on device (not released)
+    sha256: 59ff707f4f2e72ff39eadb54367434a085af929416db0d164306eb95b9d3528f
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.9.1.zip
+    status: verified on device (not released)
+    sha256: ac562dac325a9f5b999006bb2f7b1ec43cc84e5f4d6ca789e69e27571f272b9a
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.9.zip
+    status: released
+    sha256: ac478a257987b2915ca68315e6c943978aeb6f0e7370e30632a60c0e66a687bf
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-KSU-v1.9.zip
+    status: released
+    sha256: ac478a257987b2915ca68315e6c943978aeb6f0e7370e30632a60c0e66a687bf
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.9.zip
+    status: released
+    sha256: 8a82e192389d00acd1cce953b6a5a1ddf095f82aee22b10df8757eabb6023b50
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.8.zip
+    status: built
+    sha256: 9a17affc821f6db88d6cd2f01f70fb2270c9598b16aa225a4bbd172c7e6f83ab
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-KSU-v1.8.zip
+    status: built
+    sha256: 9a17affc821f6db88d6cd2f01f70fb2270c9598b16aa225a4bbd172c7e6f83ab
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.8.zip
+    status: built
+    sha256: 10ef566795165cd14a86d92adef73e21817f5fc08e5a63fae42ea27eec21573c
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.7.zip
+    status: built
+    sha256: 24bfedaaac93725179d4f36fd22d94479c493dc45596eeec40420ca0fb844b0c
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-KSU-v1.7.zip
+    status: built
+    sha256: 24bfedaaac93725179d4f36fd22d94479c493dc45596eeec40420ca0fb844b0c
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.7.zip
+    status: built
+    sha256: 44a5e4683610a8180573aff7d7efe918bfc3f8a8e6d1ba87ab3fa5e1a40dcfe8
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.5.zip
+    status: built
+    sha256: fa089b2600df1967a13d548fb07c3c37ceb581a848bae81d0b09e5a026f97f76
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-KSU-v1.5.zip
+    status: built
+    sha256: fa089b2600df1967a13d548fb07c3c37ceb581a848bae81d0b09e5a026f97f76
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.5.zip
+    status: built
+    sha256: 4a30cb0932e5252472701ec147767e21f86f616ece178fc1e93a8fef508c6675
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.4.zip
+    status: built-dsu-live-tested
+    sha256: fe3cd1693c3ce762dfced529c696c57c2c7a1cfabbdcc06988e6e8a9591964fa
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.4.zip
+    status: built-smoke-tested-not-flashed
+    sha256: 97aa94af412ed4764106ff7f7573e0842adcfc193e66a239d6492114f15822fc
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.3.zip
+    status: installed-modules-update-banner-verified
+    sha256: 88fac6d91979406943c6b3e5c8edadfe20576aef3e015d87afea1c99c8656f2e
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.3.zip
+    status: built-smoke-tested-not-flashed
+    sha256: 2d15eb834ff4d93a78057e86ec0c80114c4b7e6c9133bd5db7a5a4878f76705b
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.2.zip
+    status: superseded-live-until-reboot
+    sha256: e7c3b177ea44522db1d72cbd9ccb32ae8e95136989169964d4b505f0f0fb97ec
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.1.zip
+    status: superseded-ineffective
+    sha256: 2a5c24d885744cda5dc852c29af2609994a67bae5cccb6d498c25d08c1280a19
+  - path: Sweetin-ColorOS17-IMS-Radio-HIDL-v1.0.zip
+    status: deprecated-bootloop
+    sha256: 8e0dc1de79efb0cc34d99520c386c953bf60dd911e46eb9934799a8f4881a6ff
+
+source_artifacts:
+  - path: source/hos4-ims.apk
+    origin: "HOS4.0.0.9_CN_Sweet_A17-v1(HotFix).zip (reference only, never flashed)"
+    sha256: 56f103215b1aa301e65b6ecde29bb67318cba07f3f3d91d2196372fd14d44172
+  - path: source/hos4-libimsmedia_jni.so
+    origin: "HOS4 unpatched JNI lib"
+    sha256: ea0f9228f9ad45af11214d68b570d4890d101b0003a1d5df3b8c38f3971875eb
+  - path: source/libimsmedia_jni-patched.so
+    origin: "Sweetin-IMS-VoLTE-Fix-v1.2.zip (validated on the HOS4 sweetin port)"
+    sha256: 865b6e732ef4e185f0fbf7ce6dda4985d2da73a609a7348ba93602f5abdd1bf2
+  - path: source/coloros-ims.apk
+    origin: "Installed ColorOS 17 package, original; md5 6a104aa936179b1b965594e0414ead0d"
+    sha256: 93c199d707cd6dd908b82e3d24d7aa3bdc15f28aa858aae9b9b14c362ca1f48c
+  - path: source/coloros-libimsmedia_jni.so
+    origin: "Installed ColorOS 17 lib, original; md5 737fe392191710493a0a237ee23b67b1"
+    sha256: 2775409b2270d8dd0aadd523bbde0edae3bbfa913e1ae75163f253b821c4cf28
+  - path: source/android.hidl.manager-V1.0-java.jar
+    origin: "ColorOS 17 device; md5 bd36e1782c9200725f79ac30ad23bbf4"
+    sha256: 6a9323f10d429016a76b3cafe75d5659b57a4ef5ba30d8178f014b001e877e8a
+  - path: source/android.hidl.base-V1.0-java.jar
+    origin: "ColorOS 17 device; md5 778b31bf04c61eb37857069f0a6bc775"
+    sha256: 3668f0145420b1f6cb9c85bb51dafff58da4070996231227080a5f93bb68f4a1
+  - path: source/patch_lib.py
+    origin: "HOS4 JNI patcher, archived from the HyperOS fix"
+    sha256: 3bcd7f179ede840bb0ca3bf91222d3ccd669a4d32348b34892ca6846002b2c84
+  - path: stub/android/telephony/TelephonyBaseUtilsStub.java
+    origin: "R8 8.10.24 / D8 stub built for the missing MIUI class"
+  - path: source/README.md
+    origin: "Provenance and hash table for all source artifacts"
+
+references:
+  - "docs/HANDOFF-coloros17-sweetin-2026-10-24.md"
+  - "roms/coloros/logs/2026-10-27-ims-radio-hidl.md"
+  - "roms/coloros/logs/2026-10-28-ims-radio-hidl-v1.2.md"
+  - "roms/coloros/logs/2026-10-28-ims-radio-hidl-v1.3.md"
+  - "roms/hyperos/fixes/ims-volte-jni/Sweetin-IMS-VoLTE-Fix-v1.2.zip (JNI patch precedent)"
+  - "docs/reports/2026-10-28-ims-volte-consolidated.md"
+
+author: opencode
+
+mt_sms_fix: >-
+  Inbound SMS was lost inside qcril, not in the framework: QMI_WMS_EVENT_REPORT_IND
+  arrived and qcril_qmi_nas_notify_mt_sms_ind_hdlr buffered the message because
+  qcril_qmi_nas_get_atel_ui_status_from_cache() returned 0 (the ColorOS framework
+  never issues QCRIL_EVT_HOOK_SET_ATEL_UI_STATUS=524314, and neither
+  qcrilmsgtunnel nor the qcrilhook HAL is registered on this port), then the 20 s
+  timer reset and dropped the buffer. No RIL_UNSOL_RESPONSE_NEW_SMS was ever sent.
+  v1.6 bind-mounts a patched /vendor/lib64/libril-qc-hal-qmi.so in the init mount
+  namespace: the `cbz w8` at vaddr/file offset 0x111330c is replaced with a NOP,
+  so qcril_sms_process_event_report_ind() always runs. Patched file md5
+  c41f504335c4640b253b49d167c9984e, original 6d36cd466597247e4f700985c3db57b4.
+  service.sh re-applies the bind and restarts vendor.qcrild/qcrild2 if the bind
+  is lost.
+
+mt_sms_latency_fix: >-
+  v1.6 made inbound SMS arrive but 1-2 minutes late. qcril logs showed
+  qcril_sms_process_mt_gw_sms "Considering timeout for ack/nack for MT SMS,
+  enabled 1, timer window 0" followed 2 ms later by qcril_sms_mt_transaction_expired
+  and then qcril_sms_request_sms_acknowledge "Unable to send ack; no messages to
+  be acked", so QMI_WMS_SEND_ACK was never sent and the SMSC retransmitted (MT SMS
+  events repeated every 30-60 s). Cause: persist.vendor.radio.mt_sms_ack was
+  non-empty (1). qcril_qmi_sms_init parses that property with strtoul, stores the
+  low byte as the ack timer window and forces the ack-timeout feature on; a value
+  of 1 means a 1 ms window. The library ships an empty default string, which
+  leaves the feature off (enabled 0). Fix: keep the property empty. Verified:
+  "enabled 0" -> UNSOL_RESPONSE_NEW_SMS -> QMI_WMS_SEND_ACK_REQ -> 
+  QMI_WMS_SEND_ACK_RESP qmi error 0 in ~100 ms; five inbound SMS at 07:07:58 had
+  SC timestamps equal to their arrival, and a ViCARE-S carrier SMS arrived at
+  07:10:26.726 for a 07:10:26.942 SC timestamp. post-fs-data.sh re-clears the
+  property at boot and service.sh clears it plus restarts qcrild if it reappears.
+
+ussd_fix: >-
+  Same root cause as the MT-SMS gate: qcril_qmi_nas_notify_ussd_ind_hdlr reads
+  qcril_qmi_nas_get_atel_ui_status_from_cache() and, when it is 0, calls
+  qcril_qmi_voice_update_ussd_power_opt_buffer() instead of
+  qcril_qmi_voice_ussd_ind_hdlr(). The UI status is never set on this port, so
+  every USSD/MMI response was parked in the power-opt buffer and dropped; the
+  dialer saw no ON_USSD, waited, and aborted with error 65. Patch: NOP the
+  cbz w8 at vaddr/file offset 0x1113198 in libril-qc-hal-qmi.so (same
+  instruction pattern as the SMS patch at 0x111330c). Patched lib md5
+  7cd2da83b8a24b4426079ce2eca728ad. Verified 2026-11-10 10:56:
+  qcril_qmi_voice_ussd_ind_hdlr -> sendOnUssd -> [UNSL]< UNSOL_ON_USSD 1 ->
+  GsmMmiCode: onUssdFinished: ussdMessage=MSISDN: 8104059812.
+
+module_contents_verified: true
+module_boot_path: >-
+  post-fs-data.sh clears persist.vendor.radio.mt_sms_ack; service.sh waits for
+  sys.boot_completed, stages ims.apk (1297a69a), libimsmedia_jni.so (39408902)
+  and libril-qc-hal-qmi.so (7cd2da83), binds the RIL lib in the init mount
+  namespace and restarts vendor.qcrild{,2}, binds APK+IMS lib in the zygote
+  namespace that parented com.qti.phone and restarts it, then runs a 15 s
+  watchdog over both binds and the ack property.
+live_verification_2026_11_10: >-
+  VoLTE MO call: qcril_qmi_voice_send_current_ims_calls callType VOICE,
+  callDomain PS; MMTEL READY; getImsRegistrationTechnology=1. USSD *199#:
+  qcril_qmi_voice_ussd_ind_hdlr -> UNSOL_ON_USSD 1 -> GsmMmiCode
+  onUssdFinished (MSISDN 7877772012) after a qcrild restart cleared a stuck
+  session. Signal: LTE, RSRP -95 dBm, RSRQ -9, SINR 12, level 4, EARFCN 3678,
+  404-60 Vi India, CS [VOICE,SMS,VIDEO], PS [DATA,MMS]. SMS confirmed by user
+  (MO + MT). No FATAL/ANR in logcat.
+device_sync: >-
+  /data/adb/modules/<id> was carrying v1.4 scripts with only module.prop bumped;
+  the full v1.9 payload (scripts + all three files) was copied in from
+  /data/adb/modules_update so the active dir and the pending update are identical.
+
+fresh_install_bug: >-
+  v1.9 find_zygote matched /proc/<pid>/comm, which Android zygotes rename to
+  "main", so the parent lookup never matched; the fallback then echoed both
+  zygote64 and zygote pids, nsenter -t "<pid1>
+<pid2>" failed, the APK bind was
+  dropped and IMS never came up. Only devices that already had a manual bind
+  (the author's) kept working. v1.9.1 matches cmdline, validates the pid is
+  numeric, retries the bind once with the error logged, and skips binding when
+  the stock ims.apk (6a104aa9), libimsmedia_jni.so (737fe392) or
+  libril-qc-hal-qmi.so (6d36cd46) md5 is not the build it was patched against.

@@ -1,0 +1,36 @@
+DATE=2026-10-29T23:31:39+05:30
+GSID_INSTALLED=1
+GSID_RUNNING=0
+GSID_SVC=running
+
+installed
+disabled
+[0] dsu
+installed: userdata_gsi
+AVB public key (sha1): [NONE]
+installed: system_gsi
+AVB public key (sha1): [NONE]
+installed: system_ext_gsi
+AVB public key (sha1): [NONE]
+installed: product_gsi
+AVB public key (sha1): [NONE]
+installed: vendor_gsi
+AVB public key (sha1): [NONE]
+installed: odm_gsi
+AVB public key (sha1): [NONE]
+
+total 12M
+-rw-r----- 1 root root   17 2026-10-29 23:26 odm_gsi.img
+-rw------- 1 root root  25M 2026-10-29 23:26 odm_gsi.img.0000
+-rw-r----- 1 root root   21 2026-10-29 23:25 product_gsi.img
+-rw------- 1 root root 149M 2026-10-29 23:25 product_gsi.img.0000
+-rw-r----- 1 root root   24 2026-10-29 23:25 system_ext_gsi.img
+-rw------- 1 root root 997M 2026-10-29 23:25 system_ext_gsi.img.0000
+-rw-r----- 1 root root   20 2026-10-29 23:22 system_gsi.img
+-rw------- 1 root root 7.0G 2026-10-29 23:25 system_gsi.img.0000
+-rw-r----- 1 root root   22 2026-10-29 23:22 userdata_gsi.img
+-rw------- 1 root root 2.0G 2026-10-29 23:22 userdata_gsi.img.0000
+-rw-r----- 1 root root   20 2026-10-29 23:25 vendor_gsi.img
+-rw------- 1 root root 1.7G 2026-10-29 23:26 vendor_gsi.img.0000
+
+-rw-rw---- 1 root everybody 1459 2026-10-29 23:20 /sdcard/logs.txt

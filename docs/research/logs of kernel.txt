@@ -1,0 +1,88 @@
+NDROID BUG REPORT - TERMUX + ROOT
+
+All commands run in Termux. No PC needed. Capture logs right after the problem - Android overwrites them fast.
+
+
+Bash
+su -c id        # must show uid=0(root), else grant root to Termux first
+
+1. Crash / Error / Broken Feature
+
+
+Bash
+su -c 'logcat -b all -d > /sdcard/log.txt'
+
+Run within 1–2 minutes. For crashes only: logcat -b crash -d.
+
+2 Lag / UI / Lockscreen
+
+Live capture (best) - press Ctrl+C to stop:
+
+
+Bash
+su -c 'logcat -b all -v threadtime > /sdcard/lag.txt'
+
+If it's already passed, use -d instead. Also tell us the time and what you were doing.
+
+3. Bootloop
+
+Still Phone Boots:
+
+
+Bash
+su -c 'dmesg > /sdcard/dmesg.txt'
+
+Cannot boot - recovery → Advanced → Terminal (enter PIN first if encrypted):
+
+
+Bash
+cp -a /data/adb/ksu/log /sdcard/ksu-log
+cat /cache/magisk.log > /sdcard/magisk.log
+cat /proc/last_kmsg > /sdcard/last_kmsg.txt    # only if it existsls /data/adb/modules > /sdcard/modules.txt
+
+Get out of the loop by disabling a module:
+
+
+Bash
+touch /data/adb/modules/<module-name>/disable
+
+4. Random Reboot / Freeze
+
+
+Bash
+su -c 'cp -a /sys/fs/pstore/. /sdcard/pstore/'
+
+Copy immediately - a new reboot overwrites it.
+
+5. Camera / Audio / Signal / Charging
+
+Do the action that breaks, then:
+
+
+Bash
+su -c 'dmesg > /sdcard/dmesg.txt'
+su -c 'logcat -b all -d > /sdcard/log.txt'
+
+6 Device Info (always include)
+
+
+Bash
+{
+  echo "Device: $(getprop ro.product.device) | Android $(getprop ro.build.version.release)"echo "ROM: $(getprop ro.build.display.id)"echo "Kernel: $(uname -r)"
+} > /sdcard/device-info.txt
+
+7. Pack and Send
+
+
+Bash
+cd /sdcard
+zip -r bugreport.zip log.txt lag.txt dmesg.txt pstore device-info.txt
+
+No zip?? pkg install zip. Send only files that exist.
+
+Rules
+
+- Don't edit or trim logs. Send the zip, not just screenshots.
+Mention your ROM, kernel, modules/tweaks, and what you did before it happened.
+
+NO LOGS = NO PROPER BUG INVESTIGATION.

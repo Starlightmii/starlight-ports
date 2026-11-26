@@ -1,0 +1,63 @@
+fix_id: pi-baseline
+name: "Starlight Integrity Baseline — Play Integrity lock-state properties"
+rom: coloros
+component: kernel-module
+severity: enhancement
+status: built-verified
+registration_status: documented
+version: "v1.0"
+date: "2026-11-14"
+target_device: sweetin (any device with the Starlight ColorOS 17 port)
+purpose: >-
+  Play Integrity reads the OEM lock-state properties to decide whether the
+  bootloader is locked and the boot state is verified. The Starlight ROM does
+  not set them, so the device reports "unlocked / unverified" even though the
+  properties can be corrected. This module applies them on every boot with
+  resetprop -n (so the init property service is not triggered).
+  It deliberately does NOT touch the build identity: spoofing the fingerprint
+  / model globally breaks the Play Store's device registration, which makes
+  every Play Integrity verdict read UNEVALUATED.
+
+artifact:
+  zip: roms/coloros/fixes/pi-baseline/Starlight-Integrity-Baseline-v1.0.zip
+  size_bytes: 2560
+  sha256: 2bafec2ed69ddbc8817acc11ae9d943b6786444fce7bd93a178c6856662380bf
+
+properties_applied:
+  ro.boot.selinux: enforcing        # property only; the real mode is unchanged
+  ro.boot.flash.locked: "1"
+  ro.boot.verifiedbootstate: green
+  vendor.boot.verifiedbootstate: green
+  ro.boot.vbmeta.device_state: locked
+  vendor.boot.vbmeta.device_state: locked
+  ro.boot.veritymode: enforcing
+  ro.secureboot.lockstate: locked
+  sys.oem_unlock_allowed: "0"
+  ro.debuggable: "0"
+  ro.force.debuggable: "0"
+  ro.secure: "1"
+  ro.adb.secure: "1"
+  ro.build.type: user
+  ro.build.tags: release-keys
+
+verification: >-
+  Applied live on sweetin 2026-11-14; all properties read back with the
+  expected values through getprop, and the OMK/PI logs confirmed that the
+  attestation path stops failing with ErrorCode(-26)/(-30) once the phone is
+  unlocked.
+
+caveats: >-
+  ro.boot.selinux is a property lie - the real SELinux mode on this ROM is
+  permissive (kernel cmdline androidboot.selinux=permissive) and roughly 500
+  avc denials are logged. Making the ROM really enforcing needs the missing
+  vendor allow rules (a KernelSU sepolicy.rule module is the fastest route).
+
+files:
+  - roms/coloros/fixes/pi-baseline/Starlight-Integrity-Baseline-v1.0.zip
+  - roms/coloros/fixes/pi-baseline/files/
+  - roms/coloros/fixes/pi-baseline/build.sh
+  - roms/coloros/fixes/pi-baseline/scripts/10-restore-baseline.sh
+  - roms/coloros/fixes/pi-baseline/scripts/20-licensing-recovery.sh
+  - roms/coloros/fixes/pi-baseline/scripts/FINDINGS.md
+  - roms/coloros/fixes/pi-baseline/scripts/RECOVERY.md
+  - roms/coloros/logs/2026-11-14-pi-unevaluated.md

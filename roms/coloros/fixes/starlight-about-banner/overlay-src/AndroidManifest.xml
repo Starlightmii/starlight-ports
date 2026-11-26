@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.starlight.overlay.settingsabout"
+    android:versionCode="3"
+    android:versionName="3.0">
+
+    <uses-sdk android:minSdkVersion="37" android:targetSdkVersion="37" />
+
+    <application
+        android:hasCode="false"
+        android:extractNativeLibs="false" />
+
+    <overlay
+        android:priority="10"
+        android:targetPackage="com.android.settings"
+        android:isStatic="true" />
+</manifest>

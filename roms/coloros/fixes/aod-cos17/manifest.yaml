@@ -1,0 +1,96 @@
+id: aod-cos17
+path: fixes/aod-cos17
+component: aod
+status: runtime-applied-verified
+version: v1.0
+target_device: sweetin
+app:
+  package: com.oplus.aod
+  active_version: 17.001.0024 (170010024)
+  oem_version: 17.001.0021
+  note: >-
+    Both versions contain the same activities and the same AodHomeActivity UI.
+    The ColorOS 17 home is selected by secure feature gates, not by APK version.
+summary: >-
+  Enable the ColorOS 17 AOD home (Full-screen AOD / Partial screen / Seamless)
+  on the sweetin port by writing the OPLUS secure feature gates that
+  com.oplus.aod reads at runtime. The port shipped with the gates at 0, so the
+  newer 17.001.0024 APK still rendered the legacy AOD page. No Settings fragment
+  exists; entry routing (Settings -> wallpapers AOD card / search -> AodHomeActivity)
+  was already correct.
+root_cause: >-
+  common utils isSupportFullAod() reads secure oplus_keyguard_panoramic_aod_support;
+  isSupportInspirationAod() reads oplus_keyguard_workshop_aod_support. Both were 0.
+symptom_before: >-
+  AodHomeActivity showed only the AOD switch and clock list; no full-screen,
+  partial-screen or seamless options.
+keys_verified:
+  - key: oplus_keyguard_panoramic_aod_support
+    value: "1"
+    effect: Full-screen AOD / Partial screen cards appear
+  - key: oplus_keyguard_workshop_aod_support
+    value: "1"
+    effect: Seamless section appears
+  - key: full_screen_aod
+    value: "1"
+    effect: no UI change on its own
+files:
+  - path: fixes/aod-cos17/apply.sh
+    mode: "0755"
+    purpose: host-side apply/show/revert over adb
+  - path: fixes/aod-cos17/starlight-aod.sh
+    mode: "0755"
+    purpose: first-boot enabler for the next image build (marker-guarded)
+  - path: fixes/aod-cos17/starlight-aod.rc
+    mode: "0644"
+    purpose: init service wiring for starlight-aod.sh
+apply:
+  on_device: "./apply.sh dd89fda1"
+  backup: /tmp/aod-secure-backup-<timestamp>.txt (host)
+  restart: "am force-stop com.oplus.aod && am start -n com.oplus.aod/.activity.AodHomeActivity"
+revert:
+  script: "./apply.sh dd89fda1 --revert"
+  effect: gates off; legacy AOD home returns after app restart
+verification:
+  - "settings get secure oplus_keyguard_panoramic_aod_support -> 1"
+  - "settings get secure oplus_keyguard_workshop_aod_support -> 1"
+  - "AodHomeActivity shows Full-screen AOD / Partial screen / Display settings / Seamless"
+  - "input keyevent 26 -> dumpsys power mWakefulness=Dozing and AOD clock visible in screencap"
+  - "pidof com.android.systemui and com.oplus.aod still return PIDs; no new FATAL/ANR in logcat"
+image_changes: none
+bake_for_next_build:
+  - vendor/bin/starlight-aod.sh (0755, u:object_r:vendor_qti_init_shell_exec:s0)
+  - vendor/etc/init/starlight-aod.rc (0644, u:object_r:vendor_configs_file:s0)
+  pattern: fixes/cts-role-fix (on property:sys.boot_completed=1)
+state: agents/results/aod-cos17-settings-entry/STATE.md
+source_script: sweet-rom-porting/scripts/fixed-aod-fix.sh
+
+# Independently-installable delivery artifacts (no image changes).
+deliverables:
+  ksu_module:
+    id: starlight_aod_cos17
+    path: fixes/aod-cos17/ksu-starlight-aod/starlight-aod-cos17-v1.0.zip
+    source: fixes/aod-cos17/ksu-starlight-aod/
+    install: "KernelSU/Magisk app -> Modules -> Install from storage (or ksud module install)"
+    requires_reboot: false        # service.sh can be run manually once settings is up
+    purpose: >-
+      Runs starlight-aod.sh after boot: one-time OPLUS AOD gates and the 30 s
+      all-day panoramic AOD override for the missing display-panel-feature HAL.
+  lsposed_module:
+    id: com.starlight.fallingstar
+    path: fixes/aod-cos17/lsposed-starlight-falling-star/starlight-falling-star.apk
+    source: fixes/aod-cos17/lsposed-starlight-falling-star/
+    scope: [com.android.systemui]
+    partial_aod_only: true
+    no_ui_toggle: true
+    purpose: >-
+      Live galaxy layer (nebula band, star field, 44 twinkling stars, 14 comets)
+      on the partial-screen AOD. Active iff the LSPosed module is enabled.
+    install: >-
+      adb install -r the APK; enable in LSPosed; scope com.android.systemui;
+      restart SystemUI or reboot.
+    verify:
+      - "LSPosed log: StarlightFS: galaxy added to ...AodRootLayout"
+      - "screencap while Dozing shows the nebula + stars behind the clock"
+      - "panoramic AOD (AodBlackLayout) is skipped by class-name guard"
+

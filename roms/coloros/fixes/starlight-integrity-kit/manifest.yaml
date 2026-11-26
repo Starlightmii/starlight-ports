@@ -1,0 +1,127 @@
+fix_id: starlight-integrity-kit
+name: "Starlight Integrity Kit — one-module Play Integrity stack"
+rom: coloros
+component: kernel-module
+severity: enhancement
+status: built-verified
+registration_status: documented
+version: "v1.0"
+date: "2026-11-14"
+updated: "2026-11-23"
+v9_status: "baked init-service equivalent in /mnt/v9build/v9 (no KSU module); see logs/2026-11-23-v9-baked-integrity.md"
+target_device: sweetin / Starlight ColorOS 17 CP2A.260605.016
+
+purpose: >-
+  Consolidate the whole Play Integrity stack into one KernelSU module: the
+  lock-state compatibility props, safe Oh My Keymint routing (Google packages
+  are never served by OMK), OMK [trust] repair, keybox validation/install,
+  opt-in certified-identity mode (OFF by default), stale GMS props cleanup,
+  Play Store re-license helper, and a status/action menu. It replaces the split
+  starlight_pi_baseline and starlight_pi_spoof modules.
+
+artifact:
+  zip: release/starlight-integrity-kit-v1.0/Starlight-Integrity-Kit-v1.0.zip
+  size_bytes: 13571
+  sha256: 2e80fec920625732b25bc30b67944d5b69c6deb904bedfc7b1d469f2dc8ba5fe
+  source: roms/coloros/fixes/starlight-integrity-kit/
+
+module:
+  id: starlight_integrity_kit
+  boot_scripts:
+    - post-fs-data.sh
+    - service.sh
+  action:
+    - action.sh
+  uninstall:
+    - uninstall.sh
+
+safety:
+  never_route_google_packages: true
+  google_packages_blocked:
+    - com.android.vending
+    - com.google.android.gms
+    - com.google.android.gms.unstable
+    - com.google.android.gsf
+  backup_root: /data/local/tmp/pi-fix-backup-<timestamp>
+  reboots_from_module: false
+  wipes_data: false
+  clears_gms_data: false
+  runs_webui_clear_gms_cache: false
+  signs_accounts_out: false
+  identity_spoof_default: off
+
+identity_mode:
+  flag: /data/adb/starlight_integrity_kit/identity_mode
+  source: /data/misc/keystore/omk/data/pif_fingerprint.json
+  warning: >-
+    Enabling the global certified identity breaks the Play Store's device
+    registration on this ROM and makes Play Integrity read UNEVALUATED. It is
+    opt-in only; the default is the real Starlight identity.
+
+verification: >-
+  Module scripts pass `sh -n`. Live-tested on sweetin 2026-11-14 from
+  /data/local/tmp: `action.sh status` reported mode OFF, the real fingerprint,
+  lock props 1/green/locked, OMK scoop without any Google package, and the
+  OMK keybox sha f005433... with duckd ok. `action.sh apply` created
+  /data/local/tmp/pi-fix-backup-20261114-163128, restored the real identity,
+  repaired OMK [trust], cleaned scoop, requested an OMK restart, and disabled
+  Duck's PI engine. `keybox_validate` accepted Yurikey70 (rc=0) and rejected
+  evokerrkey49 (rc=1, invalid_keybox).
+
+caveats: >-
+  The lock-state props are compatibility values only. The real bootloader is
+  unlocked (/proc/cmdline androidboot.verifiedbootstate=orange) and the build
+  is a custom Starlight-test image, so MEETS_BASIC_INTEGRITY is the ceiling.
+  The store's "lock the bootloader" message is expected. The optional STRONG
+  experiment (Tricky Store 1.4.1) is prepared but not flashed; it conflicts
+  with OMK, needs a reboot, is untested on API 37, and its keybox expires
+  2026-11-25. See release/starlight-integrity-kit-v1.0/strong/SETUP.md.
+
+files:
+  - roms/coloros/fixes/starlight-integrity-kit/module.prop
+  - roms/coloros/fixes/starlight-integrity-kit/customize.sh
+  - roms/coloros/fixes/starlight-integrity-kit/common.sh
+  - roms/coloros/fixes/starlight-integrity-kit/post-fs-data.sh
+  - roms/coloros/fixes/starlight-integrity-kit/service.sh
+  - roms/coloros/fixes/starlight-integrity-kit/action.sh
+  - roms/coloros/fixes/starlight-integrity-kit/uninstall.sh
+  - roms/coloros/fixes/starlight-integrity-kit/README.md
+  - roms/coloros/fixes/starlight-integrity-kit/docs/LIMITS.md
+  - roms/coloros/fixes/starlight-integrity-kit/manifest.yaml
+  - release/starlight-integrity-kit-v1.0/Starlight-Integrity-Kit-v1.0.zip
+  - release/starlight-integrity-kit-v1.0/strong/Starlight-TrickyStore-STRONG-1.4.1.zip
+  - release/starlight-integrity-kit-v1.0/strong/SETUP.md
+  - release/starlight-integrity-kit-v1.0/keyboxes/Yurikey70.xml
+  - release/starlight-integrity-kit-v1.0/play/PlayIntegrityAPIChecker.apk
+  - roms/coloros/fixes/starlight-integrity-kit/build.sh
+  - release/starlight-integrity-kit-v1.0/strong/prepare.sh
+  - release/starlight-integrity-kit-v1.0/strong/rollback.sh
+  - release/starlight-integrity-kit-v1.0/10-restore-baseline.sh
+  - release/starlight-integrity-kit-v1.0/20-licensing-recovery.sh
+  - release/starlight-integrity-kit-v1.0/FINDINGS.md
+  - release/starlight-integrity-kit-v1.0/INSTALL.md
+  - release/starlight-integrity-kit-v1.0/README.md
+  - release/starlight-integrity-kit-v1.0/RECOVERY.md
+  - release/starlight-integrity-kit-v1.0/Starlight-Integrity-Baseline-v1.0.zip
+  - release/starlight-integrity-kit-v1.0/Starlight-Integrity-Kit-v1.0.zip
+  - release/starlight-integrity-kit-v1.0/Starlight-Kaorios-Remover-v1.0.zip
+  - release/starlight-integrity-kit-v1.0/Starlight-PI-Global-Spoof-v1.0.zip
+  - release/starlight-integrity-kit-v1.0/docs/FINDINGS.md
+  - release/starlight-integrity-kit-v1.0/docs/LIMITS.md
+  - release/starlight-integrity-kit-v1.0/docs/RECOVERY.md
+  - release/starlight-integrity-kit-v1.0/keyboxes/README.md
+  - release/starlight-integrity-kit-v1.0/keyboxes/Yurikey70.xml
+  - release/starlight-integrity-kit-v1.0/keyboxes/evokerrkey49.xml
+  - release/starlight-integrity-kit-v1.0/play/PlayIntegrityAPIChecker.apk
+  - release/starlight-integrity-kit-v1.0/play/install.sh
+  - release/starlight-integrity-kit-v1.0/play/splits/split_config.en.apk
+  - release/starlight-integrity-kit-v1.0/play/splits/split_config.xxhdpi.apk
+  - release/starlight-integrity-kit-v1.0/props/README.md
+  - release/starlight-integrity-kit-v1.0/props/gms_certified_props.json
+  - release/starlight-integrity-kit-v1.0/strong/SETUP.md
+  - release/starlight-integrity-kit-v1.0/strong/Starlight-TrickyStore-STRONG-1.4.1.zip
+  - release/starlight-integrity-kit-v1.0/strong/Tricky-Store-v1.4.1-245-72b2e84-release.zip
+  - release/starlight-integrity-kit-v1.0/upstream/OhMyKeymint-1.3.5-243-fe712e2-release.zip
+  - release/starlight-integrity-kit-v1.0/upstream/PlayIntegrityFix_v4.9-inject-s.zip
+  - release/starlight-integrity-kit-v1.0/upstream/README.md
+  - release/starlight-integrity-kit-v1.0/upstream/duck-toolbox-0.2.2-Stable.zip

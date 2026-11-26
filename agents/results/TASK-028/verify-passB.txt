@@ -1,0 +1,49 @@
+== A. RAMDISK FSTAB (boot_current.img) ==
+fstab_default_entries=21
+logical_entries=10
+  src=system       mnt=/system        type=ext4  flags=wait,avb,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+  src=system       mnt=/system        type=erofs flags=wait,avb,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+  src=system_ext   mnt=/system_ext    type=ext4  flags=wait,avb,logical,first_stage_mount
+  src=system_ext   mnt=/system_ext    type=erofs flags=wait,avb,logical,first_stage_mount
+  src=product      mnt=/product       type=ext4  flags=wait,avb,logical,first_stage_mount
+  src=product      mnt=/product       type=erofs flags=wait,avb,logical,first_stage_mount
+  src=vendor       mnt=/vendor        type=ext4  flags=wait,avb,logical,first_stage_mount
+  src=vendor       mnt=/vendor        type=erofs flags=wait,avb,logical,first_stage_mount
+  src=odm          mnt=/odm           type=ext4  flags=wait,avb,logical,first_stage_mount
+  src=odm          mnt=/odm           type=erofs flags=wait,avb,logical,first_stage_mount
+planned=13 present=5 missing=8
+missing=my_product,my_stock,my_region,my_manifest,my_engineering,my_carrier,my_bigball,my_heytap
+== B. SAR LAYOUT ==
+system_subdir=OK
+init_symlink=OK -> /system/bin/init
+system_bin_init=OK
+system_bin_init_magic=7f454c46
+mountpoint_my_product=OK
+mountpoint_my_stock=OK
+mountpoint_my_region=OK
+mountpoint_my_manifest=OK
+mountpoint_my_engineering=OK
+mountpoint_my_carrier=OK
+mountpoint_my_bigball=OK
+mountpoint_my_heytap=OK
+== C. EROFS PATH ==
+mkfs=mkfs.erofs (erofs-utils) 1.8.3
+fsck=fsck.erofs (erofs-utils) 1.8.3
+dump=dump.erofs (erofs-utils) 1.8.3
+kernel_erofs=OK
+fsck_donor_my_carrier_rc=0
+mkfs_pack_rc=0
+fsck_pack_rc=0
+pack_sha256=c11935017a33e3004ac80d70d1ead7db6f188c58b1320afd7c63dc9a385140fc
+Filesystem blocks:                            165
+Filesystem inode count:                       22
+== D. PHYSICAL FSTAB SOURCES ==
+by_name_cache=OK
+by_name_metadata=OK
+by_name_userdata=OK
+by_name_modem=OK
+by_name_dsp=OK
+by_name_persist=OK
+by_name_bluetooth=OK
+by_name_misc=OK
+DONE

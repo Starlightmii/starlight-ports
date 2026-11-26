@@ -1,0 +1,33 @@
+id: cts-framework-rro
+path: fixes/cts-framework-rro
+component: framework-res / circle-to-search
+status: tree-applied-pending-boot
+version: v1.0
+summary: >-
+  Static RRO over framework-res that sets
+  android:string/config_defaultContextualSearchPackageName to
+  com.google.android.googlequicksearchbox. Without a non-empty value,
+  SystemServer never registers ContextualSearchManagerService, the
+  contextual_search_package secure setting is never written, and GSA reports
+  "Omnient is not available - no invocation type". A runtime settings put is
+  insufficient; the value must be present when system_server starts, so the
+  overlay is baked into system.img.
+overlay:
+  package: com.starlight.overlay.contextualsearch
+  apk: my_product/overlay/StarlightCtsFrameworkOverlay.apk
+  target_package: android
+  is_static: true
+  priority: 10
+  resources:
+    - "string/config_defaultContextualSearchPackageName = com.google.android.googlequicksearchbox"
+verification:
+  - "aapt2 link rc=0; zipalign -c -p 4 rc=0; apksigner verify rc=0"
+  - "idmap2 create --ignore-overlayable -> maps string/config_defaultContextualSearchPackageName"
+  - "manifest badging: targetPackage=android, isStatic=true"
+tree_patches:
+  - file: config/system_fs_config.merged
+    change: "add my_product/overlay/StarlightCtsFrameworkOverlay.apk 0 0 0644"
+  - file: config/system_file_contexts.merged
+    change: "add /my_product/overlay/StarlightCtsFrameworkOverlay.apk u:object_r:vendor_overlay_file:s0"
+log: logs/2026-11-04-v7-cts-framework-fix.md
+backup: /data/DNA/v2_work/v7-cts-frameworkbackup-2026-11-04/

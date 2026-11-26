@@ -1,0 +1,92 @@
+fix_id: ai-retouch-unlock
+name: "AiRetouchUnlock — unlock the Gallery AI retouch entry (post-ROM Xposed module)"
+rom: coloros
+component: gallery
+severity: medium
+status: deferred-post-rom
+registration_status: not-baked
+version: "AiRetouchUnlock 1.0"
+date: "2026-11-02"
+updated: "2026-11-02"
+
+symptom: >-
+  ColorOS Gallery (OppoGallery2, com.coloros.gallery3d) hides the "AI retouch"
+  (AI修图师) entry on this port. The feature is gated by device/OS/region
+  checks inside the gallery app.
+
+root_cause: >-
+  OtherSystemStorage's gate (feature_is_support_ai_retouch -> U1() ->
+  M3.getValue()) requires OplusBuild.getOplusOSVERSION() >= 39,
+  ro.product.first_api_level > 34, is_product_light != true, a product series
+  in {1,6,2,18}, and a region in {BY,PS,SO,UA,US}. sweetin reports
+  first_api_level=30 and CN region, so the check logs
+  "[isSupportAiRetouch] unsupported, osVersion:" and returns false.
+
+solution: >-
+  AiRetouchUnlock_1.0.apk is an LSPosed/Xposed module that hooks the gallery
+  process: it forces the feature-string boolean and the OtherSystemStorage
+  config dispatcher to return true for feature_is_support_ai_retouch. It does
+  not modify any system file, prop, or config, so it must be installed and
+  activated by an Xposed runtime after the ROM boots.
+
+why_not_baked: >-
+  1) An Xposed module baked as a system app is inert without LSPosed/Zygisk.
+  2) Official LSPosed is believed to stop at SDK 34; this port is SDK 37, so a
+  compatible runtime is a post-ROM prerequisite. 3) The image-level
+  alternative is a core patch of a 375 MB gallery APK or a multi-prop spoof
+  (first_api_level/region/product_series) with Play/GMS side effects. Size is
+  not the blocker (4.1 MB would fit); functionality is. OppoGallery2 is left
+  untouched so the gallery still opens.
+
+source:
+  apk: "My Collected data/AiRetouchUnlock_1.0.apk"
+  sha256: 5f4d3ff76814407ef593ce4c40ae346ef566d3baf3567003b7024c804c573eb1
+  bytes: 4171292
+  package: com.panl.hook.airetouchunlock
+  version_name: "1.0"
+  version_code: 1
+  min_sdk: 35
+  target_sdk: 37
+  compile_sdk: 37
+  module_entry: io.github.airetouchunlock.MainHook
+  xposed_scope: com.coloros.gallery3d
+  apk_label: AI修图师解锁
+
+target_gallery:
+  path: my_stock/priv-app/OppoGallery2/OppoGallery2.apk
+  bytes: 375452138
+  package: com.coloros.gallery3d
+  gate_evidence:
+    - "OtherSystemStorage.java:3619 feature string os.graphic.gallery.photoeditor.ai_retoucher"
+    - "OtherSystemStorage.java:3694 log anchor [isSupportAiRetouch] unsupported, osVersion:"
+    - "OtherSystemStorage.java:7181 dispatch key feature_is_support_ai_retouch -> U1()"
+    - "u7j.g0() = ro.product.first_api_level; vm4.f() = g0() > 34"
+    - "d4t.b(39) = OplusBuild.getOplusOSVersion() >= 39 (via ge7.a())"
+
+device_observed:
+  ro.product.first_api_level: "30"
+  persist.sys.oplus.region: "CN"
+  ro.vendor.oplus.regionmark: "CN"
+  ro.oplus.product.series: "OnePlus_Ace_Series"
+  ro.build.version.sdk: "37"
+
+install:
+  when: "after the ROM boots and a compatible LSPosed build is available"
+  script: fixes/ai-retouch-unlock/install-after-boot.sh
+  command: "install-after-boot.sh [serial] [apk-path]"
+  steps:
+    - "adb install -r the module APK (user app; no priv-app needed)"
+    - "LSPosed manager -> Modules -> AiRetouchUnlock -> enable"
+    - "scope = com.coloros.gallery3d only"
+    - "force-stop Gallery (or reboot once with owner approval)"
+
+verification:
+  - "pm list packages | grep com.panl.hook.airetouchunlock"
+  - "logcat | grep AiRetouchUnlock -> done, hooks installed: N (N >= 1)"
+  - "Gallery -> photo -> Edit shows the AI retouch entry"
+  - "gallery still opens if the module is disabled/uninstalled"
+
+image_changes: none
+backup: none-needed
+rollback: "adb uninstall com.panl.hook.airetouchunlock"
+log: agents/results/TASK-018/STATE.md

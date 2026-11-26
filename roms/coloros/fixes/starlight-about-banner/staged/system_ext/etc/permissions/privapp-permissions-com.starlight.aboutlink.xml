@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- Lets the baked helper re-enable its own accessibility service after a
+         clean flash without a manual Settings toggle. -->
+    <privapp-permissions package="com.starlight.aboutlink">
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+    </privapp-permissions>
+</permissions>

@@ -1,0 +1,853 @@
+rom: coloros
+version: 17.0.0
+target_device: sweetin
+base_firmware: miui_SWEETININGlobal_V14.0.1.0.TKFINXM (Android 13)
+base_android: '13'
+target_android: '17'
+target_sdk: 37
+kernel: 4.14.190-perf-g019d15b3d168 (base sweetin kernel retained)
+build_id: CP2A.260605.016
+target_ota: roms/coloros/base/108a920669ac416ea67ea492150575d9.zip
+project_goal: Port ColorOS 17 (Android 17) to sweetin, make it boot, and deliver a recovery/sideload-flashable
+  package.
+flash_methods:
+- OrangeFox recovery
+- ADB sideload
+- staged files on device
+fastboot_allowed: false
+reference_rom: HOS4.0.0.9_CN_Sweet_A17-v1(HotFix).zip — reference only; never flash
+recovery_zip_ready: true
+status: x9u-dsu-boot-verified-unstable
+verified: images-verified; X9U ColorOS 17 DSU boot verified on 2026-10-30; setup completed; live system unstable; no reboot since boot
+replacements:
+- source: target system.img (EROFS)
+  target: build/super.img -> system (ext4, 1887436800 B)
+  reason: Sweetin 4.14 kernel has no EROFS support; convert to ext4.
+  verified: true
+- source: target system_ext.img (EROFS)
+  target: build/super.img -> system_ext (ext4, 1992294400 B)
+  reason: EROFS -> ext4 conversion.
+  verified: true
+- source: target product.img (EROFS)
+  target: build/super.img -> product (ext4, 188502016 B)
+  reason: EROFS -> ext4 conversion.
+  verified: true
+- source: target my_product.img (EROFS)
+  target: build/super.img -> my_product (ext4, 2621440000 B)
+  reason: ColorOS product apps/resources; EROFS -> ext4.
+  verified: true
+- source: target my_region.img (EROFS)
+  target: build/super.img -> my_region (ext4, 22474752 B)
+  reason: ColorOS regional config; EROFS -> ext4.
+  verified: true
+- source: target my_manifest.img (EROFS)
+  target: build/super.img -> my_manifest (ext4, 1941504 B)
+  reason: ColorOS manifest partition; EROFS -> ext4.
+  verified: true
+- source: target odm.img (EROFS)
+  target: build/super.img -> odm (ext4, 16777216 B, trimmed)
+  reason: Keep only build.prop/framework/overlay/vendor; drop canoe camera model blobs and unused 4.3
+    GB ODM payload.
+  verified: true
+- source: base vendor.img
+  target: build/super.img -> vendor (ext4, 1361305600 B)
+  reason: Sweetin hardware vendor. Patched /etc/fstab.default, /etc/vintf/manifest.xml (target-level 5
+    -> 7), and reduced /etc/vintf/compatibility_matrix.xml to an empty device matrix.
+  verified: true
+- source: base boot.img
+  target: build/boot.img
+  reason: Retain sweetin 4.14.190 kernel. Repacked ramdisk with target-compatible fstab and permissive
+    SELinux cmdline.
+  verified: true
+- source: base dtbo.img
+  target: build/dtbo.img
+  reason: Unchanged sweetin dtbo.
+  verified: true
+- source: generated unsigned vbmeta
+  target: build/vbmeta.img, build/vbmeta_system.img
+  reason: 'AVB flags=3: disable verity and verification for modified images.'
+  verified: true
+additions:
+- system/etc/vintf/compatibility_matrix.device.xml replaced with minimal matrix
+- system/etc/vintf/compatibility_matrix.7.xml replaced with minimal level-7 matrix
+- vendor /etc/fstab.default rewritten for ext4 + my_* logical partitions
+- vendor /etc/vintf/compatibility_matrix.xml replaced with an empty device matrix
+- boot ramdisk /fstab.default rewritten; androidboot.selinux=permissive added
+- flash.sh, README.txt, SHA256SUMS in the flashable package
+removals:
+- target vendor (canoe/SM8850, kernel 6.12; incompatible with sweetin)
+- target vendor_dlkm and system_dlkm (same reason)
+- target my_stock (4.7 GB of preinstalled apps)
+- target my_bigball, my_heytap, my_carrier, my_engineering (not ported)
+- target boot/init_boot/vendor_boot (base sweetin boot retained)
+- target camera model blobs and precache from odm
+- target firmware partitions (modem/dsp/etc. remain on device)
+- base mi_ext (MIUI overlay partition; removed from fstab)
+- MIUI product/system overlay lines from vendor fstab
+boot_changes:
+  kernel_replaced: false
+  ramdisk_modified: true
+  dtbo_changed: false
+  vbmeta_patched: true
+  notes: Ramdisk fstab replaced; cmdline adds androidboot.selinux=permissive; boot is unsigned.
+partition_layout:
+  type: dynamic
+  group: qti_dynamic_partitions
+  group_max_size: 9122611200
+  super_image: build/super.img (Android sparse, logical size 9122611200)
+  logical_partitions:
+    system: 1887436800
+    system_ext: 1992294400
+    product: 188502016
+    vendor: 1361305600
+    odm: 16777216
+    my_product: 2621440000
+    my_region: 22474752
+    my_manifest: 1941504
+  physical_images:
+  - build/boot.img
+  - build/dtbo.img
+  - build/super.img
+  - build/vbmeta.img
+  - build/vbmeta_system.img
+build:
+  package: build/ColorOS17.0.0-sweetin-20261023.zip
+  package_size_bytes: 6890344495
+  package_sha256: be8754fa89617588d9693fe369b2f702aaad111f96375c5acb1153f0b708ff25
+  super_sha256: 6459984fababb65f4a7edcfd34183b6658b32d516df7455bacb7a04e95ee4b75
+  boot_sha256: 8a21e9ecc4a73d4035354c28dc16d0d05ae4d52c98d1389bb7bec09e4049d19c
+  dtbo_sha256: 2b8ab2e4f922a3b35d0a1276c5653f0fa1c6cfc578d62656d46c20e6f6efab7c
+  vbmeta_sha256: e3d588725a2f03424b0a425f0cd2c544d09223a0ab3413f0ff9fc9380ea159d8
+  vbmeta_system_sha256: f2f8e86ff804ec03806e03a73b9f0a56ce01256b76b5e7fc24d5b5a410db0c09
+  candidate: C
+  recovery_zip: ColorOS17-CandidateC-sweetin-recovery.zip (3.67 GB, staged at /data on device)
+  recovery_zip_sha256: 37c899fc76ee92a321946f7b4199a74a3ad27dcb80500012f6f273fd96a93cb7
+  candidate_c_boot_sha256: 8a21e9ecc4a73d4035354c28dc16d0d05ae4d52c98d1389bb7bec09e4049d19c
+  vermagic: 4.14.190-perf-g019d15b3d168 (kernel matches all 37 on-device vendor modules)
+compatibility_notes:
+- Target is Android 17 (SDK 37); retained vendor is Android 13 (SDK 30) and the kernel is 4.14. Large
+  HAL/VINTF gaps remain.
+- Target VINTF device and level-7 matrices were reduced to empty framework matrices; base vendor target-level
+  raised 5 -> 7; base vendor device matrix was also emptied.
+- SELinux is Permissive and enforcing is an open blocker; vendor sepolicy is
+  still 30.0 and the v2.0 enforcing module is disabled. See
+  fixes/selinux-enforcing/README.md.
+- Camera, audio, fingerprint, Wi-Fi/BT, sensors, keymaster, and OPPO services are untested and likely
+  broken. IMS/VoLTE registration and incoming calls are verified with fixes/ims-radio-hidl v1.4;
+  v1.4 is also validated live on the X9U DSU with two zygote64 processes;
+  outgoing-call and SMS-over-IMS tests are pending.
+- AVB is disabled (unsigned vbmeta, flags=3); no OTA or Play Integrity support.
+- The port boots on the sweetin test device; validation so far is limited to boot/UI and the IMS/VoLTE stack.
+- The 10.5 GB target OTA is stored under base/ pending a move to target/; .gitignore covers it.
+fixes:
+- id: ims-radio-hidl
+  path: fixes/ims-radio-hidl
+  component: ims
+  status: testing
+  version: v1.9
+  release_tag: ims-v1.9
+  release_url: https://github.com/Starlightmii/starlight-ports/releases/tag/ims-v1.9
+  registration_status: verified-both-sims
+  call_status: incoming-verified
+  mt_sms_status: verified-live
+  mt_sms_latency: verified-subsecond
+  ussd_status: verified-response-received
+  sms_status: cs-both-directions-verified
+  dsu_status: verified-live
+  summary: >-
+    Use a hybrid ColorOS/HOS4 IMS APK with HIDL manager/base dexes and a
+    TelephonyBaseUtilsStub shim so IMS works against the HIDL-only MIUI vendor
+    on sweetin. v1.2 stages the APK/lib in /data/local/tmp and binds them inside
+    the zygote64 mount namespace after boot; v1.1 bound in the root namespace
+    and had no effect. v1.0 replaced the package before PackageManager and
+    bootlooped at the OPPO logo. v1.3 adds the Starlight KSU Next banner and a
+    TWRP/OrangeFox recovery module installer. v1.4 selects the zygote that
+    parented com.qti.phone, fixing multi-zygote systems such as the X9U ColorOS
+    17 DSU; the recovery path stages modules_update and does not write
+    /system_ext. v1.5 adds a zygote-rebind watchdog. v1.6 fixes inbound SMS:
+    the MIUI qcril discarded MT SMS in its power-opt ACK buffer because the
+    ColorOS framework never sets ATEL UI status, so the module binds a patched
+    libril-qc-hal-qmi.so (NOP at file offset 0x111330c) that always delivers
+    the WMS indication to ATEL; live-verified with three inbound SMS, including
+    with IMS/VoLTE enabled. v1.7 fixes inbound latency: a non-empty
+    persist.vendor.radio.mt_sms_ack armed a 0 ms MT-SMS ack timer, qcril refused
+    the framework ACK and never sent QMI_WMS_SEND_ACK, so the SMSC retransmitted
+    and messages arrived 1-2 minutes late; keeping the property empty restores
+    sub-second delivery.
+  module_zip: fixes/ims-radio-hidl/Sweetin-ColorOS17-IMS-Radio-HIDL-v1.9.zip
+  module_sha256: ac478a257987b2915ca68315e6c943978aeb6f0e7370e30632a60c0e66a687bf
+  recovery_zip: fixes/ims-radio-hidl/Sweetin-ColorOS17-IMS-Radio-HIDL-recovery-v1.9.zip
+  recovery_sha256: 8a82e192389d00acd1cce953b6a5a1ddf095f82aee22b10df8757eabb6023b50
+  verified: IMS/VoLTE registration on SUB0/SUB1, HD icon, incoming calls, and inbound+outbound CS SMS on both SIMs (v1.6); X9U DSU live bind verified
+  log: logs/2026-11-10-incoming-sms-fix.md
+  previous_log: logs/2026-10-28-ims-radio-hidl-v1.3.md
+  report: docs/reports/2026-10-28-ims-volte-consolidated.md
+- id: starlight-about-branding
+  path: fixes/starlight-about-branding
+  component: settings-about
+  status: runtime-applied-v2-verified
+  version: v2.0
+  summary: >-
+    Use a root-fabricated overlay for com.android.settings to replace the big
+    ColorOS About banner with an animated Starlight space banner, replace
+    brand_logo with a Starlight wordmark, add the user-provided huiyeji.gif
+    dancing girl, add a GitHub HUD, and change the OTA status string to
+    "Developer: starlight". The animated About background is replaced by
+    bind-mounting a 55-second Starlight MP4 over ColorOS1506.mp4 in the
+    zygote64 namespace. A small accessibility helper makes the developer pill
+    open https://github.com/starlightmii without hijacking the OTA card. No
+    Settings APK modification, no re-signing, no reboot, and no KSU module.
+  resource_map:
+    - drawable/about_device_top_bg_normal
+    - drawable/about_device_top_video_last_frame_17
+    - drawable/about_device_top_video_placeholder_17
+    - drawable/brand_logo
+    - string/about_phone_already_last_version
+  video_override: /my_product/decouping_wallpaper/common/wallpaper_group/00_ColorOS15/ColorOS1506.mp4
+  helper: com.starlight.aboutlink/com.starlight.aboutlink.AboutLinkService
+  verified: v2 banner, HUD, dancing girl, developer string, video bind, live animation, helper install/bind, and GitHub click confirmed on device
+  pending: reboot persistence (runtime overlay and helper service; no KSU module by design)
+  screenshot: fixes/starlight-about-branding/screenshots/about-starlight-v2.png
+  link_screenshot: fixes/starlight-about-branding/screenshots/about-starlight-github-link.png
+  manifest: fixes/starlight-about-branding/manifest.yaml
+- id: starlight-gsidfix-unencrypted-data
+  path: fixes/starlight-gsidfix-unencrypted-data
+  component: dsu
+  status: dsu-boot-verified-unstable
+  version: v17.1-starlight.1
+  summary: >-
+    Starlight-credited repack of the Android 17 GSID loop fallback for
+    unencrypted F2FS /data on sweetin. A tmpfs-staged patched gsid is
+    bind-mounted over /system/bin/gsid after sys.boot_completed=1; the boot
+    image and on-disk stock gsid are untouched. Upstream: stelios333 and
+    Maga-King. Latest DSU app retry failed before GSID mapping because the
+    external installer received a content:// URI; a later retry succeeded.
+    The first DSU boot entered fastboot because the installed system_gsi
+    contained stock gsid; the module only patches gsid after normal boot.
+    The installed system_gsi was replaced with the patched working ext4 system
+    and gsi_tool enable -s set the one-shot boot flag at 23:51 IST. The X9U
+    DSU booted on 2026-10-30 and Setup completed; the live system is unstable.
+  module_zip: fixes/starlight-gsidfix-unencrypted-data/artifacts/Starlight-GSIDFix-Android17-sweetin-v17.1-starlight.1.zip
+  module_sha256: e9ec01c9928de9fa3735d2f463330ae39c444accc24eff97f28fa800ffc731f3
+  patched_gsid_sha256: a1dfbbd536b97c936344048b45ffa9da8e728f86e7fc249a04b9f505e76a8f48
+  verified: module active after reboot; patched gsid hashes match; all six DSU images installed; patched system_gsi present; DSU enabled; X9U DSU booted 2026-10-30 and Setup completed
+  pending: persistent disable of mi_ric_run/vendor.atfwd; IMS/telephony, camera, NFC, traced, DSU data space, and stable UI validation
+  log: fixes/starlight-gsidfix-unencrypted-data/logs/dsu-patched-system-2026-10-29.txt
+  install_log: fixes/starlight-gsidfix-unencrypted-data/logs/dsu-installed-2026-10-29.txt
+  activation_log: fixes/starlight-gsidfix-unencrypted-data/logs/activation.log
+  report: fixes/starlight-gsidfix-unencrypted-data/reports/2026-10-29-starlight-gsidfix-dsu.md
+  manifest: fixes/starlight-gsidfix-unencrypted-data/manifest.yaml
+  credits: fixes/starlight-gsidfix-unencrypted-data/CREDITS.md
+- id: x9u-dsu-bringup
+  path: fixes/x9u-dsu-bringup
+  component: dsu
+  status: dsu-boot-verified-unstable
+  version: v1.0
+  summary: >-
+    Boot the OPPO X9U ColorOS 17 DSU on sweetin by replacing the stale WiFi
+    channel-utilization overlay with a Starlight RRO, removing the X9U GPU
+    preload JSON that waited on an absent QSPM AIDL service, and carrying the
+    Starlight GSID fix into the DSU system. The DSU reached Setup and completed
+    it; a root SSH shell is available. Runtime mitigation stops the mi_ric_run
+    and vendor.atfwd crash loops for the current boot only. No reboot was
+    performed after the successful boot.
+  artifacts:
+    - fixes/x9u-dsu-bringup/artifacts/WifiChannelUtilizationOverlay-v2.apk
+    - fixes/x9u-dsu-bringup/artifacts/sys_graphics_game_gpu_control_panel.json
+  runtime_mitigation: fixes/x9u-dsu-bringup/runtime-mitigation.sh
+  verified: >-
+    DSU boot completed; Setup completed; Termux SSH root works; WiFi NPE absent;
+    QSPM pre-Setup wait absent; gsi_tool reports running/installed/disabled;
+    mi_ric_run and vendor.atfwd stopped for this boot; no new init tombstone
+    after 19:05:39.
+  current_issues:
+    - mi_ric_run and vendor.atfwd return after reboot unless disabled persistently
+    - init.svc.traced is restarting
+    - com.qti.phone telephony service null
+    - com.oplus.camera CameraAdapterUtils missing
+    - NFC enableInternal abort
+    - missing perf2/cwb/GNSS vendor services
+    - DSU /data 99% full (~30 MB free)
+  pending: >-
+    Persistent init-service fix, IMS/telephony, camera, NFC, traced, HAL gaps,
+    DSU data space, and reapplication of branding/AI/AOD customization.
+  report: logs/2026-10-30-x9u-dsu-boot-success.md
+  manifest: fixes/x9u-dsu-bringup/manifest.yaml
+  readme: fixes/x9u-dsu-bringup/README.md
+  credits: fixes/x9u-dsu-bringup/README.md#credits
+- id: miuicamera-ksu
+  path: fixes/miuicamera-ksu
+  component: camera
+  status: prepared
+  version: v0.2
+  registration_status: not-applied
+  summary: >-
+    Bake the AxionOS 2.9 sweet MiuiCamera (com.android.camera, v4.5.003000.2)
+    into the v2 ColorOS 17 system image as a priv-app with its privapp-permissions
+    and hidden-API allowlists, plus the sweet identity props its device-model
+    guard requires. bake-in.sh installs the three files into an extracted system
+    tree idempotently and emits the prop snippet; the KSU module is a secondary
+    path built from the same inputs.
+  apk_sha256: 21de5c4c6e57883a2c3f76c6743c6a9cf8841b3f0f79e1abf2576dee959cd04c
+  apk_size: 108368332
+  manifest: fixes/miuicamera-ksu/manifest.yaml
+  readme: fixes/miuicamera-ksu/README.md
+  log: logs/2026-11-01-miuicamera-v2-bake-in.md
+  pending: >-
+    Apply to the v2 extracted system tree; resolve the sweet vs sweetin identity
+    conflict (goal.md section 3.1) before build; device-test after the image is built.
+- id: starlight-charging-animation
+  path: fixes/starlight-charging-animation
+  component: quickboot
+  status: applied-v2-tree-not-boot-tested
+  version: v1.0
+  summary: >-
+    Restyle the normal wired quickboot charging gauge (boot_charger_01..25,
+    empty, full) in the Starlight theme: dark nebula, twinkling starfield, gold
+    33W FAST CHARGE badge, Starlight wordmark and gold progress arc. Keeps the
+    OPPO canvas (1440x3168), ring centre/radius/stroke, frame count and file
+    names so libquickboot still composites the percentage digits. OPPO
+    originals are backed up under /data/DNA/v2_work/quickboot_oppo_original;
+    system_ext/etc/media/quickboot stays untouched as the OPPO fallback.
+  replaced_files: 27
+  backup: /data/DNA/v2_work/quickboot_oppo_original
+  script: fixes/starlight-charging-animation/scripts/make-quickboot-frames.py
+  manifest: fixes/starlight-charging-animation/manifest.yaml
+  readme: fixes/starlight-charging-animation/README.md
+  log: agents/results/ds-flash-quickboot-theme/STATE.md
+  pending: >-
+    Repack the v2 my_product image and charger-boot test; live DSU /my_product is
+    read-only so the frames are verified on disk only.
+- id: torch-variable
+  path: fixes/torch-variable
+  component: flashlight
+  status: applied-to-v2-tree
+  version: v1.2
+  summary: >-
+    Add a user-adjustable torch on sweetin. The OPPO SystemUI slider is gated on
+    camera-HAL strength metadata (mLevelAdjustSupport); the Xiaomi camx HAL
+    reports strengthMaximumLevel=1, so the native slider cannot be enabled. A
+    separate Starlight Torch QS tile opens a 1..500 level dialog and a vendor
+    init daemon translates Settings.Global into qpnp-flash LED currents.
+  files:
+    - system/system/priv-app/StarlightTorch/StarlightTorch.apk
+    - system/system/etc/permissions/privapp-permissions-com.starlight.torch.xml
+    - vendor/bin/starlight-torchd.sh
+    - vendor/etc/init/starlight-torchd.rc
+  manifest: fixes/torch-variable/manifest.yaml
+  revert: fixes/torch-variable/revert.sh
+  log: agents/results/TASK-031/STATE.md
+  verified: >-
+    daemon live-tested on dd89fda1 (settings -> led:torch_0/switch_2), APK
+    installed and LevelActivity launched; tile spec present in
+    oplus_sysui_qs_tiles.
+  pending: >-
+    First-boot verification of the privapp grant, init service and the tile
+    long-press dialog; images must be rebuilt/repacked.
+- id: starlight-camera-upscale
+  path: fixes/starlight-camera-upscale
+  component: camera
+  status: staged-not-device-tested
+  version: "v2.0 (versionCode 64764892)"
+  registration_status: staged
+  summary: >-
+    Signed LMC 8.4 R17 APK with the real Tensei upscale pipeline (no AI model:
+    Canvas FILTER_BITMAP_FLAG + saturation/contrast 1.15 + RenderScript cross
+    kernel [0,-1,0,-1,5,-1,0,-1,0] + JPEG q100), a working auto-upscale trigger
+    (the old code only fired on filenames containing "_Starlight"), and a
+    56x56 circular star button (tap ON/OFF, hold latest). Built from live v37
+    so all existing camera features remain.
+  apk_sha256: 8da84b66dd5b6381787c7ebf16c918bedde1e4d2dd582195dc6146e6af00afa2
+  apk_size: 138323074
+  signer: "CN=Starlight Ports, OU=Ports, O=Starlight, C=IN"
+  signer_sha256: 336216067dec61462cd9936403e1d75cea51e94f89a6a8742abec359b023b574
+  config_sha256: 1dfa83924d66cd50ccedbb4f58a80aa27f4fbb885a30c465a3d9ac44cf3f7ddc
+  manifest: fixes/starlight-camera-upscale/manifest.yaml
+  readme: fixes/starlight-camera-upscale/README.md
+  analysis: agents/results/lmc84-upscale-v2/TENSEI_ANALYSIS.md
+  report: agents/results/lmc84-upscale-v2/REPORT.md
+  log: agents/results/lmc84-upscale-v2/STATE.md
+  artifacts: agents/results/lmc84-upscale-v2/artifacts/
+  pending: >-
+    Device install and live capture. Device unreachable at build time (adb
+    empty; both SSH endpoints refused). New signing key means adb install -r
+    over the old CN=Test build fails; fresh install or original key required.
+- id: starlight-camera-vmax
+  path: fixes/starlight-camera-vmax
+  component: camera
+  status: device-tested
+  version: "vMax (versionCode 64764922)"
+  registration_status: staged
+  summary: >-
+    Experimental maximum-quality successor to starlight-camera-upscale. Adds
+    GPU tiled 24/40 MP photo readback, potato mode, capability-probed video
+    tiers, thermal pacing, a dataSync foreground service, a separate `:sr`
+    video process, a 6 dp rainbow bar, preview-opener accessibility, auto
+    original cleanup, and rolling diagnostics. Video uses MediaExtractor ->
+    MediaCodec decoder -> OES/GL -> encoder Surface -> MediaStore pending
+    output, same-resolution HEVC at 1x cadence + re-encoded AAC clipped to
+    video end; BT.709/full/SDR forced; denoise/detail/sharpen sliders are
+    full-range with Off truly zero.
+  apk_sha256: f81eaf7a31c283d4872a26a243e09dbbc3f136933ec4c79162bcea00594ebce5
+  apk_size: 138880279
+  signer: "CN=Starlight Ports, OU=Ports, O=Starlight, C=IN"
+  signer_sha256: 336216067dec61462cd9936403e1d75cea51e94f89a6a8742abec359b023b574
+  config_sha256: c8e7fc37a7187a253cc2f7daf9c27f80c824273d0bbb9a8372cdd03dea055fa8
+  manifest: fixes/starlight-camera-vmax/manifest.yaml
+  readme: fixes/starlight-camera-vmax/README.md
+  report: agents/results/lmc84-upscale-vMax/REPORT.md
+  log: agents/results/lmc84-upscale-vMax/STATE.md
+  artifacts: agents/results/lmc84-upscale-vMax/artifacts/
+  pending: >-
+    Media3 migration remains unimplemented (no androidx.media3 dependency in
+    the APK); photo jobs still run in the app process. Long-run thermal soak,
+    HDR/10-bit video, and rainbow-bar visual capture remain open.
+- id: fixvideos
+  path: fixes/fixvideos
+  component: media-codecs
+  status: applied-to-v2-tree
+  version: "FixVideos_X_Tg_Ig (MaxMaxim59)"
+  summary: >-
+    Restore Telegram/Instagram/X video playback by removing the legacy OMX qcom
+    hardware decoder declarations from the vendor codec XMLs. The sweet MIUI 14
+    Android-13 OMX sessions are incompatible with the ColorOS 17 media codec
+    service, so MediaCodec init failed / produced corrupt video. The software
+    OMX.google path (included by every patched XML) remains as the fallback.
+  files:
+    - vendor/etc/media_codecs.xml
+    - vendor/etc/media_codecs_vendor.xml
+    - vendor/etc/media_codecs_v1.xml
+    - vendor/etc/media_codecs_v2.xml
+    - vendor/etc/media_codecs_system_default.xml
+    - vendor/etc/media_codecs_performance_v1.xml
+    - vendor/etc/media_codecs_performance_v2.xml
+    - vendor/etc/media_codecs_vendor_v1.xml
+  manifest: fixes/fixvideos/manifest.yaml
+  readme: fixes/fixvideos/README.md
+  revert: fixes/fixvideos/revert.sh
+  backup: /data/DNA/v2_work/fixvideos-backup-2026-11-02
+  log: agents/results/TASK-011/STATE.md
+  verified: >-
+    xmllint OK on all 8 files; 0 active OMX.qcom avc/secure declarations;
+    device sha256 == source sha256; 0644 root:root + vendor_configs_file;
+    config fs_config/file_contexts already covered; du -sk unchanged at
+    10370778 KiB; no reboot.
+  pending: >-
+    Play a video in Telegram and Instagram after the next image build/boot.
+- id: ai-retouch-unlock
+  path: fixes/ai-retouch-unlock
+  component: gallery
+  status: deferred-post-rom
+  registration_status: not-baked
+  version: "AiRetouchUnlock 1.0"
+  summary: >-
+    Unlock the ColorOS Gallery "AI retouch" (AI修图师) entry. The source APK is
+    an LSPosed/Xposed module for com.coloros.gallery3d, not a core patch: it
+    forces the feature_is_support_ai_retouch gate and the
+    os.graphic.gallery.photoeditor.ai_retoucher check to true in-process. An
+    Xposed module baked as a system app is inert without an Xposed runtime, and
+    the gate itself also requires first_api_level > 34 plus series/region
+    whitelists, so no safe image-level prop/config edit exists. The gallery
+    (OppoGallery2) is left untouched. Install and activate after boot with the
+    script once a compatible LSPosed build is available (official LSPosed is
+    believed to stop at SDK 34; this port is SDK 37).
+  source:
+    apk: "My Collected data/AiRetouchUnlock_1.0.apk"
+    sha256: 5f4d3ff76814407ef593ce4c40ae346ef566d3baf3567003b7024c804c573eb1
+    bytes: 4171292
+    package: com.panl.hook.airetouchunlock
+    version_name: "1.0"
+    version_code: 1
+    min_sdk: 35
+    target_sdk: 37
+  target:
+    - my_stock/priv-app/OppoGallery2/OppoGallery2.apk
+  install_script: fixes/ai-retouch-unlock/install-after-boot.sh
+  image_changes: none
+  manifest: fixes/ai-retouch-unlock/manifest.yaml
+  readme: fixes/ai-retouch-unlock/README.md
+  log: agents/results/TASK-018/STATE.md
+  verified: >-
+    APK inspected (assets/xposed_init -> io.github.airetouchunlock.MainHook,
+    xposedmodule meta-data, scope com.coloros.gallery3d); gallery gate
+    decompiled (OtherSystemStorage.java:3619/3694/7181, d4t/vm4/u7j helpers);
+    tree du -sk unchanged at 10823032 KiB; installer bash -n OK; no reboot.
+  pending: >-
+    Post-ROM: install with install-after-boot.sh, enable the module in LSPosed
+    with scope com.coloros.gallery3d, then verify the AI retouch entry.
+- id: about-github-link
+  path: fixes/about-github-link
+  component: settings-about
+  status: superseded
+  superseded_by: starlight-about-banner
+  version: v1.0
+  summary: >-
+    Replace the About-device update-check card with a static RRO row titled
+    "developer: starlight ⭐" that opens https://github.com/starlightmii.
+    No Settings.apk patch and no re-sign.
+  overlay:
+    package: com.starlight.overlay.settingsabout
+    apk: system_ext/overlay/StarlightAboutOverlay.apk
+    resource: xml/device_info
+    is_static: true
+    priority: 10
+    signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+    sha256: b9ac7e8b4d6cf297b6d02518945c9f956ce7a0156166f34e5163d137d9b87e8b
+    md5: 831cf7a79b998ba0bc5dc3b14e89b3f5
+    bytes: 12701
+  config:
+    - "system_ext/overlay/StarlightAboutOverlay.apk 0 0 0644"
+    - "/system_ext/overlay/StarlightAboutOverlay.apk u:object_r:vendor_overlay_file:s0"
+  target_apk:
+    path: system_ext/priv-app/Settings/Settings.apk
+    md5: ae1083f97f21bb31ece13aaf95f06c3a
+    edited: false
+  verification:
+    - "aapt2 link rc=0; zipalign -c -p 4 rc=0; apksigner verify rc=0"
+    - "idmap2 create --ignore-overlayable -> 0x7f1800d4 -> 0x7e010000 (xml/device_info)"
+    - "target aapt2 dump overlayable -> empty; OPPO SettingsResCommon_Sys and StarlightAnimOverlay are enabled static overlays"
+  log: logs/2026-11-03-about-github-button-fix-v4.md
+  pending: V4 repack + boot/DSU visual/click test; no flash/reboot performed.
+- id: starlight-about-banner
+  path: fixes/starlight-about-banner
+  component: settings-about
+  status: tree-applied-pending-boot
+  version: v1.0
+  summary: >-
+    Restore the COS17 About-device banner card that the V4 about-github-link RRO
+    replaced with a single GitHub row. The banner keeps the stock
+    AboutDeviceOtaUpdatePreference on a private key so OtaUpdateController
+    cannot remove it when com.oplus.ota is debloated; string
+    about_phone_already_last_version becomes "developer: starlight ⭐" and a
+    baked accessibility helper opens https://github.com/starlightmii. Also
+    re-asserts the centred screen-hole prop and patches the vendor density
+    default 480 -> 440 for consistency.
+  overlay:
+    package: com.starlight.overlay.settingsabout
+    apk: system_ext/overlay/StarlightAboutOverlay.apk
+    sha256: 44cacff57b083840a85329506492ddac55003b0e54cc97c8138a070dee2224c2
+    bytes: 934662
+    signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+  helper:
+    package: com.starlight.aboutlink
+    apk: system_ext/priv-app/StarlightAboutLink/StarlightAboutLink.apk
+    sha256: 9177eace2935691b92ad9789f7c07e6e56763f9f0cd0563845f10c7692accfd3
+    version_code: 3
+    permissions: [WRITE_SECURE_SETTINGS, RECEIVE_BOOT_COMPLETED]
+  tree_patches:
+    - "system/my_product/build.prop: ro.oplus.display.screenhole.positon=507,40:573,123"
+    - "vendor/bin/init.qcom.early_boot.sh: 1080 branch vendor.display.lcd_density 480 -> 440"
+  target_apk:
+    path: system_ext/priv-app/Settings/Settings.apk
+    md5: ae1083f97f21bb31ece13aaf95f06c3a
+    edited: false
+  verification:
+    - "aapt2 link rc=0; zipalign -c -p 4 rc=0; apksigner verify rc=0"
+    - "device idmap2 -> 6 mappings incl. xml/device_info and string/about_phone_already_last_version"
+    - "stock vs overlay device_info keys 35 vs 35; only key_ota_update -> starlight_about_banner"
+    - "fake-tree apply: screenhole 679 -> 507; early_boot 1080 branch 480 -> 440, other 480 untouched"
+    - "tree apply 2026-11-04: V2_FINAL/system_ext overlay 44cacff5.. + helper/privapp XML; V3 stub mirror; V2 system_ext config entries; idmap2 rc=0"
+    - "density 2026-11-04: vendor/build.prop vendor.display.lcd_density=440; early_boot 1080 branch 480 -> 440"
+  log: logs/2026-11-04-about-screen-fixes.md
+  applied_log: logs/2026-11-04-v5-task5-about-density-applied.md
+  pending: >-
+    Trees applied 2026-11-04. Next: repack system.img, system_ext.img and
+    vendor.img, sideload, boot, then scripts/verify-on-device.sh. No reboot or
+    flash performed.
+- id: camera-cutout-mask
+  path: fixes/camera-cutout-mask
+  component: display-cutout
+  status: built-verified-tree-apply-pending
+  version: v1.0
+  summary: >-
+    Neutralise the donor `oplus` static RRO's opaque `oplus_rc_cutout` drawable
+    that paints a ~89 px black disc at (540,81) over sweet's 49 px hole at
+    (540,51.75). The 170x168 cutout PNG is replaced with a transparent one;
+    resources.arsc, manifest, IDs and the four 132 px corner drawables stay
+    byte-identical; re-signed with the Starlight Overlay key.
+  overlay:
+    package: oplus.frameworkres.overlay.display.product
+    apk: my_product/overlay/oplus_framework_res_overlay.display.product.25022.apk
+    also_at: product/overlay/oplus_framework_res_overlay.display.product.25022.apk
+    source_sha256: 9fe0d573e7d68d152e067fdfa677443086ae9d66753f30f90b22118b0af0f495
+    patched_sha256: d29444ff5b8d601f890f7bb0e6d05f6ba0532b284031b8861c3a38a4dacd040b
+    signer: "CN=Starlight Overlay, OU=Ports, O=Starlight, C=IN"
+    mode: "0644"
+    owner: "root:root"
+    selinux: u:object_r:vendor_overlay_file:s0
+  verification:
+    - "apksigner verify rc=0; zipalign -c -p 4 rc=0"
+    - "idmap2 0x0c0802e5 -> 0x7f010002 (drawable/oplus_rc_cutout)"
+    - "resources.arsc / AndroidManifest.xml / four corner PNGs byte-identical"
+    - "live android_frameworkres static RRO signed with the same key loads"
+  log: logs/2026-11-04-camera-ring-overlay-fix.md
+  pending: >-
+    V4 repack + boot visual check. Tree apply blocked this session: DSU owns
+    /data (dm-5), so /data/DNA/DNA_V3_MERGED and DNA_V2_FINAL are not mounted.
+  backup: /data/DNA/v2_work/camera-ring-fix-v4-backup-2026-11-04/
+- id: aod-cos17
+  path: fixes/aod-cos17
+  component: aod
+  status: runtime-applied-verified
+  version: v1.0
+  summary: >-
+    Enable the ColorOS 17 AOD home (Full-screen AOD / Partial screen /
+    Seamless) by writing the OPLUS secure feature gates that com.oplus.aod
+    reads at runtime. The port shipped with the gates at 0, so the newer
+    17.001.0024 APK still rendered the legacy AOD page. There is no AOD
+    fragment in Settings; the wallpapers AOD card and Settings search already
+    route to com.oplus.aod/.activity.AodHomeActivity.
+  root_cause: >-
+    CommonUtils.isSupportFullAod() reads secure
+    oplus_keyguard_panoramic_aod_support; isSupportInspirationAod() reads
+    oplus_keyguard_workshop_aod_support. Both were 0 on V8.
+  apply_script: fixes/aod-cos17/apply.sh
+  boot_scripts:
+    - fixes/aod-cos17/starlight-aod.sh
+    - fixes/aod-cos17/starlight-aod.rc
+  manifest: fixes/aod-cos17/manifest.yaml
+  readme: fixes/aod-cos17/README.md
+  state: agents/results/aod-cos17-settings-entry/STATE.md
+  source_script: sweet-rom-porting/scripts/fixed-aod-fix.sh
+  image_changes: none
+  verified: >-
+    26 keys read back after apply; AodHomeActivity shows Full-screen AOD /
+    Partial screen / Display settings / Seamless; screen-off reaches
+    mWakefulness=Dozing with the AOD clock on screen; SystemUI and AOD PIDs
+    survive with no new FATAL/ANR.
+  pending: >-
+    Bake starlight-aod.sh + starlight-aod.rc into vendor in the next build so
+    a userdata wipe re-applies the keys; not needed for the live V8 device.
+- id: cts-handle-hook
+  path: fixes/doubletap-lock/lsposed-doubletap-fix
+  component: systemui
+  status: runtime-verified
+  version: v1.2
+  summary: >-
+    Extend the existing SystemUI-scoped Starlight LSPosed module so a 450 ms
+    hold on the ColorOS gesture navigation handle starts Circle to Search with a
+    subtle haptic tick. The module hooks
+    GestureHomeHandleEventController.onLongClick() after the original method and
+    calls IContextualSearchManager.startContextualSearch(2,
+    ContextualSearchConfig.DEFAULT_CONFIG) via reflection, and lowers
+    NavigationGestureDetector.mLongPressThreshold from 800 ms to 450 ms. It also
+    retains the keyguard double-tap hook.
+  root_cause: >-
+    onLongClick() only dispatches to registered HomeHandleTouchEvent listeners;
+    SpeedChassistMainBusiness never registers because
+    SpeedChassistMainObserver.mIsChassistEnable is only set by onChange() and
+    AbstractObserver does not call onChange() at registration. The OCR business
+    is unavailable because com.coloros.colordirectservice is absent, so the
+    handle long-press was a no-op.
+  module_apk: fixes/doubletap-lock/lsposed-doubletap-fix/artifacts/Starlight-DoubleTap-CTS-v1.2.apk
+  module_sha256: 193defc84b985b942a1bb65dbdd9f8f62f6cbe1681ed8c8cf385f380565400af
+  manifest: fixes/doubletap-lock/lsposed-doubletap-fix/manifest.yaml
+  readme: fixes/doubletap-lock/lsposed-doubletap-fix/README.md
+  state: logs/2026-11-09-cts-handle-hook.md
+  screenshot: fixes/doubletap-lock/lsposed-doubletap-fix/artifacts/cts-handle-longpress-v1.2.png
+  image_changes: none
+  verified: >-
+    LSPosed log shows 'NavigationGestureDetector long-press threshold -> 450ms'
+    and 'handle long-press -> CTS started=true haptic=true'; a 600 ms handle
+    hold makes topResumedActivity
+    com.google.android.googlequicksearchbox/com.google.android.apps.lens.ContextualSearchEntrypoint;
+    a 300 ms hold or tap adds no trigger. dumpsys vibrator_manager shows an
+    18 ms SystemUI TOUCH effect for each accepted trigger.
+  pending: >-
+    Optional: fold the AssistRestore system_server CONTROL_CONTEXTUAL_SEARCH
+    bypass into the Starlight module so AssistRestore is not required.
+- id: starlight-integrity-kaorios
+  name: "Starlight Integrity (Kaorios) — Play Integrity fix"
+  status: removed-unhelpful
+  version: v1.1.2
+  date: "2026-11-14"
+  path: fixes/starlight-integrity-kaorios
+  path_state: deleted
+  kernel: reforge KSU-OEM 2.1
+  module_zip: null
+  recovery_zip: null
+  manifest: null
+  readme: null
+  state: logs/2026-11-14-kaorios-removed.md
+  image_changes: none (systemless KSU module — never baked into any image)
+  removed:
+    reason: >-
+      The module installed and passed its own self-test but did not improve
+      Play Integrity on this ROM; user removed it on 2026-11-14. All Kaorios
+      payloads were deleted from the phone and the PC fix folder was deleted.
+    device_removal: >-
+      KSU module starlight_kaorios_integrity disabled and deleted;
+      /data/adb/starlight_integrity overlay upper/work deleted; /system overlay
+      lazily unmounted and stock restored; com.kousei.kaorios and
+      com.kaorios.patcher uninstalled; package_cache, profiles, graphicsstats,
+      splash and /data/user leftovers deleted; 8 Kaorios files removed from
+      /sdcard/Download.
+    stock_verified: >-
+      /system/framework/framework.jar = c5687ac90b362607e47959f9b7fb0d893e0fe1dcb49c258fa76cbb07ccb19b37
+      /system/framework/services.jar  = f669c8373f10043d674cc3cd7391627de4d6d958fe5ebb8b5dd303ab46e64270
+      (patched builds were c21290b2… / f363c719…); no overlay on /system.
+    pc_backup: /home/starlight/tmp/kaorios-removed-2026-11-14.tar.gz
+  retained_knowledge: >-
+    Upstream Kaorios Patcher fails on ColorOS 17 / API 37. Its own log shows
+    class-lookup failures (MediaRouter2$PackageNameUserHandlePair,
+    SingleKeyGestureDetector$MessageObject), 6 skipped patches, a rollback of
+    remove_invoke_custom, and "Smali.assemble() trả false … tmpSize=0B" →
+    "Compile classes3 failed" → "Build failed". It is NOT a .registers anchor
+    problem (zero .registers hits in that log). ColourOS 17 framework
+    disassembles with .locals/.param, which its assembler cannot rebuild.
+    Do not retry the upstream patcher on this ROM; a register-agnostic host
+    patcher is required (ours worked, but the module still did not fix
+    integrity).
+
+# ---------------------------------------------------------------------------
+# V2 sources (2026-11-19) — task V2-01. See logs/2026-11-19-v2-sources.md
+v2_sources:
+  report: roms/coloros/logs/2026-11-19-v2-sources.md
+  verified_on: '2026-11-19'
+  device_at_capture: dd89fda1 / Lunaris AOSP / sweetin / SELinux enforcing
+  hashes:
+    - path: roms/coloros/base/one plus 15 global donar rom.zip
+      size: 8984200488
+      sha256: 2e9d528f6a7d0e77ce55ed60c15186d6671a686a59e3a6a3c52d240af50e5cce
+      role: donor ColorOS 17 global (OnePlus 15 CPH2747)
+    - path: /run/media/starlight/Data Storage/miui_SWEETGlobal_V14.0.9.0.TKFMIXM_b774d114f4_13.0.zip
+      size: 4078654566
+      sha256: 680a01a0de19e40dd92b171febfb26b106f56e5baf1626d827ec98faf0af607f
+      role: base firmware (vendor/firmware/dtbo)
+    - path: /home/starlight/Downloads/reforge_KSU-OEM-stable-10112026-1208.zip
+      size: 20107108
+      sha256: b0f83cb4dfe5554f43579c9f1dfb37c3abf41f0edc5540c7375a7d2e4932e968
+      role: kernel (KSU OEM stable)
+    - path: /run/media/starlight/Data Storage/StarlightPorts-backup/ColorOS-17-Starlight-V8.zip
+      size: 10878976
+      sha256: 5def22455790a4ffaf06b3860c64c67eda5d607c8c2aa8bbec7b72e195a87911
+      role: V8 reference — TRUNCATED (no EOCD, not usable as ZIP)
+    - path: /run/media/starlight/Data Storage/opencode-v8super/super.img
+      size: 9126805504
+      sha256: 79775c427460428b43c54733da6612dfbf79caa2036667c053dfd6d77a197124
+      role: V8 super reference
+    - path: /run/media/starlight/Data Storage/StarlightPorts-backup/verify/cust.img.zst
+      size: 475387947
+      sha256: 521afa304ef414d580ae51b94d7046bcf1da633b03adf10228f4d7523e8aa5b1
+      role: V8 custom partition reference
+  donor_metadata:
+    android_version: 17
+    ota_type: AB
+    version_name: CPH2747_17.0.1.201(EX01)
+    post_build: OnePlus/CPH2747/OP611FL1:17/CP2A.260605.016/B.R4T3.50a3663-29f0eba-29fce1c:user/release-keys
+    security_patch: '2026-11-01'
+    post_sdk_level: 37
+  donor_tree: /data/DNA/DNA_coloros_17_one_plus_15 (16 GB; all required dirs present)
+  donor_identity_conflict: odm/build.prop CPH2745_11_A.01 vs my_manifest CPH2747_17.0.1.201
+  baseline: roms/coloros/logs/v2-baseline/baseline-lunaris-aosp-20261119-234532 (30 files, read-only)
+  backup:
+    phone: /sdcard/sweet-backup-v2
+    pc: /run/media/starlight/Data Storage/StarlightPorts-backup/v2/sweet-backup-v2
+    contents: persist modemst1 modemst2 fsg fsc devinfo misc vbmeta vbmeta_system dtbo boot recovery cust
+    verified: sha256sum -c SHA256SUMS.txt -> all 13 OK
+
+# ---------------------------------------------------------------------------
+# V2-06 telephony bake (2026-11-20) — see logs/2026-11-20-v2-telephony.md
+v2_06_telephony:
+  report: roms/coloros/logs/2026-11-20-v2-telephony.md
+  tree: /data/DNA/DNA_V2_MERGED
+  status: baked-in-tree-no-images
+  ims_apk_sha256: c513584876c9e6a561ec9500b9e3139ac90f5c63fb8a67ed8e266834b5d2eba0
+  ims_datachannel_sha256: 73f9b2911095debf855683860d44686211ecbdc9a87332489ae168c5de98041c
+  messages: "google-fallback (native COS17 17.62.50 unavailable: XDA Bunny Shield 403, no local zip)"
+  dialer: system/my_stock/priv-app/InCallUI (GoogleDialer retained only in _removed/)
+  ril_patch:
+    source_image: /data/DNA/v2_work/fw/vendor.img
+    lib: vendor/lib64/libril-qc-hal-qmi.so
+    size: 35150600
+    offsets: ['0x111330c', '0x1113198']
+    before: 'a8 00 00 34'
+    after: '1f 20 03 d5'
+    sha256_before: 1b650bcb4faabf2a3091bae287af871de105d90a9e22eb087e8cf99d899df6c4
+    sha256_after: 71d2de1fe56a44a33ba9de51f709b38fc5505efb890f5a580dcf7ce4500ea34f
+    staged: _glue_vendor/vendor/lib64/libril-qc-hal-qmi.so
+  props:
+    file: system/my_product/build.prop
+    added: ['persist.vendor.radio.mt_sms_ack=', 'wifi_calling_mode=0 (documentation only)']
+  init_rc: system/system/etc/init/starlight-telephony.rc (Settings.Global wifi_calling_mode=0 post-boot; ro.adb.secure left unset)
+  glue_for_v2_09: [vendor/etc/vintf/compatibility_matrix.xml, vendor/etc/init/mi_ric.rc, vendor/etc/init/hw/init.qcom.rc, vendor/lib64/libril-qc-hal-qmi.so]
+  blockers: [native-Messages-unavailable, ro.adb.secure-readonly, live-call-sms-ussd-test-pending]
+  no_images_packed: true
+
+# ---------------------------------------------------------------------------
+# V2-07 feature bake (2026-11-20) — see logs/2026-11-20-v2-feature-bake.md
+v2_07_feature_bake:
+  report: roms/coloros/logs/2026-11-20-v2-feature-bake.md
+  tree: /data/DNA/DNA_V2_MERGED
+  status: baked-in-tree-no-images
+  identity:
+    files:
+      - system/my_manifest/build.prop
+      - system/my_product/build.prop
+      - system/my_stock/build.prop
+      - odm/build.prop
+      - system/system/build.prop
+      - system/system/system_dlkm/etc/build.prop
+      - system_ext/etc/build.prop
+      - product/etc/build.prop
+      - system/my_product/etc/extension/regulatory_info_config_product.xml
+      - system/my_region/etc/extension/com.oplus.app-features.xml
+      - system/my_stock/etc/extension/config_processor_com.android.settings.xml
+    display_id: CP2A.260605.016 Starlight 1.0
+    market_name: Redmi Note 10 Pro Max
+    model: M2101K6I
+    area: exp
+    removed_props: [persist.sys.oplus.region, persist.sys.timezone]
+    starlight_props: [ro.starlight.version=1.0, ro.starlight.build=Starlight 1.0]
+  dolby:
+    app: product/priv-app/LunarisDolby/LunarisDolby.apk
+    sha256: 2e719472e488ba4f6d970dc70782b7183704769db698e03f6fc3d2a62b8f2fdd
+    perms: product/etc/permissions/privapp-permissions-dolby.xml
+    hiddenapi: product/etc/sysconfig/hiddenapi-whitelist-dolby.xml
+    vendor_glue: _glue_vendor/vendor/ (14 files, V8 SHA256SUMS verified)
+    v2_09: verify vendor/etc/audio_effects.xml DAP UUID 9d4921da-8225-4f29-aefa-39537a04bcaa
+  kaorios:
+    toolbox: system/system/priv-app/KaoriosToolbox/KaoriosToolbox.apk
+    perms: system/system/etc/permissions/com.kousei.kaorios.xml
+    bin: [system/system/bin/kaorihelper, system/system/bin/kaorios-toolbox, system/system/bin/starlight-kaorios.sh]
+    init: system/system/etc/init/starlight-kaorios.rc
+    libs: [system/system/lib/libkaoripif.so, system/system/lib/libkaoripif_diagnostic.so, system/system/lib64/libkaoripif.so, system/system/lib64/libkaoripif_diagnostic.so]
+    blocked_jars: [_glue_system/kaorios/framework/framework.jar, _glue_system/kaorios/framework/services.jar]
+    blocked_reason: module jars are a different build than donor; risk of system_server bootloop
+  cts:
+    overlay: system/my_product/overlay/StarlightCtsFrameworkOverlay.apk
+    sha256: b368b836cb1527f14c7b251586c056fa6d8a2e73b97e1917da32255267481c40
+    role_script: system/system/bin/starlight-cts.sh
+    init: system/system/etc/init/starlight-cts.rc
+    cn_version_false: system/my_region/etc/extension/com.oplus.app-features.xml
+  torch:
+    status: staged
+    files: [_glue_system/torch-native/SystemUI.apk, _glue_system/torch-native/classes2.dex, _glue_system/torch-native/FlashlightControllerImpl.smali, _glue_system/torch-native/torch.rc, _glue_system/torch-native/torch.cil]
+    v2_09: compare versionCode/signature/resources/9 dex before replacing donor SystemUI
+  about_banner:
+    status: staged
+    files: [_glue_system/about_banner/StarlightAboutLink.apk, _glue_system/about_banner/starlight_default.mp4]
+    v2_09: repack Settings (platform-signed) or runtime overlay
+  aod:
+    script: system/system/bin/starlight-aod.sh
+    init: system/system/etc/init/starlight-aod.rc
+    vendor_duplicate: removed (system location only; avoids duplicate service starlight-aod)
+  installerx:
+    apk: system/my_product/priv-app/InstallerX/InstallerX.apk
+    sha256: fe7ac4737885a0426042222e27ed0a637e481e72c742ebe09142fd51448ae85b
+    perms: system/system/etc/permissions/privapp-permissions-com.rosan.installer.x.revived.xml
+    hiddenapi: system/system/etc/sysconfig/installerx-hiddenapi-allowlist.xml
+  via:
+    apk: system/my_product/del-app/Via/Via.apk
+    sha256: 7fa027c266f0d956e490a9da9c6fba630d988e9f7fbcbd8d189fbba6b57c4f41
+  perf_theme:
+    kept_files: 284 (Keyguard clocks, Wallpapers, WallpaperChooser, decouping_wallpaper)
+    added_props: none
+    existing: [persist.sys.oplus.anim_level=1, ComposeUni]
+  verification:
+    selinux: Enforcing
+    config_coverage: 26/26 fs_config + 26/26 file_contexts
+    images_packed: false
+    modules_shipped: false
+  carry_over: [apply-vendor-glue, decide-torch-systemui, repack-settings-banner, retry-kaorios-jars-only-with-matching-build, test-init-scripts-under-enforcing]
+

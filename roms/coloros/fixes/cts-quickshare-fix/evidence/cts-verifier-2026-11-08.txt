@@ -1,0 +1,11 @@
+== verify-cts: serial dd89fda1 ==
+[PASS] BuildHostTests#testIsSecureUserBuild                 type=user debuggable=0 secure=1
+[PASS] release:ro.adb.secure                                1
+[PASS] BuildTest#testBuildFields/Build.SKU                  pro
+[PASS] BuildTest#testBuildFields/Build.ODM_SKU              pro
+[PASS] BuildVersionTest#testBuildFingerprint                Redmi/sweetin/sweetin:17/CP2A.260605.016/Starlight-test:user/release-keys
+[PASS] BuildVersionTest#testIncremental+type                incremental=B.30d6865-a9327b-aae421 type=user tags=release-keys
+[FAIL] SELinuxHostTest#testGlobalEnforcing                  getenforce=Permissive enforce=0 (permissive is a deliberate opt-out)
+[PASS] MetadataEncryptionTest                               ro.crypto.metadata.enabled=true (fstab.default: metadata_encryption=aes-256-xts)
+
+== 7 pass, 1 fail, 0 skip ==

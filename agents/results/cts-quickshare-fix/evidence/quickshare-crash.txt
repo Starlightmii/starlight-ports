@@ -1,0 +1,20 @@
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: [OPLUS]FATAL EXCEPTION: main
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: Process: com.google.android.gms.ui, PID: 14364
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: bgqf: 17: API: Nearby.SHARING_API is not available on this device. Connection failed with: ConnectionResult{statusCode=CANCELED, resolution=null, message=null, clientMethodKey=null}
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: 	at bgrv.c(:com.google.android.gms@261136035@26.11.36 (260400-892401869):3)
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: 	at bgun.q(:com.google.android.gms@261136035@26.11.36 (260400-892401869):48)
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: 	at bgun.d(:com.google.android.gms@261136035@26.11.36 (260400-892401869):10)
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: 	at bgun.g(:com.google.android.gms@261136035@26.11.36 (260400-892401869):191)
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: 	at bgun.onConnectionFailed(:com.google.android.gms@261136035@26.11.36 (260400-892401869):2)
+11-08 21:14:06.238 14364 14364 E OplusExceptionHelper: 	at bhpj.hN(:com.google.android.gms@261136035@26.11.36 (260400-892401869):3)
+--
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: [OPLUS]FATAL EXCEPTION: main
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: Process: com.google.android.gms.ui, PID: 15234
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: bgqf: 17: API: Nearby.SHARING_API is not available on this device. Connection failed with: ConnectionResult{statusCode=CANCELED, resolution=null, message=null, clientMethodKey=null}
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: 	at bgrv.c(:com.google.android.gms@261136035@26.11.36 (260400-892401869):3)
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: 	at bgun.q(:com.google.android.gms@261136035@26.11.36 (260400-892401869):48)
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: 	at bgun.d(:com.google.android.gms@261136035@26.11.36 (260400-892401869):10)
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: 	at bgun.g(:com.google.android.gms@261136035@26.11.36 (260400-892401869):191)
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: 	at bgun.onConnectionFailed(:com.google.android.gms@261136035@26.11.36 (260400-892401869):2)
+11-08 21:14:35.277 15234 15234 E OplusExceptionHelper: 	at bhpj.hN(:com.google.android.gms@261136035@26.11.36 (260400-892401869):3)
+--

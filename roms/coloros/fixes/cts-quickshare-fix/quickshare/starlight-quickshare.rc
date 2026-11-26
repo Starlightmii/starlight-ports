@@ -1,0 +1,12 @@
+# Starlight - Quick Share chooser entry (opt-in; see starlight-quickshare.sh)
+# The script itself exits unless /data/system/starlight-quickshare.enable
+# exists, so the service is harmless on builds where GMS blocks the API.
+service starlight-quickshare /system/bin/sh /vendor/bin/starlight-quickshare.sh
+    user root
+    group root system
+    seclabel u:r:init:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start starlight-quickshare

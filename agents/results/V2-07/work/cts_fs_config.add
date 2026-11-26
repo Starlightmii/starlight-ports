@@ -1,0 +1,3 @@
+system/my_product/overlay/StarlightCtsFrameworkOverlay.apk 0 0 0644
+system/system/bin/starlight-cts.sh 0 0 0755
+system/system/etc/init/starlight-cts.rc 0 0 0644

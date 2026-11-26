@@ -1,0 +1,101 @@
+fix_id: installerx-revived
+name: "InstallerX Revived — replace the ColorOS package installer"
+rom: coloros
+component: package-installer
+severity: feature
+status: applied-to-v2-tree
+registration_status: applied
+version: 26.10.35d7c7a
+date: "2026-11-02"
+updated: "2026-11-02"   # upgraded 26.09 (vc1553) -> 26.10.35d7c7a (vc1574)
+
+purpose: >-
+  Replace the stock ColorOS installer (com.android.packageinstaller /
+  OppoPackageInstaller) with InstallerX-Revived as the v2 port's system
+  package installer. Applied directly to the device work tree
+  /data/DNA/DNA_V2_FINAL. Not rebooted, not flashed.
+
+why_not_renamed_to_stock_package: >-
+  AOSP getRequiredInstallerLPr() requires exactly one MATCH_SYSTEM_ONLY
+  resolver for ACTION_INSTALL_PACKAGE and that it be privileged; it does not
+  compare the package name (verified in AOSP main source and in this ROM's
+  services.jar classes3.dex). There is no SYSTEM_INSTALLER role on this ROM
+  (dumpsys role: 45 roles, none installer). Keeping the upstream package name
+  avoids an apktool rebuild + re-sign of the upstream APK.
+
+app:
+  package: com.rosan.installer.x.revived
+  versionName: "26.10.35d7c7a"
+  versionCode: 1574
+  minSdk: 26
+  targetSdk: 37
+  standalone: true          # no Xposed module, no xposed_init, no xposed meta-data
+  signer: "CN=Carl Yu (v2+v3, 1 signer)"
+  sha256: 457f83137989a6791f357469936bc80116a18895c2e1c8e5b2ba505bb5482516
+  source: local build /home/starlight/Downloads/InstallerX-Revived-online-26.10.35d7c7a.apk
+  previous: 26.09 vc1553 sha fe7ac4737885a0426042222e27ed0a637e481e72c742ebe09142fd51448ae85b (backed up to /data/DNA/v2_work/installerx-backup-2026-11-02/InstallerX-26.09-vc1553.apk)
+
+installs:
+  - path: system/system/priv-app/InstallerX/InstallerX.apk
+    mode: "0644"
+    uid_gid: "0:0"
+    selinux: "u:object_r:system_file:s0"
+  - path: system/system/etc/permissions/privapp-permissions-com.rosan.installer.x.revived.xml
+    mode: "0644"
+    uid_gid: "0:0"
+    selinux: "u:object_r:system_file:s0"
+    src: files/privapp-permissions-com.rosan.installer.x.revived.xml
+  - path: system/system/etc/sysconfig/installerx-hiddenapi-allowlist.xml
+    mode: "0644"
+    uid_gid: "0:0"
+    selinux: "u:object_r:system_file:s0"
+    src: files/installerx-hiddenapi-allowlist.xml
+
+removed:
+  - path: system_ext/priv-app/OppoPackageInstaller/
+    package: com.android.packageinstaller
+    backup: /data/DNA/v2_work/installerx-backup-2026-11-02/OppoPackageInstaller/
+    backup_sha256: aeb253b93289bc3d10c46747b31358e58ea2325feb8a2e6143545f5e3b62b068
+    reason: must not be a second ACTION_INSTALL_PACKAGE handler (boot-time uniqueness check)
+
+config_changes:
+  - file: config/system_fs_config
+    action: append
+    entries:
+      - "system/system/priv-app/InstallerX 0 0 0755"
+      - "system/system/priv-app/InstallerX/InstallerX.apk 0 0 0644"
+      - "system/system/etc/permissions/privapp-permissions-com.rosan.installer.x.revived.xml 0 0 0644"
+      - "system/system/etc/sysconfig/installerx-hiddenapi-allowlist.xml 0 0 0644"
+  - file: config/system_file_contexts
+    action: append
+    entries:
+      - "/system/system/priv-app/InstallerX u:object_r:system_file:s0"
+      - "/system/system/priv-app/InstallerX/InstallerX.apk u:object_r:system_file:s0"
+      - "/system/system/etc/permissions/privapp-permissions-com.rosan.installer.x.revived.xml u:object_r:system_file:s0"
+      - "/system/system/etc/sysconfig/installerx-hiddenapi-allowlist.xml u:object_r:system_file:s0"
+  - file: config/system_ext_fs_config
+    action: prune
+    match: OppoPackageInstaller
+    removed_lines: 5
+  - file: config/system_ext_file_contexts
+    action: prune
+    match: OppoPackageInstaller
+    removed_lines: 5
+
+permissions:
+  privileged_flag_required:
+    - android.permission.INSTALL_PACKAGES
+    - android.permission.DELETE_PACKAGES
+    - android.permission.MANAGE_USERS
+    - android.permission.UPDATE_APP_OPS_STATS
+  allowlist: files/privapp-permissions-com.rosan.installer.x.revived.xml
+  hidden_api: files/installerx-hiddenapi-allowlist.xml
+
+verification:
+  - "pm query-activities -a android.intent.action.INSTALL_PACKAGE -c android.intent.category.DEFAULT -t application/vnd.android.package-archive -d content://com.example/foo.apk -> InstallerX matches (2 with stock, 1 after removal)"
+  - "sha256 of tree APK == upstream sha256"
+  - "ls -laZ: 0644 root:root system_file:s0 on all three files"
+  - "config_sync: 4508 tree entries, 0 missing in system_fs_config / system_file_contexts; 0 stale OppoPackageInstaller entries"
+  - "du -sk /data/DNA/DNA_V2_FINAL = 10334379 KiB"
+
+rollback: revert.sh

@@ -1,0 +1,48 @@
+fix_id: pi-global-spoof
+name: "Starlight PI Global Spoof — optional certified fingerprint"
+rom: coloros
+component: kernel-module
+severity: experimental
+status: built-not-recommended
+registration_status: documented
+version: "v1.0"
+date: "2026-11-14"
+target_device: sweetin
+purpose: >-
+  Makes the whole system report a Play-certified identity (Google Pixel 6a /
+  bluejay) instead of only the processes a zygisk module can reach. It exists
+  because on this port the main com.google.android.gms process - the one that
+  performs the Play Integrity attestation - receives NO zygisk library at all
+  (Zygisk Next only injects into com.android.vending and
+  com.google.android.gms.unstable), so neither Play Integrity Fix nor Oh My
+  Keymint can spoof the identity inside it.
+
+artifact:
+  zip: roms/coloros/fixes/pi-global-spoof/Starlight-PI-Global-Spoof-v1.0.zip
+  sha256: f5530824964592941027eae77ddb28eaac31f457f250f9913df2ef1c006995f7
+
+single_source_of_truth: >-
+  The identity is read from Oh My Keymint's PIF profile
+  (/data/misc/keystore/omk/data/pif_fingerprint.json) so the global
+  properties and the attestation identity can never diverge. A mismatch
+  between the two is itself a reason for Google to reject the device.
+
+why_not_recommended: >-
+  Spoofing the build identity globally changes what the PLAY STORE sees.
+  The Play Store loses its device registration for the real model and stops
+  licensing apps, and then appRecognitionVerdict, appLicensingVerdict,
+  playProtectVerdict and deviceRecognitionVerdict ALL read UNEVALUATED - a
+  worse state than not spoofing at all. Keep this module disabled unless the
+  Play Store is in a state where a re-login is acceptable.
+
+verification: >-
+  Live on sweetin 2026-11-14: the profile was applied and read back
+  (google/bluejay_beta/bluejay:CANARY/ZP11.260918.007/16484274:user/release-keys),
+  and every verdict then read UNEVALUATED while the Play Store was unlicensed.
+  Reverting the identity and re-licensing the store is what restored the
+  baseline.
+
+files:
+  - roms/coloros/fixes/pi-global-spoof/Starlight-PI-Global-Spoof-v1.0.zip
+  - roms/coloros/fixes/pi-global-spoof/files/
+  - roms/coloros/fixes/pi-global-spoof/README.md

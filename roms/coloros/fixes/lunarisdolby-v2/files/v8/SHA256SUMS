@@ -1,0 +1,14 @@
+2e719472e488ba4f6d970dc70782b7183704769db698e03f6fc3d2a62b8f2fdd  ./product/priv-app/LunarisDolby/LunarisDolby.apk
+4665ec9446e748b9c5beed60112adde5c49817c40766e24dde97827834d5f284  ./product/etc/permissions/privapp-permissions-dolby.xml
+f30b0d1a9c94abf24cd61edeeb18a3dab65cf4b46336dcbe1074dc0028e6bdf9  ./product/etc/sysconfig/hiddenapi-whitelist-dolby.xml
+794964eedb9239fbf6670a49eb9893e97be5c057d296f67d6aad9dfacffd80e0  ./vendor/etc/dolby/dax-default.xml
+58f6fd4c3559b0a64d1228ddeaf0d0ef938a0f04dfe5c05aff26a41d6a5d9f4a  ./vendor/etc/init/dms-hal-2-0.rc
+b81593930e4d754b3ae86297acdffc71ce530df6cba695f1c16699d0bfd6e654  ./vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
+9f83f02d98e92b4818e0cf5f223e9a8fd83c576756d5ac6fdc4e6badf0ec7892  ./vendor/etc/vintf/manifest/manifest_vendor.dolby.hardware.dms.xml
+a9f06021f402c68080e5b83e9af30ee38629f776d59f4d6ba417e28b75f71a65  ./vendor/etc/media_codecs_dolby_audio.xml
+dae7e3ac78908d65182394f8e4fe91d050fa9abddd43e5955ebbf7464d861784  ./vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
+a46e21f61f77e8e203081c2361dc064523df8dd4df4adf41bdc0e50381cb6db0  ./vendor/lib/libstagefrightdolby.so
+da84b633da3bd3bea829cf13059b266e1b7da7e32b0309caada0d309471b70a2  ./vendor/lib/vendor.dolby.hardware.dms@2.0.so
+95f20464ab5a546afe26142938c4acbe89babb66a29b86e685401ebbcc2cfc78  ./vendor/lib64/libstagefrightdolby.so
+2b354f5590d5cc1883fecbe80427eea0ef2791089f52d24ebc44eeb641213173  ./vendor/lib64/vendor.dolby.hardware.dms@2.0.so
+61faeb0d2ffed667b0d20c0357807727a289ed1228c81455b67265bcee1886a1  ./vendor/lib64/vendor.dolby.hardware.dms@2.0-impl.so

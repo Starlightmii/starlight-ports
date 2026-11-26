@@ -1,0 +1,2 @@
+ls: /proc/last_kmsg: No such file or directory
+head: /proc/last_kmsg: No such file or directory

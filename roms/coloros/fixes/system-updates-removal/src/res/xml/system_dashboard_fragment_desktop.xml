@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@com.android.settings:string/header_category_system" android:key="system_dashboard_screen"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+    <PreferenceCategory android:title="@com.android.settings:string/update_device_category_title" android:key="software_update_category" settings:isPreferenceVisible="false" settings:searchable="false" android:order="-400">
+        <Preference android:title="@com.android.settings:string/additional_system_update_settings_list_item_title" android:key="additional_system_update_settings" settings:isPreferenceVisible="false" settings:searchable="false" settings:controller="com.android.settings.system.AdditionalSystemUpdatePreferenceController">
+            <intent android:targetPackage="@com.android.settings:string/additional_system_update" android:action="android.intent.action.MAIN" android:targetClass="@com.android.settings:string/additional_system_update_menu" />
+        </Preference>
+        <Preference android:icon="@com.android.settings:drawable/ic_system_update" android:title="@com.android.settings:string/system_update_settings_list_item_title" android:key="system_update_settings" settings:isPreferenceVisible="false" settings:searchable="false" android:summary="@com.android.settings:string/summary_placeholder" settings:controller="com.android.settings.system.SystemUpdatePreferenceController" settings:keywords="@com.android.settings:string/keywords_system_update_settings">
+            <intent android:action="android.settings.SYSTEM_UPDATE_SETTINGS" />
+        </Preference>
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@com.android.settings:string/language_settings" android:key="languages_input_category" android:order="-390">
+        <Preference android:icon="@com.android.settings:drawable/ic_settings_languages" android:title="@com.android.settings:string/language_and_region_settings" android:key="language_and_region_settings" android:summary="@com.android.settings:string/languages_setting_summary" android:fragment="com.android.settings.language.LanguageAndRegionSettings" settings:controller="com.android.settings.language.LanguageAndRegionPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@com.android.settings:string/interaction_category_title" android:key="interaction_category" android:order="-380">
+        <Preference android:icon="@com.android.settings:drawable/ic_default_controller" android:title="@com.android.settings:string/game_controller_settings_title" android:key="game_controller_settings" android:fragment="com.android.settings.input.gamecontroller.GameControllerListFragment" settings:controller="com.android.settings.input.gamecontroller.GameControllerSettingsController" />
+        <SwitchPreferenceCompat android:icon="@com.android.settings:drawable/ic_gesture_24px" android:title="@com.android.settings:string/search_gesture_feature_title" android:key="search_gesture_press_hold" android:summary="@com.android.settings:string/search_gesture_feature_summary" settings:controller="com.android.settings.gestures.NavigationSettingsContextualSearchController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@com.android.settings:string/automation_intelligence_category_title" android:key="automation_intelligence_category" android:order="-370" settings:controller="com.android.settings.widget.SystemCategoryController" />
+    <PreferenceCategory android:title="@com.android.settings:string/system_management_category_title" android:key="system_management_category" android:order="-360">
+        <Preference android:icon="@com.android.settings:drawable/ic_settings_date_time" android:title="@com.android.settings:string/date_and_time" android:key="date_time_settings" android:fragment="com.android.settings.datetime.DateTimeSettings" settings:controller="com.android.settings.datetime.DateTimePreferenceController" />
+        <Preference android:icon="@com.android.settings:drawable/ic_settings_multiuser" android:title="@com.android.settings:string/user_settings_title" android:key="system_multiuser" android:fragment="com.android.settings.users.UserSettings" settings:controller="com.android.settings.users.MultiUserPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@com.android.settings:string/advanced_apps" android:key="advanced_category" android:order="-350" settings:controller="com.android.settings.widget.SystemAdvancedCategoryController">
+        <com.android.settings.spa.preference.ComposePreference android:key="developer_options" settings:controller="com.android.settings.system.DeveloperOptionsController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@com.android.settings:string/manage_data_category_title" android:key="manage_data_category" android:order="-340">
+        <Preference android:icon="@com.android.settings:drawable/ic_device_diagnostics" android:title="@com.android.settings:string/device_diagnostics_title" android:key="device_diagnostics" settings:controller="com.android.settings.system.DeviceDiagnosticsPreferenceController" />
+        <Preference android:icon="@com.android.settings:drawable/ic_restore" android:title="@com.android.settings:string/reset_dashboard_title" android:key="reset_dashboard" android:fragment="com.android.settings.system.ResetDashboardFragment" settings:controller="com.android.settings.system.ResetPreferenceController" />
+    </PreferenceCategory>
+</PreferenceScreen>

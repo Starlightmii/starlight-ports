@@ -1,0 +1,30 @@
+/odm/etc/vintf:
+total 4
+-rw-r--r-- 1 root root 612 2009-01-01 05:30 manifest.xml
+
+/product/etc/vintf:
+total 4
+-rw-r--r-- 1 root root 3121 2009-01-01 05:30 compatibility_matrix.lineage.xml
+
+/system/etc/vintf:
+total 816
+-rw-r--r-- 1 root root  98760 2009-01-01 05:30 compatibility_matrix.202404.xml
+-rw-r--r-- 1 root root  60855 2009-01-01 05:30 compatibility_matrix.202504.xml
+-rw-r--r-- 1 root root  92625 2009-01-01 05:30 compatibility_matrix.5.xml
+-rw-r--r-- 1 root root 168310 2009-01-01 05:30 compatibility_matrix.6.xml
+-rw-r--r-- 1 root root 223512 2009-01-01 05:30 compatibility_matrix.7.xml
+-rw-r--r-- 1 root root 100159 2009-01-01 05:30 compatibility_matrix.8.xml
+-rw-r--r-- 1 root root  66144 2009-01-01 05:30 compatibility_matrix.device.xml
+drwxr-xr-x 2 root root   4096 2009-01-01 05:30 manifest
+-rw-r--r-- 1 root root   1803 2009-01-01 05:30 manifest.xml
+
+/system_ext/etc/vintf:
+total 8
+drwxr-xr-x 2 root root 4096 2009-01-01 05:30 manifest
+-rw-r--r-- 1 root root  560 2009-01-01 05:30 manifest.xml
+
+/vendor/etc/vintf:
+total 20
+-rw-r--r-- 1 root root  1895 2009-01-01 05:30 compatibility_matrix.xml
+drwxr-xr-x 2 root shell 4096 2009-01-01 05:30 manifest
+-rw-r--r-- 1 root root  9175 2009-01-01 05:30 manifest.xml

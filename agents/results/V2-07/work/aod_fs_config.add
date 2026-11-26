@@ -1,0 +1,2 @@
+system/system/bin/starlight-aod.sh 0 0 0755
+system/system/etc/init/starlight-aod.rc 0 0 0644

@@ -1,0 +1,158 @@
+fix_id: lunarisdolby-v2
+name: "LunarisDolby v2.0 — Dolby Atmos UI/controller for the vendor DAP effect"
+rom: coloros
+component: audio-dolby
+severity: feature
+status: applied-to-v2-tree
+registration_status: applied
+v4_required: >-
+  LIVE-VERIFIED 2026-11-03 on V3 DSU: the app requires the vendor DMS HAL to be
+  already running at boot, else DolbyEffectService crash-loops (AudioEffect set/get
+  parameter error). On V3 the HAL was NOT auto-started: manually running
+  /vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service registered IDms, then the app
+  worked end-to-end (toggle ON/OFF clean, DAP_offload engaged with 6 clients).
+  V4 MUST bake: register `dms-hal-2-0` in vendor rc (with a first_run boot guard like
+  the torch daemon) + file_contexts entry for the HAL binary, so `init.svc.dms-hal-2-0`
+  = running at boot. Then re-run this test after a boot.
+version: "v2.0.0 (versionCode 33)"
+date: "2026-11-02"
+updated: "2026-11-02"
+
+purpose: >-
+  Bake the authoritative LunarisDolby [Port v2.0] Magisk module payload into the
+  v2 device tree /data/DNA/DNA_V2_FINAL: priv-app APK, privapp-permissions,
+  hiddenapi whitelist, and the Dolby dax-default.xml consumed by the vendor DMS
+  HAL. The loose My Collected data/LunarisDolby.apk was ignored (old). Not
+  rebooted, not flashed.
+
+source:
+  zip: "My Collected data/LunarisDolby [Port v2.0].zip"
+  sha256: 941a611e6f9f6b761c864ea933a074db7f4abaedca8b343c5af4ae648128b9bd
+  zip_test: "unzip -t OK, 18 entries"
+  extracted:
+    - path: system/product/priv-app/LunarisDolby/LunarisDolby.apk
+      bytes: 47835220
+      sha256: 25efb4f8ed504421b4ffbb8d88245d2748d0fe03d9f404f2faaee4d2ba1663fd
+    - path: system/product/etc/permissions/privapp-permissions-dolby.xml
+      bytes: 217
+      sha256: 4665ec9446e748b9c5beed60112adde5c49817c40766e24dde97827834d5f284
+    - path: system/product/etc/sysconfig/hiddenapi-whitelist-dolby.xml
+      bytes: 120
+      sha256: f30b0d1a9c94abf24cd61edeeb18a3dab65cf4b46336dcbe1074dc0028e6bdf9
+    - path: system/vendor/etc/dolby/dax-default.xml
+      bytes: 90261
+      sha256: 794964eedb9239fbf6670a49eb9893e97be5c057d296f67d6aad9dfacffd80e0
+
+app:
+  package: org.lunaris.dolby
+  versionName: "v2.0.0"
+  versionCode: 33
+  minSdk: 33
+  targetSdk: 37
+  compileSdk: 37
+  services:
+    - org.lunaris.dolby.service.DolbyEffectService
+    - org.lunaris.dolby.service.AppProfileMonitorService
+    - org.lunaris.dolby.service.DolbyNotificationListener
+    - org.lunaris.dolby.tile.DolbyTileService
+  note: >-
+    No com.dolby/daxservice package. The app binds the vendor DAP effect
+    UUID 9d4921da-8225-4f29-aefa-39537a04bcaa (vendor/etc/audio_effects.xml
+    -> libhwdap.so -> vendor.dolby.hardware.dms@2.0-service ->
+    libdlbdsservice.so -> /vendor/etc/dolby/dax-default.xml).
+  branding:
+    - "dolby_title: Dolby Atmos -> LunarisDolby · Starlight"
+    - "dolby_notification_listener_label: Dolby Atmos Service -> LunarisDolby · Starlight Service"
+    - "resources only; classes.dex/classes2.dex/classes3.dex sha256 unchanged; public.xml IDs unchanged"
+  signer: "CN=Starlight Overlay (overlay.jks, v3, 1 signer)"
+  signed_sha256: 2e719472e488ba4f6d970dc70782b7183704769db698e03f6fc3d2a62b8f2fdd
+  signed_bytes: 37189305
+
+installs:
+  - path: product/priv-app/LunarisDolby/LunarisDolby.apk
+    mode: "0644"
+    uid_gid: "0:0"
+    selinux: "u:object_r:system_file:s0"
+  - path: product/etc/permissions/privapp-permissions-dolby.xml
+    mode: "0644"
+    uid_gid: "0:0"
+    selinux: "u:object_r:system_file:s0"
+  - path: product/etc/sysconfig/hiddenapi-whitelist-dolby.xml
+    mode: "0644"
+    uid_gid: "0:0"
+    selinux: "u:object_r:system_file:s0"
+  - path: vendor/etc/dolby/dax-default.xml
+    mode: "0644"
+    uid_gid: "0:0"
+    selinux: "u:object_r:vendor_configs_file:s0"
+    note: "replaces pre-existing 85045 B format-3.3 file; backup kept"
+    backup: /data/DNA/v2_work/lunarisdolby-backup-2026-11-02/vendor/etc/dolby/dax-default.xml
+    backup_sha256: 75422049664469ed8eaccb887edc04b11df185c1f8f18d092006a6ee9b3ffcf0
+
+directories:
+  - path: product/priv-app/LunarisDolby
+    mode: "0755"
+    selinux: "u:object_r:system_file:s0"
+  - path: vendor/etc/dolby
+    mode: "0755"
+    selinux: "u:object_r:vendor_configs_file:s0"
+
+permissions:
+  privileged_flag_required:
+    - android.permission.PACKAGE_USAGE_STATS   # signature|privileged|development|appop|retailDemo
+  allowlist: product/etc/permissions/privapp-permissions-dolby.xml
+  hidden_api: product/etc/sysconfig/hiddenapi-whitelist-dolby.xml
+  other_declared: >-
+    ACCESS_NETWORK_STATE, INTERNET, MODIFY_AUDIO_SETTINGS, QUERY_ALL_PACKAGES,
+    RECEIVE_BOOT_COMPLETED, VIBRATE are normal; BIND_NOTIFICATION_LISTENER_SERVICE
+    is signature-only and is a service binding permission, not app-granted.
+
+config_changes:
+  - file: config/product_fs_config
+    action: append
+    entries:
+      - "product/priv-app/LunarisDolby 0 0 0755"
+      - "product/priv-app/LunarisDolby/LunarisDolby.apk 0 0 0644"
+      - "product/etc/permissions/privapp-permissions-dolby.xml 0 0 0644"
+      - "product/etc/sysconfig/hiddenapi-whitelist-dolby.xml 0 0 0644"
+  - file: config/product_file_contexts
+    action: append
+    entries:
+      - "/product/priv-app/LunarisDolby u:object_r:system_file:s0"
+      - "/product/priv-app/LunarisDolby/LunarisDolby.apk u:object_r:system_file:s0"
+      - "/product/etc/permissions/privapp-permissions-dolby.xml u:object_r:system_file:s0"
+      - "/product/etc/sysconfig/hiddenapi-whitelist-dolby.xml u:object_r:system_file:s0"
+  - file: config/vendor_fs_config
+    action: pre-existing
+    entries: ["vendor/etc/dolby 0 0 0755", "vendor/etc/dolby/dax-default.xml 0 0 0644"]
+  - file: config/vendor_file_contexts
+    action: pre-existing
+    entries:
+      - "/vendor/etc/dolby u:object_r:vendor_configs_file:s0"
+      - "/vendor/etc/dolby/dax-default.xml u:object_r:vendor_configs_file:s0"
+
+verification:
+  - "unzip -t: no errors; all 4 extracted files hashed"
+  - "apktool: org.lunaris.dolby v2.0.0 vc33 minSdk33 targetSdk37"
+  - "dumpsys package: only PACKAGE_USAGE_STATS is signature|privileged; allowlisted"
+  - "audio_effects.xml:106 dap uuid 9d4921da == APK UUID; libdlbdsservice expects /vendor/etc/dolby/dax-default.xml"
+  - "ls -laZ: modes/owners/labels as listed above; device sha256 == source/signed sha256"
+  - "config coverage: 6/6 new paths have exactly 1 fs_config + 1 file_contexts entry; 0 duplicates"
+  - "du -sk /data/DNA/DNA_V2_FINAL = 10370751 KiB; uptime 117696 s, no reboot"
+
+rollback: revert.sh
+
+v4_dms_selinux_fix:
+  path: "dms-selinux-fix/"
+  status: blocked-tree-apply
+  date: "2026-11-04"
+  log: "roms/coloros/logs/2026-11-04-dolby-dms-selinux-fix.md"
+  summary: >-
+    init could not derive dms-hal-2-0's context because the binary's xattr type
+    hal_dms_default_exec is undefined in the loaded policy. Fix pins
+    seclabel u:r:hal_audio_default:s0, relabels the binary to
+    hal_audio_default_exec in config/vendor_file_contexts + vendor_file_contexts,
+    and maps IDms to hal_audio_hwservice. No policy recompile. The tree is
+    readable read-only via a dm-linear mapping of sda34, but three writable
+    mounts on the live DSU preceded reboot,dynsystem; apply on the main OS or a
+    host extract.
