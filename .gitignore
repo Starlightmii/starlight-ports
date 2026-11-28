@@ -46,3 +46,6 @@ agents/locks/*
 .DS_Store
 Thumbs.db
 opencode.json.backup-*
+# Oversized release binaries (kept local, not pushed)
+release/Starlight-ColorUI-Unified-v1.0.zip
+release/Starlight-ColorUI-Unified-v2.0.zip
