@@ -181,3 +181,7 @@ Two corrections to earlier claims, evidenced on device:
 - the live build has **no `precompiled_sepolicy`** and **no VNDK 30 APEX** — `system_ext/apex`
   ships only `com.android.vndk.v34.apex` while the vendor is re-stamped to `202604`;
 - `ro.vndk.version` is empty and `ro.boot.vbmeta.digest` is empty on this install.
+
+### Settings apps (added separately)
+`Settings.apk` (279MB, LFS), `SettingsIntelligence.apk`, `SettingsProvider.apk`,
+`WirelessSettings.apk` — the ColorOS Settings UI + search + provider + wireless settings.

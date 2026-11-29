@@ -249,3 +249,8 @@ vendor_boot:
     hal_binaries: vendor-boot/vendor/hal-bin/        # all 32 vendor HAL service binaries
     audio: vendor-boot/vendor/audio/
     firmware_props: vendor-boot/vendor/firmware_props.txt
+    settings_apps:
+      Settings: {apk: apps/oplus/Settings.apk, size: 279MB, lfs: true, note: main Settings UI (ColorOS)}
+      SettingsIntelligence: {apk: apps/oplus/SettingsIntelligence.apk, size: 8MB}
+      SettingsProvider: {apk: apps/oplus/SettingsProvider.apk, size: 6MB}
+      WirelessSettings: {apk: apps/oplus/WirelessSettings.apk, size: 24MB}
