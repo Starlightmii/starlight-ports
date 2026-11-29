@@ -1,0 +1,38 @@
+=== fstab (mount layout) ===
+/system/etc/fstab.postinstall
+/system/etc/fstab.zram.2g
+/system/etc/fstab.zram.4g
+/system/etc/fstab.zram.6g
+/system_ext/etc/fstab.zram.50p
+/vendor/etc/fstab.default
+/vendor/etc/fstab.emmc
+/vendor/etc/fstab.zram
+
+=== current mounts (dynamic) ===
+/dev/block/dm-1 on /system_ext type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-2 on /product type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-5 on /vendor type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-3 on /my_product type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-6 on /my_stock type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-7 on /my_region type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-4 on /my_manifest type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-8 on /my_engineering type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-9 on /my_carrier type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-10 on /my_bigball type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-11 on /my_heytap type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/permissions/com.oplus.android-features.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/extension/config_processor_com.android.settings.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/config/app_v2.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/sys_oomadj_config.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/extension/sys_memory_nirvana_config.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_region/etc/extension/com.oplus.app-features.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_engineering/etc/security/otacerts.zip type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-53 on /my_product/media/bootanimation/bootanimation.zip type f2fs (rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=sync,gc_merge,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=32768,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,compress_algorithm=lz4,compress_log_size=2,compress_extension=apk,compress_extension=apex,compress_extension=so,compress_mode=fs,atgc,discard_unit=block)
+/dev/block/dm-53 on /my_product/media/bootanimation/rbootanimation.zip type f2fs (rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=sync,gc_merge,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=32768,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,compress_algorithm=lz4,compress_log_size=2,compress_extension=apk,compress_extension=apex,compress_extension=so,compress_mode=fs,atgc,discard_unit=block)
+
+=== boot state ===
+green
+enforcing
+locked
+
+zygote64

@@ -168,3 +168,13 @@ cutout_dynisland:
   cutout_path: "M -24.5 51.75 a 24.5 24.5 0 1 0 49 0 a 24.5 24.5 0 1 0 -49 0 Z"
   live_boundingrect: "Rect(507, 0 - 573, 93)  top inset 93"
   modes: [DEFAULT=0, SHOW=1, HIDE=2]
+
+# ── Live-fix reference (proof the ledger issues are solved in this build) ──────
+live_fix_reference:
+  overview: live-fix-reference/README.md
+  fstab_layout: live-fix-reference/boot/fstab.default       # separate my_* logical partitions + overlayfs onto /product
+  cutout: {screenhole_positon: "ro.oplus.display.screenhole.positon=515,30:565,80", density: 440}
+  selinux_enforcing: {enforce: true, ion: "/dev/ion->ion_device", oplus_hal_data_file: true, hal_keymint: true}
+  active_overlays: live-fix-reference/overlays/overlay_list_active.txt   # the working RRO set
+  vintf_matrix: live-fix-reference/vintf/vintf_live.txt
+  identity: {vendor_fp: "Redmi/sweet_global/sweet:13/V14.0.9.0.TKFMIXM (ODM-first wins)", model: CPH2573}

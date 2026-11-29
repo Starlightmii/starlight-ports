@@ -1,0 +1,251 @@
+com.google.android.networkstack.tethering
+[x] com.gms.android.ncm.overlay.common
+
+com.android.uwb.resources
+--- com.android.uwb.resources.overlay.common
+
+com.android.providers.telephony
+--- com.android.providers.telephony.auto_generated_characteristics_rro
+
+com.google.android.cellbroadcastservice
+[x] com.google.android.cellbroadcastservice.overlay
+
+com.coloros.smartsidebar
+[x] com.coloros.smartsidebar.PuiThemeSmartSideBarDarkIcon
+
+com.android.launcher
+[x] com.android.launcher.overlay
+[x] com.android.systemui.PuiThemeLauncherAllAPPSContainerBackgroundColor
+[x] com.android.launcher.PuiThemeTaskIcon
+
+com.qualcomm.uimremoteclient
+[ ] com.qualcomm.uimremoteclient
+
+com.android.companiondevicemanager
+--- com.android.companiondevicemanager.auto_generated_characteristics_rro
+
+com.qualcomm.qti.telephonyservice
+--- com.qualcomm.qti.telephonyservice
+
+com.heytap.market
+--- com.heytap.market.overlay
+
+com.qualcomm.uimremoteserver
+[ ] com.qualcomm.uimremoteserver
+
+com.android.carrierconfig
+[x] com.android.carrierconfig.oplus.overlay
+[x] com.android.carrierconfig.overlay.common
+[x] com.android.carrierconfig.overlay.product.platform
+[x] com.android.carrierconfig.overlay.product
+
+com.coloros.bootreg
+[x] com.oplus.bootreg.res.overlay
+
+android
+[x] com.google.android.overlay.gmsconfig.searchselector
+[x] com.google.android.overlay.modules.captiveportallogin.forframework
+[x] com.google.android.overlay.financedcontroller
+[x] com.google.android.overlay.gmsconfig.asi
+[x] com.google.android.overlay.gmsconfig.common
+[x] com.google.android.overlay.gmsconfig.gsa
+[x] com.google.android.overlay.modules.ext.services
+[x] com.google.android.overlay.modules.healthfitness.forframework
+[x] com.google.android.overlay.modules.permissioncontroller.forframework
+[x] com.google.android.overlay.modules.modulemetadata.forframework
+[x] com.android.camerabigballconfig.overlay
+--- android.auto_generated_characteristics_rro
+[x] android.auto_generated_rro_vendor__
+[x] com.google.android.verifier.overlay
+[x] com.oplus.overlay.aicore
+[x] com.oplus.overlay.comms
+[x] com.oplus.overlay.comms.mms
+[x] com.oplus.android.overlay.gmsconfig.common
+[x] com.oplus.android.overlay.aifunction.cicletosearch
+[x] com.oplus.android.overlay.aifunction.common
+[x] android.overlay.common
+[x] com.oplus.dtpb.dw.overlay
+[x] android.frameworkres.overlay.Network
+[x] android.frameworkres.overlay
+[x] android.frameworkres.overlay.display.product
+[x] com.oplus.overlay.comms.sweet
+[x] android.framework.res.rro.oneplus
+[x] android.connectivity.base.overlay
+[x] com.oplus.framework_bluetooth.overlay
+[ ] com.android.internal.display.cutout.emulation.corner
+[ ] com.android.internal.display.cutout.emulation.double
+[ ] com.android.internal.display.cutout.emulation.hole
+[ ] com.android.internal.display.cutout.emulation.tall
+[ ] com.android.internal.systemui.navbar.threebutton
+[ ] com.android.theme.font.notoserifsource
+[ ] com.android.internal.display.cutout.emulation.waterfall
+[ ] com.android.internal.systemui.navbar.transparent
+[ ] com.android.role.notes.enabled
+[x] com.android.internal.systemui.navbar.gestural
+[x] com.android.systemui:neutral
+[x] com.android.systemui:accent
+[x] com.android.systemui:dynamic
+
+com.oplus.systemui.plugins
+[x] com.oplus.systemui.plugins.PuiThemePluginColor
+
+com.oplus.notificationmanager
+[x] com.oplus.notificationmanager.overlay
+
+com.android.nfc
+[x] com.android.nfc.resources.overlay.common
+
+co.aospa.dolby
+--- co.aospa.dolby.oplus.overlay
+
+com.google.android.permissioncontroller
+[x] com.google.android.overlay.modules.permissioncontroller
+[x] com.google.android.permissioncontroller.overlay.oplus
+[x] com.android.safetycenter.styles.overlay
+
+com.qualcomm.qcrilmsgtunnel
+--- com.qualcomm.qcrilmsgtunnel
+
+com.android.providers.settings
+[x] com.android.providers.settings.auto_generated_rro_vendor__
+[x] com.android.providers.settings.overlay.sweet
+
+oplus
+[x] com.oplus.framework.res.overlay
+[x] com.oplus.framework.rro.oneplus
+
+com.android.cellbroadcastreceiver
+--- com.android.cellbroadcastreceiver.overlay.common
+
+com.google.android.networkstack
+[x] com.google.android.networkstack.overlay
+
+com.android.wifi.resources
+--- com.android.wifi.resources.overlay.common
+--- com.android.wifi.resources.xiaomi_sm6150
+
+com.android.DeviceAsWebcam
+[x] com.android.DeviceAsWebcam.auto_generated_rro_vendor__
+
+com.google.android.safetycenter.resources
+[x] com.android.safetycenter.resources.overlay
+
+com.google.android.connectivity.resources
+[x] com.google.android.connectivity.resources.overlay.oplus
+
+com.android.networkstack.tethering
+--- com.android.ncm.overlay.common
+
+com.google.android.documentsui
+[x] com.google.android.overlay.modules.documentsui
+
+com.android.wallpaper.livepicker
+[x] com.android.wallpaper.livepicker.overlay
+
+com.oplus.wallpapers
+[x] com.oplus.wallpapers.PuiThemeWallpapersPickIcon
+
+com.coloros.phonemanager
+--- com.coloros.phonemanager.overlay
+
+com.android.settings
+[x] com.google.android.overlay.settings.safetycenter
+[x] com.android.settings.overlay.common
+[x] com.android.settings.auto_generated_rro_vendor__
+[x] com.android.settings.overlay
+[x] com.android.settings.PuiThemeOTACard
+[x] com.android.settings.PuiThemeSettingsNoLine
+[ ] com.starlight.about.clear.pui_material
+[ ] com.starlight.about.clear
+[ ] com.starlight.about.clear.base
+[ ] com.starlight.about.clear.pui_v3
+[ ] com.starlight.hold.pui_material
+[ ] com.starlight.hold.stock
+[ ] com.starlight.about.clear.big
+[ ] com.starlight.about.clear.galaxy
+[ ] com.starlight.hold.base
+[ ] com.starlight.hold.galaxy
+[ ] com.starlight.hold.starlight
+[ ] com.starlight.hold.pui_v3
+[x] com.starlight.about.clear.default
+[x] com.starlight.hold.big
+
+com.oplus.battery
+[x] com.oplus.battery.overlay
+[x] com.oplus.battery.PuiThemeBatterySaveQSIcon
+
+com.android.server.telecom.resources
+--- com.android.server.telecom.overlay.common
+
+com.qualcomm.location
+[ ] com.qualcomm.location
+
+com.google.android.uwb.resources
+[x] com.google.android.uwb.resources.overlay.common
+
+com.google.android.wifi.resources
+[x] com.google.android.wifi.resources.overlay.common
+[x] com.android.wifi.resources.overlay.oplus
+[x] com.google.android.wifi.resources.overlay.sweet
+
+com.qualcomm.qti.uimGbaApp
+--- com.qualcomm.qti.uimGbaApp
+
+com.android.phone
+--- com.android.phone.auto_generated_characteristics_rro
+[x] com.android.phone.overlay.common
+[x] com.android.phone.auto_generated_rro_vendor__
+
+com.google.android.apps.recorder
+--- com.google.android.apps.recorder.PUIThemeRecorderIcon
+
+com.android.systemui
+[x] com.android.systemui.overlay.common
+[x] com.android.systemui.auto_generated_rro_vendor__
+[x] com.android.systemui.oplus.res.overlay
+[x] com.android.systemui.PUIThemedHandleBarDimen
+[x] com.android.systemui.PuiThemePuiNoLogIcon
+[x] com.android.systemui.overlay
+[x] com.android.systemui.PuiThemeStatusIcon
+[x] com.android.systemui.overlay.sweet
+[x] com.android.systemui.PuiThemeBatteryVerticalIcon
+[x] com.android.systemui.PuiThemeFlag
+[x] com.android.systemui.PuiThemeQSIconDimen
+[x] com.android.systemui.PuiThemeQStitleRadius
+[x] com.android.systemui.PuiThemeQuickPanelIcon
+[x] com.android.systemui.PuiThemeSystemUIPluginColor
+[x] com.android.systemui.PuiThemeSystemUISignalBool
+[x] com.android.systemui.PuiThemeBatteryHorizontal
+[x] com.android.systemui.PuiThemeBluetoothBatteryIcon141New
+[ ] com.android.systemui.overlay.fingerprint.anim.fy.press
+[ ] com.android.systemui.overlay.fingerprint.anim.fireworks.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.qy.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.stripe.press
+[ ] com.android.systemui.overlay.fingerprint.anim.ripple.press
+[x] com.android.systemui.overlay.fingerprint.anim.jijian.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.none.press
+[x] com.android.systemui.overlay.fingerprint.anim.huanying.press
+[ ] com.android.systemui.overlay.fingerprint.anim.huanying.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.ripple.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.cosmos.press
+[ ] com.android.systemui.overlay.fingerprint.anim.fireworks.press
+[ ] com.android.systemui.overlay.fingerprint.anim.qy.press
+[ ] com.android.systemui.overlay.fingerprint.anim.sw.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.stripe.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.cosmos.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.melodicstream.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.halo.press
+[ ] com.android.systemui.overlay.fingerprint.anim.halo.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.fy.icon
+[ ] com.android.systemui.overlay.fingerprint.anim.sw.press
+[ ] com.android.systemui.overlay.fingerprint.anim.melodicstream.press
+
+com.google.android.cellbroadcastreceiver
+[x] com.google.android.cellbroadcastreceiver.overlay
+
+com.android.bluetooth
+[x] com.android.bluetooth.oplus.overlay
+
+com.qualcomm.atfwd
+--- com.qualcomm.atfwd
+

@@ -1,0 +1,37 @@
+=== policy types that matter for enforcing (from ledger F) ===
+(type ion_device)
+(type hal_keymint_service)
+(type hal_keymint_system)
+(type hal_keymint_system_exec)
+(type cos_extras_service)
+(type cos_extras_prop)
+(type oplus_hal_data_file)
+(type ion_device)
+(type hal_keymint_service)
+(type hal_keymint_system)
+(type hal_keymint_system_exec)
+(type cos_extras_service)
+(type cos_extras_prop)
+(type oplus_hal_data_file)
+
+=== file_contexts for key paths ===
+/selinux_version    u:object_r:rootfs:s0
+/system/bin/bootanimation u:object_r:bootanim_exec:s0
+/system/bin/memcgv2_activation_depth\.sh u:object_r:memcgv2_activation_depth_exec:s0
+/system/etc/selinux/plat_mac_permissions\.xml u:object_r:mac_perms_file:s0
+/oem/media/bootanimation.zip            u:object_r:bootanim_oem_file:s0
+/oem/media/shutdownanimation.zip        u:object_r:bootanim_oem_file:s0
+/(odm|vendor/odm)/etc/selinux/odm_mac_permissions\.xml          u:object_r:mac_perms_file:s0
+/(product|system/product)/etc/selinux/product_mac_permissions\.xml u:object_r:mac_perms_file:s0
+/(system_ext|system/system_ext)/etc/selinux/system_ext_mac_permissions\.xml u:object_r:mac_perms_file:s0
+/data/userdata_exp\.[^/]+ u:object_r:exp_partition_data_file:s0
+/data/system/game_mode_intervention\.list u:object_r:game_mode_intervention_list_file:s0
+/data/misc/apexdata/com\.android\.permission(/.*)?    u:object_r:apex_system_server_data_file:s0
+/data/misc/virtualizationservice(/.*)? u:object_r:virtualizationservice_data_file:s0
+/data/misc_de/[0-9]+/apexdata/com\.android\.permission(/.*)?  u:object_r:apex_system_server_data_file:s0
+/data/misc_ce/[0-9]+/apexdata/com\.android\.permission(/.*)?  u:object_r:apex_system_server_data_file:s0
+/metadata/gsi/dsu/[^/]+/metadata_encryption_dir u:object_r:gsi_public_metadata_file:s0
+/(system|product)/bin/check_dynamic_partitions  u:object_r:postinstall_exec:s0
+/dev/ion		u:object_r:ion_device:s0
+/system/bin/oplus_hal_stubs		u:object_r:hal_oplus_port_exec:s0
+/data/misc/oplus_hal(/.*)?		u:object_r:oplus_hal_data_file:s0
