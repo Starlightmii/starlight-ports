@@ -64,3 +64,140 @@ next_step: none (owner review; nothing committed)
 - `adb pull` framework trio + system_ext/framework (188 files) + 2 camera hw libs + 33 vendor camera configs + 130 overlay APKs
 - `cmd overlay list` -> 251 lines (old file was a failure message); overlay APK inventory -> 201 device / 186 collected / 15 are our own
 - no device writes, no commits
+
+---
+
+# Phase 2 — AI / Google / account app deep-collect (2026-11-29)
+
+Scope: read-only pull of ROM-shipped APKs from read-only partitions only
+(`/system`, `/system_ext`, `/product`, `/my_*`, `/odm`). `/data/app` copies excluded.
+Per-file cap 100 MB.
+
+## Collected — `apps/oplus/` (+20, 51 total)
+| package | device path | file | size |
+|---|---|---|---|
+| com.coloros.assistantscreen | /product/app/AssistantScreen/AssistantScreen.apk | AssistantScreen.apk | 58,633,186 |
+| com.oplus.atlas | /system_ext/app/OplusAtlasService/OplusAtlasService.apk | OplusAtlasService.apk | 772,432 |
+| com.oplus.obrain | /my_stock/non_overlay/app/OBrain/OBrain.apk | OBrain.apk | 4,701,142 |
+| com.oplus.smartengine | /product/app/SmartEngine/SmartEngine.apk | SmartEngine.apk | 23,258,564 |
+| com.oplus.aiwriter | /product/app/AIWriter/AIWriter.apk | AIWriter.apk | 31,695,516 |
+| com.oplus.colorx | /product/app/Colorx/Colorx.apk | Colorx.apk | 23,374,495 |
+| com.oplus.aiseal | /product/priv-app/AISeal/AISeal.apk | AISeal.apk | 3,441,206 |
+| com.oplus.gleanerservice | /product/app/Gleaner/Gleaner.apk | Gleaner.apk | 32,609,265 |
+| com.oplus.metis | /product/priv-app/Metis/Metis.apk | Metis.apk | 35,772,200 |
+| com.oplus.engineercamera | /system_ext/app/OplusCommercialEngineerCamera/OplusCommercialEngineerCamera.apk | OplusCommercialEngineerCamera.apk | 34,125,737 |
+| com.android.appsearch.aiseal.config | /system/app/AppSearchAiSealConfig/AppSearchAiSealConfig.apk | AppSearchAiSealConfig.apk | 12,585 |
+| com.coloros.floatassistant | /product/app/FloatAssistant/FloatAssistant.apk | FloatAssistant.apk | 38,255,961 |
+| com.coloros.accessibilityassistant | /product/app/ColorAccessibilityAssistant/ColorAccessibilityAssistant.apk | ColorAccessibilityAssistant.apk | 56,910,620 |
+| com.oplus.aod | /product/app/Aod/Aod.apk | Aod.apk | 43,720,266 |
+| com.oplus.aiunit | /product/priv-app/AIUnit/AIUnit.apk | AIUnit.apk | 88,366,768 |
+| com.oplus.aiassistant | /product/priv-app/aiassistant/aiassistant.apk | aiassistant.apk | 45,974,986 |
+| com.coloros.lockassistant | /product/priv-app/LockAssistant/LockAssistant.apk | LockAssistant.apk | 14,805,397 |
+| com.oplus.safecenter | /system_ext/app/SafeCenter/SafeCenter.apk | SafeCenter.apk | 29,077,546 |
+| com.heytap.cloud | /product/app/CloudService/CloudService.apk | CloudService.apk | 31,497,400 |
+| com.heytap.mcs | /product/app/MCS/MCS.apk | MCS.apk | 27,421,805 |
+
+## Collected — `apps/google/` (new dir, 30 APKs)
+AICore(21,019) · AndroidPlatformServices(29,543,426) · GoogleServicesFramework(1,124,332) ·
+SpeechServicesByGoogle(74,917,114) · LatinImeGoogle(80,776,843) · talkback(44,435,283) ·
+Wellbeing(30,550,057) · CalendarGoogle(30,656,269) · FamilyLinkParentalControls(31,345,884) ·
+GoogleFiles(27,389,657) · SetupWizard(19,607,420) · EuiccGoogle(16,728,321) ·
+DocumentsUIGoogle(9,940,828) · SearchSelector(6,761,276) · Gemini(5,358,868) ·
+AndroidAutoStub(4,097,016) · GooglePackageInstaller(3,976,288) · ConfigUpdater(3,778,530) ·
+GoogleLens(3,402,918) · GoogleLocationHistory(2,700,122) · GoogleAssistantShell(2,422,293) ·
+GooglePartnerSetup(1,661,605) · CaptivePortalLoginGoogle(1,559,712) · NetworkStackGoogle(1,206,797) ·
+GoogleFeedback(544,588) · GooglePrintRecommendationService(197,164) ·
+modulemetadata(49,703) · mainline.adservices(21,026) · mainline.telemetry(20,958) · GoogleExtShared(16,854)
+
+Index: `apps/APPS-MANIFEST-2026-11-29.tsv`. Skips + reasons: `apps/_skipped_large.txt`.
+
+## Findings
+1. `com.oplus.aiunit` / `com.oplus.aiassistant` / `com.google.android.aicore` active copies are
+   `/data/app` Play updates; collected files are the ROM-shipped bases. Package identity confirmed
+   by grepping UTF-16 strings in each APK's `AndroidManifest.xml`.
+2. No Breeno/Osense/Dolphin/speech-assist packages on this global build; the AI stack is
+   AIUnit + AIAssistant + AICore + Atlas + Gemini/GSA.
+3. No `com.oplus.account` / `com.heytap.usercenter` / `com.heytap.openid` / `com.coloros.account`.
+   Account surface = `com.oneplus.account` (KeKeUserCenter, already held) + `com.oplus.pay` (KeKePay).
+4. No Messages / Google Dialer / Wallet / Pixel Launcher on this build.
+5. Permission XMLs needed by the new packages were already collected
+   (`privapp-permissions-oplus-common.xml`, `-com.oplus.ota.xml`, `privapp-permissions-google-aicore.xml`,
+   `fingerprint_auth_prompt_skip_list.xml`) — no re-pull.
+6. Flattening pass: previous `adb pull <dir>/ <dest>/` calls had produced a duplicate level.
+   Fixed `permissions/*/permissions/*` (168 files), `vintf/{system_ext,product}/vintf/*`,
+   `init/product-core/init/*`, `overlays/*/overlay/*`, `overlays/product/*/*/*`, and
+   `config/sysconfig/*/sysconfig/*`. File counts after flatten: perms 27/81/21/45 (vendor has `sku_sweet/`),
+   overlays intact, no data loss.
+
+## Log
+- `adb pull` 20 AI/account APKs -> apps/oplus (all ok)
+- `adb pull` 30 Google APKs -> apps/google (all ok)
+- `find apps -size +99M` -> only pre-existing `apps/oplus/OplusCamera.apk` (191 MB) and `apps/oplus/Settings.apk` (279 MB)
+- `find . -type f | wc -l` -> 26124 ; `du -sh apps` -> 2.1G (oplus 1.7G, google 415M)
+- `ruby -ryaml` -> manifest.yaml parses and loads (apps_oplus 51, apps_google 30)
+- no device writes, no commits
+
+## Large-APK pass (2026-11-29, Git LFS enabled)
+The earlier 100 MB per-file cap is lifted. Every >100 MB system-partition APK is now collected
+and md5-verified against the live device (adb id dd89fda1, CPH2573 / 17.0.0.181).
+
+Device scan (`find ... -size +100M` over system/app, system/priv-app, system_ext/{app,priv-app},
+product/{app,priv-app}, my_* , odm/app) returned 19 unique APKs. All are held locally.
+
+### Previously skipped, now pulled
+| size | package | source | collected |
+|---|---|---|---|
+| 311,367,348 | com.heytap.browser | /product/app/Browser/Browser.apk | apps/oplus/Browser.apk |
+| 309,737,620 | com.google.android.googlequicksearchbox | /product/priv-app/GoogleVelvet_CTS/GoogleVelvet_CTS.apk | apps/google/GoogleVelvet_CTS.apk |
+| 168,791,041 | com.google.android.apps.maps | /product/app/Maps/Maps.apk | apps/google/Maps.apk |
+| 166,075,746 | com.google.android.gm | /product/app/Gmail2/Gmail2.apk | apps/google/Gmail.apk |
+| 160,953,251 | com.google.android.apps.photos | /product/app/Photos/Photos.apk | apps/google/Photos.apk |
+| 117,556,138 | com.google.android.youtube | /product/app/YouTube/YouTube.apk | apps/google/YouTube.apk |
+| 114,741,318 | com.google.android.apps.tachyon | /product/app/Meet/Meet.apk | apps/google/Meet.apk |
+| 113,662,429 | com.oplus.phonemanager | /product/priv-app/PhoneManager/PhoneManager.apk | apps/oplus/PhoneManager.apk |
+| 103,357,349 | com.oplus.aimemory | /product/app/AIMemory/AIMemory.apk | apps/oplus/AIMemory.apk |
+
+### Defects found and fixed
+1. `apps/google/Phonesky.apk` was a truncated 7,929,856-byte partial of a 107,705,344-byte APK
+   (`unzip -l` -> "End-of-central-directory signature not found"). Re-pulled from
+   `/product/priv-app/Phonesky/Phonesky.apk`; md5 `e8222b2aa192250c835ada614f9e949e` now matches.
+2. Gmail had been saved as `Gmail2.apk`; renamed to the agreed `apps/google/Gmail.apk`
+   (md5 `4a32d9429d2dd29413f3757ef646070e` == device).
+
+### Also >100 MB, already collected (md5-verified this pass)
+com.oneplus.gallery 387,753,338 · com.android.settings 279,189,777 ·
+com.google.android.webview 254,600,335 · com.oneplus.note 230,298,987 ·
+com.google.android.trichromelibrary 198,873,531 · com.oplus.camera 191,677,812 ·
+com.oplus.games 163,176,218 · andes.oplus.documentsreader 145,252,433 ·
+com.oplus.stdsp 126,871,026 · com.oplus.themestore 124,055,576 ·
+com.heytap.market 123,963,145 · com.coloros.ocrscanner 120,019,975 ·
+com.android.systemui 116,517,969 · com.coloros.translate 113,144,180
+
+Notes: OppoNote2, OppoTranslation, OcrScanner and OplusDocumentsReader ship in
+`/my_stock/del-app/` (staged-deleted), not app/priv-app. Package names for all big APKs were
+read from their binary AndroidManifest.xml (no aapt on host; /tmp script), not guessed.
+
+### Verification
+- 9 target pulls: `stat` size == device `stat` size, md5 identical, `unzip -l` OK.
+- 23 APKs >100 MB, 3.86 GB total; apps/ = 5.6 GB, 103 APKs.
+- `APPS-MANIFEST-2026-11-29.tsv`: 74 rows, all rows re-stat'd against disk -> 0 mismatches,
+  no duplicate packages.
+- `_skipped_large.txt`: all reason-1 rows cleared; /data/app (reason 2) rows retained.
+- No device writes (adb pull/stat/md5 only), no commits.
+
+### LFS follow-up
+`.gitattributes` only covered OplusCamera.apk and Settings.apk. Added explicit LFS rules for the
+other 21 >100 MB APKs (all were untracked, so no history rewrite needed). Verified with
+`git check-attr filter` over every >100 MB file -> all `lfs`. ROM-level `manifest.yaml`
+`apps_oplus.count` 51->64, `apps_google.count` 30->39, and the stale "not collected" claims
+replaced with `large_apks_collected` / `over_100mb_collected`.
+
+## State
+task: large-apk-collect (no task id in prompt)
+status: done
+last_verified: 2026-11-29 — `stat`/`md5sum` of 9 targets == device; `unzip -l` OK x9;
+  `Phonesky.apk` re-pulled (107705344, md5 e8222b2a...) after truncated partial found;
+  `Gmail2.apk` -> `Gmail.apk` (md5 4a32d942...); device `find -size +100M` = 19 unique APKs,
+  all present locally (23 files incl. 4 from /my_stock/del-app, 3.86 GB); manifest 74 rows,
+  0 stat mismatches; `.gitattributes` 24 lines, all >100 MB APKs LFS-covered.
+next_step: none — ready for the owner to `git add` + LFS push (not done here).

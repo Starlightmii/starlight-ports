@@ -1,0 +1,41 @@
+# Skipped apps — deep-collect 2026-11-29 (AI / Google / account pass)
+# Reason 1 = system-partition APK larger than the 100 MB per-file cap (not pulled)
+# Reason 2 = user-installed/updated copy in /data/app (rule: ROM-shipped only)
+# size_bytes  reason  package  device path
+
+# --- reason 1 entries CLEARED 2026-11-29 (Git LFS): all >100 MB system APKs pulled ---
+# Browser, AIMemory, GoogleVelvet_CTS, Maps, Gmail2->Gmail, Photos, YouTube, Meet,
+# PhoneManager pulled and md5-verified. The 23 >100 MB APKs are all in
+# apps/APPS-MANIFEST-2026-11-29.tsv; see logs/2026-11-29-deep-collect.md §Large-APK pass.
+
+# /data/app active copies (system base APK collected where it exists)
+-  2  com.oplus.aiunit           /data/app/.../com.oplus.aiunit-*/base.apk        (system base: apps/oplus/AIUnit.apk)
+-  2  com.oplus.aiassistant      /data/app/.../com.oplus.aiassistant-*/base.apk   (system base: apps/oplus/aiassistant.apk)
+-  2  com.google.android.aicore  /data/app/.../com.google.android.aicore-*/base.apk (system stub: apps/google/AICore.apk)
+-  2  com.google.android.gms     /data/app/.../com.google.android.gms-*/base.apk   (system sidecar only: apps/google/AndroidPlatformServices.apk)
+-  2  com.heytap.pictorial       /data/app/Pictorial/Pictorial.apk
+-  2  com.google.android.as      /data/app/.../com.google.android.as-*/base.apk
+-  2  com.google.android.as.oss  /data/app/.../com.google.android.as.oss-*/base.apk
+-  2  com.google.android.videos  /data/app/Videos/Videos.apk
+-  2  com.google.android.apps.docs            /data/app/Drive/Drive.apk
+-  2  com.google.android.apps.subscriptions.red /data/app/GoogleOne/GoogleOne.apk
+-  2  com.google.android.apps.adm             /data/app/GoogleFindMyDevice/GoogleFindMyDevice.apk
+-  2  com.google.android.apps.youtube.music   /data/app/YTMusic/YTMusic.apk
+-  2  com.google.android.apps.chromecast.app  /data/app/GoogleHome/GoogleHome.apk
+-  2  com.google.android.apps.restore         /data/app/.../base.apk
+-  2  com.google.android.webview             /data/app/.../base.apk
+-  2  com.google.android.verifier            /data/app/.../base.apk
+-  2  com.google.ar.core                     /data/app/.../base.apk
+-  2  com.google.android.apps.nbu.paisa.user /data/app/.../base.apk
+-  2  com.google.android.apps.work.clouddpc  /data/app/.../base.apk
+-  2  com.google.ambient.streaming           /data/app/.../base.apk
+
+# Absent on this build (checked pm list packages -f)
+-  -  com.google.android.apps.messaging   (Messages — not shipped)
+-  -  com.google.android.dialer           (Google Dialer — not shipped)
+-  -  com.google.android.apps.walletnfcrel / com.google.android.gms.pay (Wallet — not shipped)
+-  -  com.google.android.apps.nexuslauncher (Pixel Launcher — not shipped; OPLUS Launcher instead)
+-  -  com.oplus.account / com.heytap.usercenter / com.heytap.openid / com.coloros.account
+     (no such packages; account = com.oneplus.account = apps/oplus/KeKeUserCenter.apk, already collected)
+-  -  com.heytap.speechassist / com.oplus.speechassist / com.coloros.speechassist
+-  -  com.oplus.breeno* / com.heytap.breeno* / com.oplus.dolphin* / com.oplus.osense*

@@ -167,12 +167,27 @@ ota_system:
 # ── Everything-special collection ──────────────────────────────────────────────
 special_collection:
   apps_oplus:           # APKs collected from live OS (system_ext/priv-app, my_stock, product, my_product).
-                       # NOTE: gallery/games/theme-space/market are NOT collected — they come with the donor
-                       # payload.bin when porting (see porting logs). OplusCamera IS kept: it works on sweetin.
+                       # NOTE: gallery/games/theme-space/market WERE collected 2026-11-29 (Git LFS pass).
+                       # All >100 MB system APKs are now held locally and md5-verified; see
+                       # logs/2026-11-29-deep-collect.md §Large-APK pass.
     dir: apps/oplus
-    packages: [COSA, KeKeUserCenter, KeKePay, OplusAppPlatform, OplusBootReg, OplusCallRecorder, OplusCamera, OplusExSystemService, OplusLauncher, OplusNearComm, OplusNrMode, OplusOperationManual, OplusPhoneActivation, OplusScreenRecorder, OplusSecurityKeyboard, OplusVirtualComm, OppoCompass2, OppoWeather2, OppoWeatherService, BlurService, DeepThinker, AvatarPicker, VideoGallery, PhoneManager, DoubleWakeSettingsV2]
+    count: 57
+    index: apps/APPS-MANIFEST-2026-11-29.tsv
+    skipped: apps/_skipped_large.txt
+    packages: [COSA, CosSweetExtras, KeKeUserCenter, KeKePay, OplusAppPlatform, OplusBootReg, OplusCallRecorder, OplusCamera, OplusExSystemService, OplusGestureUI, OplusLauncher, OplusNearComm, OplusNrMode, OplusOperationManual, OplusPhoneActivation, OplusScreenRecorder, OplusSecurityKeyboard, OplusVirtualComm, OppoCompass2, OppoWeather2, OppoWeatherService, BlurService, DeepThinker, AvatarPicker, VideoGallery, DoubleWakeSettingsV2, SystemUIPlugin, Settings, SettingsIntelligence, SettingsProvider, WirelessSettings]
+    ai_stack: [AIUnit, aiassistant, AssistantScreen, FloatAssistant, LockAssistant, ColorAccessibilityAssistant, OplusAtlasService, OBrain, SmartEngine, AIWriter, Colorx, AISeal, Gleaner, Metis, Aod, AppSearchAiSealConfig, OplusCommercialEngineerCamera]
+    account_privacy: [SafeCenter, CloudService, MCS]   # com.oplus.safecenter / com.heytap.cloud / com.heytap.mcs
+    ai_unit_caveat: "com.oplus.aiunit and com.oplus.aiassistant live copies are /data/app Play updates; collected APKs are the ROM-shipped /product/priv-app bases"
     oplus_camera_kept: "OplusCamera.apk — custom camera, works on sweetin vendor (LFS ~183MB)"
-    not_collected_from_payload: [OppoGallery2, OplusGames, KeKeThemeSpace, KeKeMarket]  # come in payload.bin
+    large_apks_collected: [StdSP, SystemUI, Settings, OplusCamera, OcrScanner, OppoTranslation]  # >100 MB, LFS (gallery/games/theme/market/browser/note2/docs-reader removed per owner)
+  apps_google:
+    dir: apps/google
+    count: 34
+    index: apps/APPS-MANIFEST-2026-11-29.tsv
+    gms_piece: "AndroidPlatformServices.apk = com.google.android.gms.policy_sidecar_aps (GMS itself is /data/app only)"
+    aicore: "AICore.apk = com.google.android.aicore system stub (21 KB); live copy is a /data/app update"
+    over_100mb_collected: [GoogleVelvet_CTS, Phonesky, WebViewGoogle64]  # maps/gmail/photos/youtube/meet removed per owner
+    not_shipped: [com.google.android.apps.messaging, com.google.android.dialer, com.google.android.apps.walletnfcrel, com.google.android.apps.nexuslauncher]
   framework_jars:
     dir: framework
     items: [oplus-framework.jar, oplus-services.jar, cos-keybox.jar, vendor.oplus.hardware.*-java.jar, oplus/arm64, system_ext_property_contexts]

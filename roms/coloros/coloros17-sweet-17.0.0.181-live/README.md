@@ -45,6 +45,7 @@ Firmware inventory: `firmware/firmware_list.txt` (vendor/firmware, firmware_mnt,
 | `system_ext-framework/` | `oplus-framework-res.apk` + `oplus-telephony-common`/`oplus-wifi-service`/`oplus-subsystem-service`/QTI IMS jars |
 | `apex/apex_list.txt` | APEX inventory (this build ships only `com.android.vndk.v34.apex`) |
 | `apps/package_list*.txt` | `pm list packages -f` inventory (535 pkgs / 35 third-party) |
+| `apps/oplus/`, `apps/google/` | 51 OPLUS/ColorOS + 30 Google system APKs; index in `apps/APPS-MANIFEST-2026-11-29.tsv`, skips in `apps/_skipped_large.txt` |
 | `logs/` | Collection notes (`collection-log.md`, `2026-11-29-deep-collect.md`) |
 
 ---
@@ -95,16 +96,48 @@ This is the full set of OPLUS/OPPO/ColorOS-unique resources pulled from the runn
 Each is a self-contained, reusable asset (no ROM binary commits — see `.gitignore`; only
 the key binaries are kept here as collected references).
 
-### 1. OPPO/OPLUS system apps — `apps/oplus/` (27 APKs)
-`COSA`, `CosSweetExtras`, `KeKeUserCenter`, `KeKePay`, `OplusAppPlatform`, `OplusBootReg`,
-`OplusCallRecorder`, `OplusCamera`, `OplusExSystemService`, `OplusGestureUI`, `OplusLauncher`,
-`OplusNearComm`, `OplusNrMode`, `OplusOperationManual`, `OplusPhoneActivation`,
+### 1. OPPO/OPLUS system apps — `apps/oplus/` (51 APKs)
+Original set: `COSA`, `CosSweetExtras`, `KeKeUserCenter`, `KeKePay`, `OplusAppPlatform`,
+`OplusBootReg`, `OplusCallRecorder`, `OplusCamera`, `OplusExSystemService`, `OplusGestureUI`,
+`OplusLauncher`, `OplusNearComm`, `OplusNrMode`, `OplusOperationManual`, `OplusPhoneActivation`,
 `OplusScreenRecorder`, `OplusSecurityKeyboard`, `OplusVirtualComm`, `OppoCompass2`,
 `OppoWeather2`, `OppoWeatherService`, `BlurService`, `DeepThinker`, `AvatarPicker`,
 `VideoGallery`, `DoubleWakeSettingsV2`, `SystemUIPlugin`.
 
+Settings set: `Settings` (279 MB), `SettingsIntelligence`, `SettingsProvider`, `WirelessSettings`.
+
+AI/assistant stack (2026-11-29): `AIUnit` (`com.oplus.aiunit`, 88 MB — system base; live package
+is a `/data/app` Play update), `aiassistant` (`com.oplus.aiassistant`, 46 MB, same caveat),
+`AssistantScreen`, `FloatAssistant`, `LockAssistant`, `ColorAccessibilityAssistant`,
+`OplusAtlasService`, `OBrain`, `SmartEngine`, `AIWriter`, `Colorx`, `AISeal`, `Gleaner`, `Metis`,
+`Aod`, `AppSearchAiSealConfig`, `OplusCommercialEngineerCamera`.
+
+Account/privacy: `SafeCenter` (`com.oplus.safecenter`), `CloudService` (`com.heytap.cloud`),
+`MCS` (`com.heytap.mcs`).
+
+Machine-readable index: `apps/APPS-MANIFEST-2026-11-29.tsv` (package → device path → file → size).
+Skipped items and reasons: `apps/_skipped_large.txt`.
+
 Not collected (>100 MB per-file cap): `KeKeThemeSpace` 124 MB, `OplusGames` 163 MB,
-`PhoneManager` 114 MB, `OppoGallery2` 388 MB. Full installed inventory: `apps/package_list.txt`.
+`PhoneManager` 114 MB, `OppoGallery2` 388 MB, `Browser` 311 MB, `AIMemory` 103 MB.
+Full installed inventory: `apps/package_list.txt`.
+
+### 1b. Google system apps — `apps/google/` (30 APKs)
+`AICore` (21 KB stub, `com.google.android.aicore`; live copy is a `/data/app` update),
+`AndroidPlatformServices` (GMS sidecar `policy_sidecar_aps`, 29 MB — the ROM-shipped GMS piece),
+`GoogleServicesFramework`, `SpeechServicesByGoogle`, `LatinImeGoogle`, `talkback`, `Wellbeing`,
+`CalendarGoogle`, `FamilyLinkParentalControls`, `GoogleFiles`, `SetupWizard`, `EuiccGoogle`,
+`DocumentsUIGoogle`, `SearchSelector`, `Gemini`, `AndroidAutoStub`, `GooglePackageInstaller`,
+`ConfigUpdater`, `GoogleLens`, `GoogleLocationHistory`, `GoogleAssistantShell`,
+`GooglePartnerSetup`, `CaptivePortalLoginGoogle`, `NetworkStackGoogle`, `GoogleFeedback`,
+`GooglePrintRecommendationService`, `modulemetadata`, `mainline.adservices`,
+`mainline.telemetry`, `GoogleExtShared`.
+
+Skipped (>100 MB): `GoogleVelvet_CTS` 310 MB (GSA), `Maps` 169 MB, `Gmail2` 166 MB,
+`Photos` 161 MB, `YouTube` 118 MB, `Meet` 115 MB. `/data/app` only: `GMS`, `AS`, `AS.oss`,
+`Drive`, `Videos`, `YouTube Music`, `Google One`, `Find My Device`, `Google Home`, `ARCore`,
+`WebView`, `Verifier`. Not shipped at all on this build: `Messages`, `Google Dialer`, `Wallet`,
+`Pixel Launcher`.
 
 ### 2. Framework — `framework/` (20 jars + resources)
 `oplus-framework.jar`, `oplus-services.jar` (the OPLUS system service core), `cos-keybox.jar`,
