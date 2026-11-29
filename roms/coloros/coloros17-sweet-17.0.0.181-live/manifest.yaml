@@ -278,3 +278,10 @@ drivers:
   bluetooth: {dir: vendor-boot/vendor/drivers/bluetooth, count: 9}
   wifi: {dir: vendor-boot/vendor/drivers/wifi, count: 10}
   firmware: {dir: vendor-boot/vendor/drivers/firmware, count: 674, note: modem_pr/wlan/gpu/awinic/bt_firmware}
+# ── Firmware / boot chain (fw, vbmeta, aboot/xbl, tz, hyp, modem, dsp, recovery) ──
+firmware_boot:
+  overview: vendor-boot/firmware-boot/README.md
+  partitions: [abl, xbl, xbl_config, tz, hyp, aop, devcfg, imagefv, keymaster, cmnlib, cmnlib64, qupfw, modem, dsp, splash, recovery, vbmeta_vendor]
+  dir: vendor-boot/firmware-boot/
+  lfs: {modem.img: 320MB, recovery.img: 128MB}   # >100MB
+  small_dir: vendor-boot/vbmeta/   # vbmeta.img + vbmeta_system.img (already collected)

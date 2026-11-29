@@ -22,3 +22,5 @@ roms/coloros/coloros17-sweet-17.0.0.181-live/apps/oplus/StdSP.apk filter=lfs dif
 roms/coloros/coloros17-sweet-17.0.0.181-live/apps/oplus/OppoTranslation.apk filter=lfs diff=lfs merge=lfs -text
 roms/coloros/coloros17-sweet-17.0.0.181-live/apps/oplus/OplusDocumentsReader.apk filter=lfs diff=lfs merge=lfs -text
 roms/coloros/coloros17-sweet-17.0.0.181-live/apps/oplus/Browser.apk filter=lfs diff=lfs merge=lfs -text
+roms/coloros/coloros17-sweet-17.0.0.181-live/vendor-boot/firmware-boot/modem.img filter=lfs diff=lfs merge=lfs -text
+roms/coloros/coloros17-sweet-17.0.0.181-live/vendor-boot/firmware-boot/recovery.img filter=lfs diff=lfs merge=lfs -text

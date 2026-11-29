@@ -21,6 +21,11 @@ base-firmware/
 *.ext4
 *.img
 *.img.zst
+# Exception: the coloros17-sweet live-OS reference collection intentionally tracks these
+# small firmware/boot/AVB images (they are the boot chain, not ROM zips).
+!roms/coloros/coloros17-sweet-17.0.0.181-live/vendor-boot/firmware-boot/*.img
+!roms/coloros/coloros17-sweet-17.0.0.181-live/vendor-boot/vbmeta/*.img
+!roms/coloros/coloros17-sweet-17.0.0.181-live/vendor-boot/dtbo/*.img
 
 # ── Build output (small, kept for backup) ───────────────────────────────────
 # out/ intentionally tracked (kernel/dtb/ramdisk, ~19 MB)
