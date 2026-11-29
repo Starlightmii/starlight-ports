@@ -53,3 +53,6 @@ release/Starlight-ColorUI-Unified-v2.0.zip
 # Starlight ColorUI unified module — oversized binaries kept local / shipped via release asset
 roms/coloros/fixes/starlight-colorui-unified/release/
 roms/coloros/fixes/starlight-colorui-unified/assets/wallpapers/big.mp4
+
+# Lite staging leftover (never commit)
+roms/coloros/fixes/starlight-colorui-unified/.lite-staging/
