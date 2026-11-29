@@ -178,3 +178,25 @@ live_fix_reference:
   active_overlays: live-fix-reference/overlays/overlay_list_active.txt   # the working RRO set
   vintf_matrix: live-fix-reference/vintf/vintf_live.txt
   identity: {vendor_fp: "Redmi/sweet_global/sweet:13/V14.0.9.0.TKFMIXM (ODM-first wins)", model: CPH2573}
+
+# ── Vendor + boot chain (base device layer, everything except super) ───────────
+vendor_boot:
+  overview: vendor-boot/README.md
+  boot_image: {path: vendor-boot/boot-img/boot.img.zst, raw_size: 134217728, zst: 17696111, header_v2: true, os: "17.0.0 patch 2026-10", cmdline: "androidboot.selinux=enforcing", ramdisk: gzip}
+  kernel: {path: vendor-boot/boot-img/kernel.bin, size: 16333833}
+  dtbo: {path: vendor-boot/dtbo/dtbo.img, size: 33554432}
+  vbmeta: {top: vendor-boot/vbmeta/vbmeta.img flags=3 (verity off), system: vendor-boot/vbmeta/vbmeta_system.img flags=0 stock-india}
+  vendor:
+    props: vendor-boot/vendor/props/vendor_build.prop
+    selinux: vendor-boot/vendor/selinux/
+    vintf: vendor-boot/vendor/vintf/   # manifest.xml target-level=7
+    init: vendor-boot/vendor/init/     # 62 rc
+    seccomp: vendor-boot/vendor/seccomp_policy/
+    fstab: vendor-boot/vendor/fstab.default
+  key_facts:
+    first_api_level: 30
+    zygote: zygote64_32
+    sepolicy_vers: "202604"   # NOT 30.0 - the current glue target
+    vintf_target_level: 7
+    vendor_fp: "Redmi/sweet_global/sweet:13/V14.0.9.0.TKFMIXM"
+    property_source_order: "odm,vendor,product,system_ext,system"

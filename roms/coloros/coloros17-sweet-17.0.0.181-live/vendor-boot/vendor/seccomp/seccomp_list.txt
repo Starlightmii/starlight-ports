@@ -1,0 +1,11 @@
+codec2.vendor.base.policy
+codec2.vendor.ext.policy
+gnss@2.0-base.policy
+gnss@2.0-xtra-daemon.policy
+gnss@2.0-xtwifi-client.policy
+gnss@2.0-xtwifi-inet-agent.policy
+imsrtp.policy
+vendor.qti.hardware.dsp.policy
+wfdhdcphalservice.policy
+wfdvndservice.policy
+wifidisplayhalservice.policy
