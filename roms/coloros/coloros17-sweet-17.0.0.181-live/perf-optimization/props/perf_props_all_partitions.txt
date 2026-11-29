@@ -1,0 +1,68 @@
+### /system/build.prop
+persist.mm.enable.prefetch=true
+#hwui properties
+ro.hwui.texture_cache_size=96
+ro.hwui.layer_cache_size=64
+ro.hwui.r_buffer_cache_size=12
+ro.hwui.path_cache_size=32
+ro.hwui.gradient_cache_size=1
+ro.hwui.drop_shadow_cache_size=6
+ro.hwui.texture_cache_flushrate=0.4
+ro.hwui.text_small_cache_width=1024
+ro.hwui.text_small_cache_height=1024
+ro.hwui.text_large_cache_width=2048
+ro.hwui.text_large_cache_height=1024
+debug.hwui.skia_atrace_enabled=false
+#Battery Property
+security.perf_harden=1
+ro.surface_flinger.game_default_frame_rate_override=120
+dalvik.vm.dexopt.secondary=true
+dalvik.vm.dexopt.thermal-cutoff=4
+pm.dexopt.post-boot=speed-profile
+pm.dexopt.first-boot=verify
+pm.dexopt.boot-after-ota=verify
+pm.dexopt.boot-after-mainline-update=verify
+pm.dexopt.install=speed-profile
+pm.dexopt.install-fast=skip
+### /system_ext/build.prop
+### /product/build.prop
+### /vendor/build.prop
+vendor.audio.feature.battery_listener.enable=false
+vendor.audio.feature.kpi_optimize.enable=false
+ro.surface_flinger.enable_frame_rate_override=false
+vendor.display.enable_optimize_refresh=1
+# Perf
+ro.vendor.extension_library=libqti-perfd-client.so
+debug.sf.frame_rate_multiple_threshold=120
+ro.surface_flinger.set_touch_timer_ms=4000
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.hwui.use_vulkan=true
+ro.sf.lcd_density=440
+ro.zram.mark_idle_delay_mins=60
+ro.zram.first_wb_delay_mins=1440
+ro.zram.periodic_wb_delay_hours=24
+ro.hwui.texture_cache_size=96
+ro.hwui.layer_cache_size=64
+ro.hwui.r_buffer_cache_size=12
+debug.hwui.renderer=skiavk
+### /my_product/build.prop
+persist.sys.oplus.anim_level=2
+ro.sf.lcd_density=440
+ro.display.brightness.new.animation=1
+sys.oplus.display.refreshrate_thread=true
+debug.vendor.perf.smart_touch.trace=0
+debug.vendor.perf.smart_touch=1
+sys.oplus.nw.optimize=1
+persist.sys.oplus.anim_level=2
+sys.gcsupression.optimize.enable=0
+persist.wm.debug.nav_blockable_animation=false
+persist.wm.debug.nav_blockable_animation_lite_os=false
+ro.hwui.texture_cache_size=96
+ro.hwui.layer_cache_size=64
+ro.hwui.r_buffer_cache_size=12
+persist.wm.debug.spring_slide_anim=false
+ro.density.screenzoom=400,440,480
+### /my_stock/build.prop
+### /my_region/build.prop
+### /my_manifest/build.prop
+### /odm/build.prop

@@ -285,3 +285,10 @@ firmware_boot:
   dir: vendor-boot/firmware-boot/
   lfs: {modem.img: 320MB, recovery.img: 128MB}   # >100MB
   small_dir: vendor-boot/vbmeta/   # vbmeta.img + vbmeta_system.img (already collected)
+# ── ROM optimization / performance props & configs (sweet/sweetin) ─────────────
+perf_optimization:
+  overview: perf-optimization/README.md
+  props: perf-optimization/props/perf_props_all_partitions.txt   # 68 lines, per-partition perf props
+  configs: perf-optimization/configs/                            # 42 files (oomadj, thermal, perfservice, vrr/refresh-rate, media_codecs)
+  aod_app: apps/oplus/Aod.apk   # Always-On-Display app (collected)
+  runtime: {refresh: "120Hz (renderFrameRate 120)", anim_scale: 1.0, density: 440}
