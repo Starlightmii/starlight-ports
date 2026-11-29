@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-glass="liquid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050712">
+<title>Starlight ColorUI 17</title>
+<!-- Keep KernelSU internal styles for insets/colors compatibility -->
+<link rel="stylesheet" href="https://mui.kernelsu.org/internal/insets.css">
+<link rel="stylesheet" href="https://mui.kernelsu.org/internal/colors.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WebGL Neon Background -->
+<canvas id="glcanvas" aria-hidden="true"></canvas>
+
+<!-- Header / Topbar -->
+<header class="topbar glass">
+  <img class="brand-logo brand-logo-img" src="assets/logo_starlight_colorui17.svg" alt="Starlight ColorUI 17">
+  <div class="brand-text">
+    <h1>Starlight <span>ColorUI 17</span></h1>
+    <p id="subtitle">Aquamorphic Liquid Spatial Engine</p>
+  </div>
+  <span id="modeBadge" class="chip chip-info" title="Click to cycle glass material">Liquid</span>
+  <button id="rebootBadge" class="chip chip-warn hidden" type="button" title="Reboot required">
+    <img class="warn-icon" src="assets/icons/warn.svg" alt=""><span>Reboot needed</span>
+  </button>
+</header>
+
+<!-- Tabs Navigation -->
+<nav id="tabs" class="tabs glass" aria-label="Sections"></nav>
+
+<!-- Main Content Area -->
+<main id="app" class="app"></main>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Footer -->
+<footer class="footer glass">
+  <span class="footer-brand">Starlight · sweetin / ColorOS 17</span>
+  <span id="footerVersion">v2.0 · Aquamorphic</span>
+</footer>
+
+<!-- Import Progress -->
+<div id="importProgress" class="import-progress hidden">
+  <div class="ip-label" id="importProgressLabel">Importing…</div>
+  <div class="ip-bar"><div class="ip-fill" id="importProgressFill"></div></div>
+  <div class="ip-meta" id="importProgressMeta"></div>
+</div>
+
+<!-- Hidden File Input for Imports -->
+<input type="file" id="fileInput" accept="*/*" class="hidden" />
+<!-- Hidden audio player for UI-sound previews -->
+<audio id="soundPlayer" preload="auto" style="display:none"></audio>
+
+<script src="bg.js"></script>
+<script src="glass.js"></script>
+<script src="gpu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

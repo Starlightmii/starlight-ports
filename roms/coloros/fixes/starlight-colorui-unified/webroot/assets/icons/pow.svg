@@ -1,0 +1,11 @@
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="powGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb703" />
+      <stop offset="100%" stop-color="#ff4d8d" />
+    </linearGradient>
+  </defs>
+  <path d="M18.36 6.64a9 9 0 1 1-12.73 0" stroke="url(#powGrad)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 3v9" stroke="url(#powGrad)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10 11H14L12 16H14L10 21L12 16H10V11Z" fill="#ffffff" opacity="0.8" />
+</svg>

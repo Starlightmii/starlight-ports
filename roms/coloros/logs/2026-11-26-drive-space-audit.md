@@ -67,3 +67,58 @@ Deleted exactly these four files after user approval:
 - `/home/starlight/opencode-rollback-backup-2026-11-03/data-opencode-v2/opencode.db` (24,338,350,080 B)
 
 Result: root free **8.4G -> 32G**; Windows SSD free **2.6G -> 16G**; Windows Trash now empty. No other files touched.
+
+## Failed OnePlus 15 / V2 port — build artifacts removed (user-approved, build-artifacts-only scope)
+
+Deleted:
+- `Windows-SSD/v2super/` — 6.9G (system/vendor/system_ext/product/odm/newsuper images)
+- `Windows-SSD/v10/donor-v2/` — 5.3G
+- `Windows-SSD/v10/tmp-dnaapks/DNA_V2_FINAL/` — 5.7G
+- `Data Storage/StarlightPorts-backup/v2-prepack/` — 5.2G (`system.tar.zst`, `rest.tar.zst`)
+- `Data Storage/StarlightPorts-backup/ports/DNA_V2_FINAL.tar.zst` — 5.0G
+- Project: `backup-v2-prepack/` (empty), `roms/coloros/build/v2/`, and the two duplicate OnePlus 15 session transcript dumps (`Portcoloros17fromoneplusphone.md`, `new coloros 17 port from oneplus 15 opencode -s ses_….md`) — ~1 MB
+
+Kept per chosen scope: all V2-named log reports in `roms/coloros/logs/`, `goal-v2.md`, and the `roms/coloros/build/v3-offline/` metadata.
+
+Result: Windows SSD free **16G -> 34G**, Data Storage free **1.3G -> 12G**, root **31G**. ~28G reclaimed from the failed V2 port.
+
+## Second trash sweep (fresh, read-only, nothing deleted)
+
+### Safe build/staging candidates (~32G)
+| Path | Size | Reason |
+|---|---:|---|
+| `Data Storage/opencode-v8super/` | ~14G | Superseded V8 `super.img` + `super.img.zst`; V8 ZIP retained separately; hash differs from active V10 `out/super.img` |
+| `Windows-SSD/v10/work/pack/zip-stage/` | ~6.3G | 17 `super.N.zst` chunks already folded into final `ColorOS-17-Starlight-V10.zip`; keep `out/` and the zip |
+| `Windows-SSD/v10-images/v8-raw/` | ~6.1G | Superseded V8 partition images; only a symlink points here |
+| `Windows-SSD/v10/work/pack/legacy/super.img.zst` | ~5.8G | Pre-rev5 single-chunk super, superseded by final 17-chunk zip |
+
+### Home/root candidates (~2.4G confident)
+- `.omniroute/db_backups/…_pre-migration.sqlite` 1.15G — migration safety copy, system-managed, confirm before deleting.
+- `opencode-rollback-backup-2026-11-03/` 506M — dated v2 rollback snapshot (remaining after the 23G DB was deleted).
+- `.local/bin/opencode-1.19.5.bak` and `opencode.v1.19.5.bak-2026-11-09` 204M each — byte-identical duplicates, superseded by active 1.19.6.
+- `opencode-v1` 204M and `t030/` 220M — superseded binary / VNDK extraction, uncertain if still used as porting input.
+- Downloads `(1)` copies of `Zygisk Next-v1.5.2` and `LSPosed-v2.2.1` (~12M), `.omniroute.bak` 2.4M, stale `.bak`/corrupt history files.
+
+### Small/low-risk trash
+Windows `$Recycle.Bin` 28M, Data Storage `$RECYCLE.BIN` 20K, `found.000` 924K, `cos17-work/` 1.3M, stale `.Trash-1000` metadata 211B.
+
+### Risky / do not touch yet
+- `Data Storage/miui_SWEETGlobal_V14.0.9.0…zip` 3.8G — verified exact duplicate of the copy in `Sweet Backup`, but firmware-ZIP keep-policy applies; needs explicit waiver.
+- `Windows-SSD/v9build.ext4` — `stat` returns Input/output error (bad sector); size unverifiable, check disk health first.
+
+### Approved cleanup of the four safe build/staging candidates (same day)
+Deleted exactly:
+- `Data Storage/opencode-v8super/` (~14G)
+- `Windows-SSD/v10/work/pack/zip-stage/` (~6.3G)
+- `Windows-SSD/v10-images/v8-raw/` (~6.1G)
+- `Windows-SSD/v10/work/pack/legacy/super.img.zst` (~5.8G)
+
+Result: Windows SSD free **34G -> 52G**, Data Storage free **12G -> 25G**, root **32G**. ~32G reclaimed.
+
+Keep-items verified after deletion:
+- `Windows-SSD/v10/work/pack/ColorOS-17-Starlight-V10.zip` — 6.3G, present
+- `roms/coloros/build/final/ColorOS-17-Starlight-V8.zip` — 5.7G, present
+- `Downloads/ColorOS17-sweet-v176-20261124.zip` — 8.5G, present
+- Base/firmware zips and OPPO bases untouched.
+
+No files were deleted in the survey itself; the deletions above were explicitly approved.

@@ -29,6 +29,28 @@ The runtime overlay, video bind, and link helper are applied with scripts.
   small accessibility helper. The whole OTA card is not hijacked.
 - The ColorOS `17.0` version label remains, so the result reads
   **STARLIGHT / 17.0 / Developer: starlight**.
+- **Custom banner video:** tap the About banner **three times quickly** to open
+  the gallery video picker. The selected video loops in an overlay placed over
+  the banner bounds, using the accessibility overlay type — no root at tap
+  time and no `SYSTEM_ALERT_WINDOW` grant. It closes when you leave Settings.
+  The `Developer: starlight` pill still opens GitHub.
+
+## Custom banner video (helper v1.2)
+
+The helper (`com.starlight.aboutlink`, versionCode 3) now listens for both
+`TYPE_VIEW_CLICKED` and `TYPE_WINDOW_STATE_CHANGED` from `com.android.settings`.
+Three clicks within 900 ms on a banner node (ImageView/VideoView, or a view id
+containing `about_device_top`, `banner` or `video`) launch `VideoPickActivity`.
+That activity opens `ACTION_GET_CONTENT` with `video/*`, keeps a persistable
+read grant, stores the URI in `about_prefs`, and broadcasts back to the service.
+The service then adds a looping `VideoView` with
+`TYPE_ACCESSIBILITY_OVERLAY` at the banner's screen bounds and removes it when
+Settings loses foreground.
+
+Re-run `scripts/apply.sh` after updating the helper APK; `pm install -r`
+upgrades v1.1 to v1.2 and the accessibility service is re-enabled. Selected
+URI persists across reboots in the helper's SharedPreferences; tap three times
+again to replace it.
 - The dancing girl is composited into both the static background and the video,
   with a cyan aura, pulsing ground light, and orbital motes. The original
   275-frame GIF is preserved at `assets/huiyeji.gif`.

@@ -85,10 +85,16 @@ helper:
   package: com.starlight.aboutlink
   service: com.starlight.aboutlink.AboutLinkService
   apk: assets/StarlightAboutLink.apk
-  version: 1.1 (versionCode 2)
+  version: 1.2 (versionCode 3)
   source: helper/src/com/starlight/aboutlink/AboutLinkService.java
-  trigger: 'TYPE_VIEW_CLICKED from com.android.settings with "Developer: starlight"'
+  pick_activity: com.starlight.aboutlink.VideoPickActivity
+  trigger: 'TYPE_VIEW_CLICKED from com.android.settings with "Developer: starlight"; three quick taps on the About banner node'
   action: ACTION_VIEW https://github.com/starlightmii
+  custom_video: >-
+    Triple-tapping the About banner opens a video picker; the chosen URI is
+    saved in SharedPreferences and played in a TYPE_ACCESSIBILITY_OVERLAY
+    VideoView positioned over the banner bounds, looping until Settings loses
+    foreground. No root or SYSTEM_ALERT_WINDOW permission is needed.
   install: pm install -r plus cmd package unstop from apply.sh
   enable: >-
     enabled_accessibility_services, preserving existing services; an already
@@ -103,7 +109,7 @@ verification:
   - "v2 live screenshot shows the HUD, STARLIGHT wordmark, 17.0, dancing girl, and Developer: starlight on the About card."
   - "Six live v2 captures at 0.8 s intervals show the girl dance, orbit, pulse rings, and HUD scan."
   - "Tapping the Developer pill opened mark.via.gp with title 'Starlightmii (Starlightmii) · GitHub'; screenshot saved as screenshots/about-starlight-github-link.png."
-  - "The helper package v1.1 is installed, unstopped, and AboutLinkService is bound with TYPE_VIEW_CLICKED."
+  - "The helper package v1.2 is installed, unstopped, and AboutLinkService is bound with TYPE_VIEW_CLICKED and TYPE_WINDOW_STATE_CHANGED."
   - "remove.sh followed by apply.sh re-enabled the helper and the Developer pill reopened GitHub; Crashed services stayed empty."
   - "apply.sh clears a stale helper stop/crash state with cmd package unstop and a remove/re-add of the accessibility service."
   - "The root namespace keeps the original ColorOS1506.mp4 (3,650,928 bytes, md5 5b021706b5510682b591ec5cf0d41512); the zygote64 namespace sees the 13 MB Starlight video (md5 5fbe054c7f4fb6005f2bad9fd1f21f18)."
@@ -136,13 +142,13 @@ artifacts:
     role: fabricated-overlay resource map template
     sha256: 86f10f3d2fbd1f25fc7489ff3a297ec8572d4d3e80e55a05b8b9354afe4900d3
   - path: assets/StarlightAboutLink.apk
-    role: signed accessibility helper v1.1 for the GitHub click
-    sha256: 3801ca6940bff9115842a371423f9d22226545fa338a7866ee4caa716d40a8f0
+    role: signed accessibility helper v1.2 for GitHub click + triple-tap custom banner video
+    sha256: 2de4635c2f1d132dbf3b6a7af2fd0cb5c5a8f7c0b867865063da559576c5929b
   - path: helper/src/com/starlight/aboutlink/AboutLinkService.java
     role: helper source; event-text matching without window content
     sha256: 90495b7f679ab86ced8358ccc2b0eb154aeb3651014bb6f644a3eb284642f25c
   - path: helper/AndroidManifest.xml
-    role: helper package manifest, versionCode 2 / versionName 1.1
+    role: helper package manifest, versionCode 3 / versionName 1.2
     sha256: f643bdfc44a100fc15290e414d9e8fc565ca65f6130d63fe44a64601ca877d78
   - path: helper/res/xml/about_link_service.xml
     role: accessibility service config; no window-content access

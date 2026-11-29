@@ -49,3 +49,7 @@ opencode.json.backup-*
 # Oversized release binaries (kept local, not pushed)
 release/Starlight-ColorUI-Unified-v1.0.zip
 release/Starlight-ColorUI-Unified-v2.0.zip
+
+# Starlight ColorUI unified module — oversized binaries kept local / shipped via release asset
+roms/coloros/fixes/starlight-colorui-unified/release/
+roms/coloros/fixes/starlight-colorui-unified/assets/wallpapers/big.mp4

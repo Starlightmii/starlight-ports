@@ -1,0 +1,16 @@
+(type cos_keybox_file)
+(roletype object_r cos_keybox_file)
+(typeattributeset file_type (cos_keybox_file))
+(allow gmscore_app cos_keybox_file (file (read open getattr)))
+(allow priv_app_all cos_keybox_file (file (read open getattr)))
+(allow untrusted_app_all cos_keybox_file (file (read open getattr)))
+(allow hal_oplus_port cos_keybox_file (file (ioctl read write create getattr setattr lock append map unlink rename open relabelfrom relabelto)))
+===
+ro.appcompat_override.          u:object_r:exported3_system_prop:s0
+===
+
+u:object_r:cos_keybox_file:s0     /system/etc/security/cos_attest.xml
+
+/data/misc/oplus_hal:
+u:object_r:oplus_hal_data_file:s0 face
+u:object_r:oplus_hal_data_file:s0 tp_gesture_state

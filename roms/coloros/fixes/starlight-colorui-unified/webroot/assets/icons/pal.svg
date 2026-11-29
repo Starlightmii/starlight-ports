@@ -1,0 +1,12 @@
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="palGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d8d" />
+      <stop offset="100%" stop-color="#9d4edd" />
+    </linearGradient>
+  </defs>
+  <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 14.5 5 15 6.5 15C8 15 8 13.5 8 12C8 10.5 9 9 11 9C13 9 13.5 10.5 13.5 12C13.5 14.5 16 15 17.5 15C19 15 21 14.5 21 12" stroke="url(#palGrad)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="7.5" cy="9.5" r="1.5" fill="#00f2fe" />
+  <circle cx="10.5" cy="6.5" r="1.5" fill="#ff4d8d" />
+  <circle cx="15.5" cy="7.5" r="1.5" fill="#9d4edd" />
+</svg>

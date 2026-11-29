@@ -1,0 +1,15 @@
+Linux localhost 4.14.357-openela-VantomKernel #3 SMP PREEMPT Wed Nov 25 07:44:17 UTC 2026 aarch64 Toybox
+===
+ramoops_memreserve=4M rcu_nocbs=0-7 noirqdebug androidboot.hardware=qcom service_locator.enable=1 loop.max_part=7 androidboot.selinux=enforcing androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=dd89fda1 androidboot.ramdump=disable androidboot.secureboot=1 androidboot.cpuid=0xccae8c45 androidboot.hwversion=10.29.0 androidboot.cert=M2101K6I androidboot.camera.config=0 androidboot.hwc=INDIA androidboot.hwlevel=MP androidboot.product.hardware.sku=pro log_buf_len=2M loglevel=6 androidboot.baseband=msm msm_drm.dsi_display0=dsi_k6_38_0c_0a_fhd_dsc_video_display: androidboot.dtbo_idx=0 androidboot.dtb_idx=0 androidboot.batt_verified_result=11 androidboot.profile_vendor_id=0B androidboot.dp=0x0
+===
+OnePlus/CPH2573IN/OP595DL1:17/CP2A.260605.016/U.R4T3.22751b6_43faa1_435e14:user/release-keys
+1
+0
+===
+nomount
+rezygisk
+zygisk_lsposed
+===
+c30c81e3d3cb9a704bad6bfb4915f5dc38b5972324d6672e4de36108d97dbe76  /system/etc/security/cos_attest.xml
+7b3070a5f421b503ed9e88614dad1ec237a98c035927150ded315850e7959862  /system/framework/cos-keybox.jar
+0664b6ac01589760aa0945c0744c3d69b62e13d9317587a8d009426eb7d671b8  /system/etc/init/z_debug_oops.rc

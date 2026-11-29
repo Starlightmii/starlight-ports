@@ -1,0 +1,12 @@
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d8d" />
+      <stop offset="100%" stop-color="#9d4edd" />
+    </linearGradient>
+  </defs>
+  <path d="M4 20L16 8" stroke="url(#wandGrad)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M15 5L17 9L21 11L17 13L15 17L13 13L9 11L13 9L15 5Z" fill="#ffffff" />
+  <path d="M6 4L7 6L9 7L7 8L6 10L5 8L3 7L5 6L6 4Z" fill="url(#wandGrad)" />
+  <circle cx="19" cy="4" r="1.5" fill="#00f2fe" />
+</svg>

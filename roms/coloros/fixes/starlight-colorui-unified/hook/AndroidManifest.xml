@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.starlight.colorui"
+    android:versionCode="2"
+    android:versionName="v2.0">
+    <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="35" />
+    <application android:label="Starlight ColorUI Hook"
+        android:hasCode="true" android:allowBackup="false" />
+</manifest>
