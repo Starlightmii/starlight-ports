@@ -14,6 +14,11 @@ mkdir -p "$DATA/logs"
 log() { echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 
 log "playlistd start (interval=${INTERVAL}s)"
+# Opt-in only: without hold_cycle=1 this daemon must not override the hold.
+if [ "$(grep -m1 '^hold_cycle=1$' "$CFG" 2>/dev/null)" != "hold_cycle=1" ]; then
+  log "playlistd disabled (hold_cycle != 1); exiting"
+  exit 0
+fi
 
 while :; do
   h=$(grep -m1 '^hold=' "$CFG" 2>/dev/null | cut -d= -f2-)

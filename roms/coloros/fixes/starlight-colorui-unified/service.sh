@@ -30,7 +30,8 @@ pm grant com.android.systemui android.permission.READ_CONTACTS 2>/dev/null
   cat "$DATA/config.conf" 2>/dev/null
 } >> "$DATA/logs/service.log" 2>&1
 
-# Start hold-playlist daemon (background; cycles hold through default live walls)
-if [ -f "$MODDIR/tools/playlistd.sh" ]; then
+# Start hold-playlist daemon only when explicitly enabled (hold_cycle=1).
+# Off by default — otherwise it auto-cycles and overrides the chosen hold.
+if [ -f "$MODDIR/tools/playlistd.sh" ] && grep -q '^hold_cycle=1$' "$DATA/config.conf" 2>/dev/null; then
   ( MODDIR="$MODDIR" nohup sh "$MODDIR/tools/playlistd.sh" >/dev/null 2>&1 & ) 2>/dev/null || true
 fi
