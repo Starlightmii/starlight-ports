@@ -269,3 +269,12 @@ vendor_boot:
       SettingsIntelligence: {apk: apps/oplus/SettingsIntelligence.apk, size: 8MB}
       SettingsProvider: {apk: apps/oplus/SettingsProvider.apk, size: 6MB}
       WirelessSettings: {apk: apps/oplus/WirelessSettings.apk, size: 24MB}
+# ── Vendor drivers / HAL libraries (call, SMS, BT, WiFi, IR, sensors, firmware) ──
+drivers:
+  overview: vendor-boot/vendor/drivers/README.md
+  lib64_hw: {dir: vendor-boot/vendor/drivers/lib64-hw, count: 37, note: 64-bit HAL impl libs (audio/bt/camera/sensors/fp/hwcomposer/vibrator/gnss/gatekeeper)}
+  lib_hw: {dir: vendor-boot/vendor/drivers/lib-hw, count: 23, note: 32-bit HAL impl libs}
+  ril: {dir: vendor-boot/vendor/drivers/ril, count: 89, note: radio HAL 1.0-1.5 + QMI + IMS + cne + qcril}
+  bluetooth: {dir: vendor-boot/vendor/drivers/bluetooth, count: 9}
+  wifi: {dir: vendor-boot/vendor/drivers/wifi, count: 10}
+  firmware: {dir: vendor-boot/vendor/drivers/firmware, count: 674, note: modem_pr/wlan/gpu/awinic/bt_firmware}
