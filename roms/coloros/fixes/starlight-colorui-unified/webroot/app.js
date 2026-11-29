@@ -555,11 +555,10 @@
         btn('wallpaper off', 'Disable overlay') +
         fileBtn('wallpaper', 'Import MP4', ICONS.image) + `</div>`) +
         card(title('Hold video', 'Instant', ICONS.play) +
-        `<div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px" title="Built-in hold videos are silent so their audio does not mix with the banner. Imported holds keep their own audio.">Plays when you long-press the Settings banner. Built-in holds are silent so their audio does not mix with the banner; imported holds keep their own audio.</div>` +
+        `<div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px" title="Built-in hold videos are silent so their audio does not mix with the banner.">Plays when you long-press the Settings banner. Built-in holds are silent so their audio does not mix with the banner.</div>` +
         choiceGrid(HOLDS, 'data-hold', 'hold', true) +
         `<div class="btn-row" style="margin-top:14px">` +
-        btn('hold theme', 'Disable Hold Video') +
-        fileBtn('hold', 'Import MP4 (Max 15s)', ICONS.tray) + `</div>`) +
+        btn('hold theme', 'Disable Hold Video') + `</div>`) +
         card(title('Hold status', 'Live', ICONS.info) +
           `<div class="control-list">` +
           item('Active Hold RRO', status.hold || 'theme', '<span class="metric-label">Enabled</span>') +
