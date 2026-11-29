@@ -411,9 +411,8 @@ bootanim_strip() {
     _out="$_fd/$_i.$_ext"
     if unzip -p "$_z" "$_f" 2>/dev/null > "$_out" && [ -s "$_out" ]; then
       chmod 0644 "$_out" 2>/dev/null
-      _v=$(stat -c '%Y' "$_out" 2>/dev/null || date +%s)
       [ "$_first" = "1" ] || printf ','
-      printf '"assets/boot/frames/%s/%s.%s?v=%s"' "$_id" "$_i" "$_ext" "$_v"
+      printf '"assets/boot/frames/%s/%s.%s"' "$_id" "$_i" "$_ext"
       _first=0
     fi
     _i=$((_i + 1))

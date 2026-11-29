@@ -461,6 +461,10 @@
       `</div></div>` +
       `<div class="btn-row" style="margin-top:12px"><button class="liquid-btn" id="bootPreviewToggle" type="button">Pause</button>` +
       btn('reboot', 'Reboot', ICONS.pow) + `</div>`);
+    host.querySelectorAll('.boot-layer').forEach(img => img.addEventListener('error', () => {
+      const still = bootStillFor(name);
+      if (still) host.innerHTML = `<img src="${esc(still)}" alt="" style="display:block;width:100%;max-height:360px;object-fit:contain;border-radius:16px;background:#000">`;
+    }));
     const toggle = document.getElementById('bootPreviewToggle');
     if (toggle) toggle.onclick = () => {
       bootPreviewPaused = !bootPreviewPaused;
