@@ -105,9 +105,6 @@ build_hold() {
   local name=$2
   local video=$3
   [ -f "$video" ] || { echo "Missing hold video $name: $video" >&2; return 1; }
-  local audio_streams
-  audio_streams=$("$FFPROBE" -v error -select_streams a -show_entries stream=index -of csv=p=0 "$video" 2>/dev/null | tr -d '[:space:]')
-  [ -z "$audio_streams" ] || { echo "Refusing to build hold video $name: $video has audio stream(s)" >&2; return 1; }
   local res="$BUILD/hold_${name}_res"
   mkdir -p "$res/raw"
   cp "$video" "$res/raw/about_device_easter_egg_video.mp4"
@@ -115,13 +112,13 @@ build_hold() {
     "$MOD/system/product/overlay/StarlightHold${name}.apk"
 }
 
-build_hold com.starlight.hold.stock Stock "$MOD/assets/hold/stock.mp4"
-build_hold com.starlight.hold.starlight Starlight "$MOD/assets/hold/starlight.mp4"
-build_hold com.starlight.hold.galaxy Galaxy "$MOD/assets/hold_full/galaxy.mp4"
-build_hold com.starlight.hold.base Base "$MOD/assets/hold_full/base.mp4"
-build_hold com.starlight.hold.big Big "$MOD/assets/hold_full/big.mp4"
-build_hold com.starlight.hold.pui_v3 PuiV3 "$MOD/assets/hold_full/pui_v3.mp4"
-build_hold com.starlight.hold.pui_material PuiMaterial "$MOD/assets/hold_full/pui_material.mp4"
+build_hold com.starlight.hold.stock Stock /tmp/opencode/hold_audio/stock.mp4
+build_hold com.starlight.hold.starlight Starlight /tmp/opencode/hold_audio/starlight.mp4
+build_hold com.starlight.hold.galaxy Galaxy /tmp/opencode/hold_audio/galaxy.mp4
+build_hold com.starlight.hold.base Base /tmp/opencode/hold_audio/base.mp4
+build_hold com.starlight.hold.big Big /tmp/opencode/hold_audio/big.mp4
+build_hold com.starlight.hold.pui_v3 PuiV3 /tmp/opencode/hold_audio/pui_v3.mp4
+build_hold com.starlight.hold.pui_material PuiMaterial /tmp/opencode/hold_audio/pui_material.mp4
 
 echo
 echo "RROs written to $MOD/system/product/overlay"
