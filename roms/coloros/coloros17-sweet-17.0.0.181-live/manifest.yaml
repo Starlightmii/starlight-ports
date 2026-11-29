@@ -200,3 +200,7 @@ vendor_boot:
     vintf_target_level: 7
     vendor_fp: "Redmi/sweet_global/sweet:13/V14.0.9.0.TKFMIXM"
     property_source_order: "odm,vendor,product,system_ext,system"
+    camera_sensor_libs: vendor-boot/vendor/camera/   # 37 files, s5kgw3/s5khm2 etc - tint-fix + working camera deps
+    hal_binaries: vendor-boot/vendor/hal-bin/        # all 32 vendor HAL service binaries
+    audio: vendor-boot/vendor/audio/
+    firmware_props: vendor-boot/vendor/firmware_props.txt

@@ -96,3 +96,17 @@ vendor service sandboxes.
 - The fstab (boot + vendor) shows the winning separate-partition `my_*` layout + overlayfs.
 - The vbmeta confirms AVB flags 3 (top) / 0 (system).
 - Vendor sepolicy `202604` + target-level 7 is the current glue target.
+
+## Vendor binaries & assets (the unique, porting-critical pieces)
+
+| path | what | size |
+|------|------|------|
+| `vendor/camera/` | **camera sensor libs + tuned/sensormodule bins** (37 files) — the `s5kgw3`/`s5khm2` sensor libs the tint-fix and working camera depend on | 209M |
+| `vendor/hal-bin/` | all 32 vendor HAL service binaries (`/vendor/bin/hw/`) | 7.2M |
+| `vendor/audio/` | soundfx libs (13) + audio/etc config | small |
+| `vendor/firmware_props.txt` | modem/baseband/radio/RIL props | — |
+| `vendor/props/vendor_build.prop` | vendor build.prop | — |
+
+These are the pieces the ledger says matter: the camera sensor libs (GW3/HM2 variants) are
+exactly what makes a ported camera work on sweetin, and the HAL binaries are the service
+executables the init rc refers to.
