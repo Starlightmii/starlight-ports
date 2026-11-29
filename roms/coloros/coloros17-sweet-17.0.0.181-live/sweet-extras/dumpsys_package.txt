@@ -1,0 +1,117 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      com.android.settings.MANUFACTURER_APPLICATION_SETTING:
+        9659f7f com.cos.sweetextras/.SweetExtrasActivity filter 217cb4c
+          Action: "com.android.settings.MANUFACTURER_APPLICATION_SETTING"
+          Category: "android.intent.category.DEFAULT"
+        cdae795 com.cos.sweetextras/.SweetExtrasSystemAlias filter e0230aa
+          Action: "com.android.settings.MANUFACTURER_APPLICATION_SETTING"
+          Category: "android.intent.category.DEFAULT"
+
+Domain verification status:
+
+Key Set Manager:
+  [com.cos.sweetextras]
+      Signing KeySets: 6
+
+Packages:
+  Package [com.cos.sweetextras] (72dc5f7):
+    appId=10404
+    pccId=-1
+    pkg=Package{4d8bc64 com.cos.sweetextras}
+    codePath=/system_ext/priv-app/CosSweetExtras
+    resourcePath=/system_ext/priv-app/CosSweetExtras
+    legacyNativeLibraryDir=/system_ext/priv-app/CosSweetExtras/lib
+    extractNativeLibs=true
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=3 minSdk=33 targetSdk=35
+    minExtensionVersions=[]
+    versionName=1.2
+    hiddenApiEnforcementPolicy=0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVILEGED SYSTEM_EXT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=1970-01-01 05:30:00
+    lastUpdateTime=2026-11-26 09:24:19
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=null
+    originatingPackageName=null
+    packageSource=0
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{306decd version:3, signatures:[b4addb29], past signatures:[]}
+    oplusSignaturesInfoPlus=[com.cos.sweetextras] Fingerprint:C8A2E9BCCF597C2FB6DC66BEE293FC13F2FC47EC77BC6B2B0D52C11F51192AB8 SignatureAlgorithm:MD5withRSA SignType:UNKNOWN
+    allowArchive=true
+    installPermissionsFixed=false
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVILEGED SYSTEM_EXT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    requested permissions:
+      android.permission.WRITE_SETTINGS
+      android.permission.ACCESS_LOCAL_NETWORK
+      android.permission.CLEAR_APP_USER_DATA
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE
+      android.permission.INTERNET
+      com.oplus.permission.safe.SETTINGS_SEARCH
+      android.permission.WRITE_SECURE_SETTINGS
+      com.oppo.permission.safe.SETTINGS_SEARCH
+      com.oppo.permission.safe.SETTINGS
+      com.oplus.permission.safe.SETTINGS
+      android.permission.REBOOT
+      android.permission.FORCE_STOP_PACKAGES
+      android.permission.QUERY_ALL_PACKAGES
+    install permissions:
+      android.permission.WRITE_SETTINGS: granted=true
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.INTERNET: granted=true
+      com.oplus.permission.safe.SETTINGS_SEARCH: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      com.oppo.permission.safe.SETTINGS_SEARCH: granted=true
+      com.oppo.permission.safe.SETTINGS: granted=true
+      com.oplus.permission.safe.SETTINGS: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+    User 0: ceDataInode=935 deDataInode=20014 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 ofs=0 pdm=false instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.cos.sweetextras
+      firstInstallTime=2026-11-26 09:24:19
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-ASYG.frro
+        /data/resource-cache/com.android.systemui-accent-w1Qx.frro
+        /data/resource-cache/com.android.systemui-dynamic-uQLT.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      gids=[3003]
+      runtime permissions:
+        android.permission.ACCESS_LOCAL_NETWORK: granted=true, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+  queryable via interaction:
+    User 0:
+      [com.android.localtransport,com.android.DeviceAsWebcam,com.oplus.bttestmode,com.oplus.qualityprotect,com.qualcomm.qti.xrvd.service,com.android.location.fused,oplus,android,vendor.qti.frameworks.utils,com.oplus.athena,com.android.settings,com.android.dynsystem,com.android.server.telecom,com.android.providers.settings,com.oplus.subsys,com.oplus.wifibackuprestore,com.heytap.mcs,com.oplus.obrain,com.oplus.trafficmonitor,com.oplus.appplatform,com.oplus.powermonitor,com.android.inputdevices,com.oplus.atlas,com.android.keychain,com.oplus.sauhelper,com.oplus.sau,com.oplus.healthservice,com.oplus.safecenter,com.oplus.engineermode,com.oplus.lfeh,com.oplus.battery,com.oplus.voice.crs,com.oplus.nearcomm,com.oplus.exsystemservice,com.oplus.owkservice,com.oplus.engineernetwork,com.oplus.olc,com.oplus.onetrace,com.oplus.wirelesssettings,com.oplus.audio.effectcenter,com.oplus.stdid,com.oplus.mediaturbo,com.oplus.notificationmanager,com.oplus.appbooster,com.oplus.logkit,com.oplus.postmanservice,com.oplus.securitypermission,com.wapi.wapicertmanage]:
+        com.cos.sweetextras
+      com.google.android.inputmethod.latin:
+        com.cos.sweetextras
+  queryable via uses-library:
+
+Dexopt state:
+  [com.cos.sweetextras]
+    path: /system_ext/priv-app/CosSweetExtras/CosSweetExtras.apk
+      arm64: [status=verify] [reason=bg-dexopt] [primary-abi]
+        [location is /data/dalvik-cache/arm64/system_ext@priv-app@CosSweetExtras@CosSweetExtras.apk@classes.dex]

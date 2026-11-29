@@ -1,0 +1,12 @@
+package g3;
+
+import java.io.IOException;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class j extends IOException {
+    private static final long serialVersionUID = 1;
+
+    public j() {
+        super("Unexpectedly reached end of a file");
+    }
+}

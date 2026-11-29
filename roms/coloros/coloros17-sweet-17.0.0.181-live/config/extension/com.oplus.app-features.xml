@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+	<app_feature name="com.opus.systemui.disable_qs_list" args="String:weixinpay,osie,lris"/>
+	<app_feature name="os.charge.settings.wirelesscharge.support"/>
+	<app_feature name="com.oplus.battery.wireless.charging.notificate" args="int:2"/>
+	<app_feature name="com.android.launcher.gc_when_user_present" args="boolean:true"/>
+	<app_feature name="com.android.launcher.DISABLE_USE_NEW_LAYOUT"/>
+	<app_feature name="com.oplus.mediacontroller.fluidConfig" args="String:{&quot;statusbar_enable_default&quot;:1}"/>
+	<app_feature name="os.charge.settings.wirelesschargingcoil.position" args="float:0.4369"/>
+	<app_feature name="com.oplus.humming_bird_enable"/>
+	<app_feature name="com.oplus.battery.whitelist_vowifi" args="boolean:false"/>
+	<app_feature name="com.oplus.mediaturbo.service"/>
+	<app_feature name="os.charge.settings.wirelesscharging.power" args="int:50"/>
+	<app_feature name="com.oplus.note.aigc.ai_rewrtie.support" args="boolean:true"/>
+	<app_feature name="com.oplus.directservice.aitoolbox_enable" args="boolean:true"/>
+	<app_feature name="com.android.systemui.qs_deform_enable" args="boolean:true"/>
+	<app_feature name="com.android.launcher.packages_to_hide" args="StringList:pkgs">
+		<StringList name="pkgs" args="com.redteamobile.roaming"/>
+	</app_feature>
+	<app_feature name="com.oplus.systemui.panoramic_aod.enable" args="boolean:true"/>
+	<app_feature name="com.oplus.dmp.aiask_enable" args="int:1"/>
+	<app_feature name="oplus.aod.wakebyclick.support" args="boolean:true"/>
+	<app_feature name="oplus.memory.snapshot_scale" args="String:8-0.7|12-0.7|16-0.7"/>
+	<app_feature name="com.oplus.mediaturbo.transcoding" args="boolean:true"/>
+	<app_feature name="os.graphic.gallery.collage.livephoto" args="boolean:true"/>
+	<app_feature name="com.oplus.fullscene_plc_charge.support" args="boolean:true"/>
+	<app_feature name="com.oplus.text.qrcode.not_support" args="boolean:true"/>
+	<app_feature name="com.oplus.qrcode.not_support" args="boolean:false"/>
+	<app_feature name="com.oplus.actionbutton_title_unified_show" args="boolean:true"/>
+	<app_feature name="com.oplus.actionbutton_title_unified_show_ENABLE" args="boolean:true"/>
+	<app_feature name="oplus.appfeature.networkless_audiovolume_config" args="int:0"/>
+	<app_feature name="com.android.settings.disable_multi_user_low_mem" args="boolean:false"/>
+	<app_feature name="com.android.phone.oplus_dialer_enable"/>
+	<app_feature name="com.android.server.telecom.oplus_dialer_enable"/>
+	<app_feature name="com.android.mms.smart_message"/>
+	<app_feature name="com.android.mms.phone_number_recognition"/>
+	<app_feature name="com.android.contacts.number_recognition"/>
+	<app_feature name="com.android.incallui.number_recognition"/>
+	<app_feature name="com.android.phone.number_recognition"/>
+	<app_feature name="com.oplus.blacklistapp.number_recognition"/>
+	<app_feature name="com.oplus.weather.light_os" args="boolean:true"/>
+</extend_features>
+<!-- Timestamp 2026-10-23T21:42:18 #970b4d26-e449-4b90-80d5-0264ccdd3173 -->

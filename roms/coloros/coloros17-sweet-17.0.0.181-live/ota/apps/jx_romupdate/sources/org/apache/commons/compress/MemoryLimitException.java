@@ -1,0 +1,35 @@
+package org.apache.commons.compress;
+
+import java.io.IOException;
+
+/* JADX INFO: compiled from: r8-map-id-b565cb26f39f3c231e5f1151eb1cd89d1c12d6915f88cf936615615b1226768a */
+/* JADX INFO: loaded from: classes.dex */
+public class MemoryLimitException extends IOException {
+    private static final long serialVersionUID = 1;
+    private final int memoryLimitInKb;
+    private final long memoryNeededInKb;
+
+    public MemoryLimitException(long j, int i) {
+        super(buildMessage(j, i));
+        this.memoryNeededInKb = j;
+        this.memoryLimitInKb = i;
+    }
+
+    private static String buildMessage(long j, int i) {
+        return j + " kb of memory would be needed; limit was " + i + " kb. If the file is not corrupt, consider increasing the memory limit.";
+    }
+
+    public int getMemoryLimitInKb() {
+        return this.memoryLimitInKb;
+    }
+
+    public long getMemoryNeededInKb() {
+        return this.memoryNeededInKb;
+    }
+
+    public MemoryLimitException(long j, int i, Exception exc) {
+        super(buildMessage(j, i), exc);
+        this.memoryNeededInKb = j;
+        this.memoryLimitInKb = i;
+    }
+}

@@ -1,0 +1,24 @@
+package com.google.android.material.datepicker;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class d implements g {
+    @Override // com.google.android.material.datepicker.g
+    public final boolean a(ArrayList arrayList, long j2) {
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            CalendarConstraints.DateValidator dateValidator = (CalendarConstraints.DateValidator) it.next();
+            if (dateValidator != null && dateValidator.e(j2)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // com.google.android.material.datepicker.g
+    public final int getId() {
+        return 1;
+    }
+}

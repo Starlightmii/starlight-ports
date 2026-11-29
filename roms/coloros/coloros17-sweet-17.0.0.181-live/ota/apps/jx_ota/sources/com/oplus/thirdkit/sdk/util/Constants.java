@@ -1,0 +1,63 @@
+package com.oplus.thirdkit.sdk.util;
+
+import android.net.Uri;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class Constants {
+    public static final int ALWAYS_ASK_ACCESS_16_0 = 0;
+    public static final int ALWAYS_ASK_ACCESS_16_1 = -10000;
+    public static final String AUTHORITY = "com.oplus.thirdkit";
+    public static final String ERROR_NO_SWITCH_CLOSE = "t8";
+    public static final String ERROR_NO_SWITCH_OPEN = "t7";
+    public static final String ERROR_NO_UNSUPPORTED = "t2";
+    public static final String FAULT_SCAN_DETECTION = "020205";
+    public static final String FAULT_SCAN_REPAIR = "1710";
+    public static final int MAIN_APP_ACCESS_16_1 = 0;
+    public static final int MULTI_APP_ACCESS_SWITCH_NEED_REPAIR = 1;
+    public static final int MULTI_APP_ACCESS_SWITCH_OK = 0;
+    public static final String REPAIR_RESULT_FAILED = "FAILED";
+    public static final String REPAIR_RESULT_SUCCESS = "SUCCESS";
+    public static final int SETTINGS_DB_GLOBAL = 2;
+    public static final int SETTINGS_DB_SECURE = 1;
+    public static final int SETTINGS_DB_SYSTEM = 0;
+    public static final String SWITCH_DETECTION_APP_BATTERY_USAGE = "221507";
+    public static final String SWITCH_DETECTION_APP_DATA_SAVING = "221509";
+    public static final String SWITCH_DETECTION_APP_DATA_USAGE = "221508";
+    public static final String SWITCH_DETECTION_APP_HIDE = "221506";
+    public static final String SWITCH_DETECTION_APP_NOTIFICATION = "221505";
+    public static final String SWITCH_DETECTION_DEEP_SLEEP = "221502";
+    public static final String SWITCH_DETECTION_DEEP_SLEEP_OPTIMIZE = "170107";
+    public static final String SWITCH_DETECTION_MULTI_APP = "170601";
+    public static final String SWITCH_DETECTION_MULTI_APP_ACCESS = "170602";
+    public static final String SWITCH_DETECTION_NOTIFICATION = "221501";
+    public static final String SWITCH_DETECTION_NOTIFICATION_APP = "170101";
+    public static final String SWITCH_DETECTION_NOTIFICATION_BADGE = "170108";
+    public static final String SWITCH_DETECTION_NOTIFICATION_FEEDBACK = "170106";
+    public static final String SWITCH_DETECTION_NOTIFICATION_WAKELOCK = "170105";
+    public static final String SWITCH_DETECTION_QS_NO_DISTURB = "221504";
+    public static final String SWITCH_DETECTION_VIDEO_BEAUTY = "170603";
+    public static final String SWITCH_DETECTION_WAKEUP_SCREEN = "221503";
+    public static final String SWITCH_DETECTION_ZEN_MODE = "170502";
+    public static final String SWITCH_DIAG_RESULT = "5";
+    public static final String SWITCH_REPAIR_APP_BATTERY_USAGE = "1507";
+    public static final String SWITCH_REPAIR_APP_DATA_SAVING = "1509";
+    public static final String SWITCH_REPAIR_APP_DATA_USAGE = "1508";
+    public static final String SWITCH_REPAIR_APP_HIDE = "1506";
+    public static final String SWITCH_REPAIR_APP_NOTIFICATION = "1505";
+    public static final String SWITCH_REPAIR_DEEP_SLEEP = "1502";
+    public static final String SWITCH_REPAIR_DEEP_SLEEP_OPTIMIZE = "1704";
+    public static final String SWITCH_REPAIR_MULTI_APP = "1707";
+    public static final String SWITCH_REPAIR_MULTI_APP_ACCESS = "1708";
+    public static final String SWITCH_REPAIR_NOTIFICATION = "1501";
+    public static final String SWITCH_REPAIR_NOTIFICATION_APP = "1701";
+    public static final String SWITCH_REPAIR_NOTIFICATION_BADGE = "1705";
+    public static final String SWITCH_REPAIR_NOTIFICATION_FEEDBACK = "1703";
+    public static final String SWITCH_REPAIR_NOTIFICATION_WAKELOCK = "1702";
+    public static final String SWITCH_REPAIR_QS_NO_DISTURB = "1504";
+    public static final String SWITCH_REPAIR_VIDEO_BEAUTY = "1709";
+    public static final String SWITCH_REPAIR_WAKEUP_SCREEN = "1503";
+    public static final String SWITCH_REPAIR_ZEN_MODE = "1706";
+    public static final int USER_ID_MULTI_APP = 999;
+    public static final Uri AUTHORITY_URI = Uri.parse("content://com.oplus.thirdkit");
+    public static final Uri AUTHORITY_EXTRA_URI = Uri.parse("content://com.oplus.thirdkit/extra");
+}

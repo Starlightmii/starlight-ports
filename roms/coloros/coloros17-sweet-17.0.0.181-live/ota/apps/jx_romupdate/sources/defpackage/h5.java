@@ -1,0 +1,27 @@
+package defpackage;
+
+import android.graphics.Color;
+
+/* JADX INFO: compiled from: r8-map-id-b565cb26f39f3c231e5f1151eb1cd89d1c12d6915f88cf936615615b1226768a */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class h5 {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        new ThreadLocal();
+    }
+
+    public static int a(int i, int i2) {
+        int iAlpha = Color.alpha(i2);
+        int iAlpha2 = Color.alpha(i);
+        int i3 = 255 - (((255 - iAlpha2) * (255 - iAlpha)) / 255);
+        return Color.argb(i3, b(Color.red(i), iAlpha2, Color.red(i2), iAlpha, i3), b(Color.green(i), iAlpha2, Color.green(i2), iAlpha, i3), b(Color.blue(i), iAlpha2, Color.blue(i2), iAlpha, i3));
+    }
+
+    public static int b(int i, int i2, int i3, int i4, int i5) {
+        if (i5 == 0) {
+            return 0;
+        }
+        return (((255 - i2) * (i3 * i4)) + ((i * 255) * i2)) / (i5 * 255);
+    }
+}

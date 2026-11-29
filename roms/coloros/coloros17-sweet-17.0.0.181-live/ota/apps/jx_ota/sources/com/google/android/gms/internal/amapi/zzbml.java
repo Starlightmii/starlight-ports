@@ -1,0 +1,6 @@
+package com.google.android.gms.internal.amapi;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface zzbml {
+    void zza(long j2);
+}

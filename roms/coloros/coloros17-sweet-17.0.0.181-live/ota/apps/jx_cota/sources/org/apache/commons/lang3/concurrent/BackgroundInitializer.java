@@ -1,0 +1,162 @@
+package org.apache.commons.lang3.concurrent;
+
+import java.util.concurrent.Callable;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import org.apache.commons.lang3.function.FailableConsumer;
+import org.apache.commons.lang3.function.FailableSupplier;
+
+/* JADX INFO: loaded from: classes.dex */
+public class BackgroundInitializer<T> extends AbstractConcurrentInitializer<T, Exception> {
+    private ExecutorService executor;
+    private ExecutorService externalExecutor;
+    private Future<T> future;
+
+    public static class Builder<I extends BackgroundInitializer<T>, T> extends AbstractConcurrentInitializer.AbstractBuilder<I, T, Builder<I, T>, Exception> {
+        private ExecutorService externalExecutor;
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public Builder<I, T> setExternalExecutor(ExecutorService executorService) {
+            this.externalExecutor = executorService;
+            return (Builder) asThis();
+        }
+
+        @Override // org.apache.commons.lang3.function.FailableSupplier
+        public I get() {
+            return (I) new BackgroundInitializer(getInitializer(), getCloser(), this.externalExecutor);
+        }
+    }
+
+    public final class InitializationTask implements Callable<T> {
+        private final ExecutorService execFinally;
+
+        public InitializationTask(ExecutorService executorService) {
+            this.execFinally = executorService;
+        }
+
+        @Override // java.util.concurrent.Callable
+        public T call() {
+            try {
+                return BackgroundInitializer.this.initialize();
+            } finally {
+                ExecutorService executorService = this.execFinally;
+                if (executorService != null) {
+                    executorService.shutdown();
+                }
+            }
+        }
+    }
+
+    public static <T> Builder<BackgroundInitializer<T>, T> builder() {
+        return new Builder<>();
+    }
+
+    private ExecutorService createExecutor() {
+        return Executors.newFixedThreadPool(getTaskCount());
+    }
+
+    private Callable<T> createTask(ExecutorService executorService) {
+        return new InitializationTask(executorService);
+    }
+
+    @Override // org.apache.commons.lang3.function.FailableSupplier
+    public T get() throws ConcurrentException {
+        try {
+            return getFuture().get();
+        } catch (InterruptedException e10) {
+            Thread.currentThread().interrupt();
+            throw new ConcurrentException(e10);
+        } catch (ExecutionException e11) {
+            ConcurrentUtils.handleCause(e11);
+            return null;
+        }
+    }
+
+    public final synchronized ExecutorService getActiveExecutor() {
+        return this.executor;
+    }
+
+    public final synchronized ExecutorService getExternalExecutor() {
+        return this.externalExecutor;
+    }
+
+    public synchronized Future<T> getFuture() {
+        Future<T> future;
+        future = this.future;
+        if (future == null) {
+            throw new IllegalStateException("start() must be called first!");
+        }
+        return future;
+    }
+
+    public int getTaskCount() {
+        return 1;
+    }
+
+    @Override // org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer
+    public Exception getTypedException(Exception exc) {
+        return new Exception(exc);
+    }
+
+    @Override // org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer
+    public synchronized boolean isInitialized() {
+        Future<T> future = this.future;
+        if (future == null || !future.isDone()) {
+            return false;
+        }
+        try {
+            this.future.get();
+            return true;
+        } catch (InterruptedException | CancellationException | ExecutionException unused) {
+            return false;
+        }
+    }
+
+    public synchronized boolean isStarted() {
+        return this.future != null;
+    }
+
+    public final synchronized void setExternalExecutor(ExecutorService executorService) {
+        if (isStarted()) {
+            throw new IllegalStateException("Cannot set ExecutorService after start()!");
+        }
+        this.externalExecutor = executorService;
+    }
+
+    public synchronized boolean start() {
+        ExecutorService executorServiceCreateExecutor;
+        try {
+            if (isStarted()) {
+                return false;
+            }
+            ExecutorService externalExecutor = getExternalExecutor();
+            this.executor = externalExecutor;
+            if (externalExecutor == null) {
+                executorServiceCreateExecutor = createExecutor();
+                this.executor = executorServiceCreateExecutor;
+            } else {
+                executorServiceCreateExecutor = null;
+            }
+            this.future = this.executor.submit(createTask(executorServiceCreateExecutor));
+            return true;
+        } catch (Throwable th) {
+            throw th;
+        }
+    }
+
+    public BackgroundInitializer() {
+        this(null);
+    }
+
+    public BackgroundInitializer(ExecutorService executorService) {
+        setExternalExecutor(executorService);
+    }
+
+    private BackgroundInitializer(FailableSupplier<T, ConcurrentException> failableSupplier, FailableConsumer<T, ConcurrentException> failableConsumer, ExecutorService executorService) {
+        super(failableSupplier, failableConsumer);
+        setExternalExecutor(executorService);
+    }
+}

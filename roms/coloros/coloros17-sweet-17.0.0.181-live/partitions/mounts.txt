@@ -1,0 +1,360 @@
+/dev/block/dm-0 on / type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/sda21 on /metadata type ext4 (rw,seclabel,nosuid,nodev,noatime,discard,data=ordered)
+/dev/block/dm-1 on /system_ext type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-2 on /product type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-5 on /vendor type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-12 on /odm type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-3 on /my_product type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-6 on /my_stock type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-7 on /my_region type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-4 on /my_manifest type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-8 on /my_engineering type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-9 on /my_carrier type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-10 on /my_bigball type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-11 on /my_heytap type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop0 on /bootstrap-apex/com.android.tzdata@371021100 type ext4 (ro,dirsync,seclabel,nodev,noatime,file=/system/apex/com.google.android.tzdata6.apex)
+/dev/block/loop1 on /bootstrap-apex/com.android.virt@370399999 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/data/apex/decompressed/com.android.permission@371017160.decompressed.apex)
+/dev/block/loop0 on /bootstrap-apex/com.android.tzdata type ext4 (ro,dirsync,seclabel,nodev,noatime,file=/system/apex/com.google.android.tzdata6.apex)
+/dev/block/loop1 on /bootstrap-apex/com.android.virt type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/data/apex/decompressed/com.android.permission@371017160.decompressed.apex)
+/dev/block/loop3 on /bootstrap-apex/com.android.i18n@1 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/data/apex/decompressed/com.android.extservices@370549343.decompressed.apex)
+/dev/block/loop3 on /bootstrap-apex/com.android.i18n type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/data/apex/decompressed/com.android.extservices@370549343.decompressed.apex)
+/dev/block/loop2 on /bootstrap-apex/com.android.runtime@1 type ext4 (ro,dirsync,seclabel,nodev,noatime,file=/data/apex/decompressed/com.android.os.statsd@371020260.decompressed.apex)
+/dev/block/loop2 on /bootstrap-apex/com.android.runtime type ext4 (ro,dirsync,seclabel,nodev,noatime,file=/data/apex/decompressed/com.android.os.statsd@371020260.decompressed.apex)
+/dev/block/sde48 on /vendor/dsp type ext4 (ro,seclabel,nosuid,nodev,noatime,data=ordered)
+/dev/block/sdf7 on /mnt/vendor/persist type ext4 (rw,seclabel,nosuid,nodev,noatime,data=ordered)
+/dev/block/dm-0 on /my_stock/etc/permissions/com.oplus.android-features.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/extension/config_processor_com.android.settings.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/config/app_v2.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/sys_oomadj_config.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_stock/etc/extension/sys_memory_nirvana_config.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_region/etc/extension/com.oplus.app-features.xml type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-5 on /odm/etc/dolby/multimedia_dolby_dax_default.xml type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /my_engineering/etc/security/otacerts.zip type erofs (ro,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-17 on /apex/com.android.scheduling@370549100 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-17 on /apex/com.android.scheduling type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-18 on /apex/com.android.resolv@371020260 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-18 on /apex/com.android.resolv type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop5 on /apex/com.google.android.gmssystem@13 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/data/apex/decompressed/com.android.webapp@370399999.decompressed.apex)
+/dev/block/loop5 on /apex/com.google.android.gmssystem type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/data/apex/decompressed/com.android.webapp@370399999.decompressed.apex)
+/dev/block/loop7 on /apex/com.android.compos@370399999 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop7 on /apex/com.android.compos type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-20 on /apex/com.android.permission@371017160 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-20 on /apex/com.android.permission type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-14 on /apex/com.android.wifi@371020840 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-14 on /apex/com.android.wifi type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-21 on /apex/com.android.ondevicepersonalization@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-21 on /apex/com.android.ondevicepersonalization type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-22 on /apex/com.android.cellbroadcast@371017160 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-22 on /apex/com.android.cellbroadcast type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-23 on /apex/com.android.neuralnetworks@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-23 on /apex/com.android.neuralnetworks type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-27 on /apex/com.android.media@371018040 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-27 on /apex/com.android.media type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-25 on /apex/com.android.rkpd@370549040 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-25 on /apex/com.android.rkpd type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-24 on /apex/com.android.mediaprovider@371513040 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-24 on /apex/com.android.mediaprovider type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-26 on /apex/com.android.os.statsd@371020260 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-26 on /apex/com.android.os.statsd type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-28 on /apex/com.android.uprobestats@371508080 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-28 on /apex/com.android.uprobestats type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-31 on /apex/com.android.ipsec@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-31 on /apex/com.android.ipsec type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-29 on /apex/com.android.adbd@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-29 on /apex/com.android.adbd type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-30 on /apex/com.android.media.swcodec@371018040 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-30 on /apex/com.android.media.swcodec type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-32 on /apex/com.android.adservices@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-32 on /apex/com.android.adservices type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-36 on /apex/com.android.appsearch@370549320 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-36 on /apex/com.android.appsearch type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-34 on /apex/com.android.configinfrastructure@371017160 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-34 on /apex/com.android.configinfrastructure type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-39 on /apex/com.android.extservices@370549343 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-39 on /apex/com.android.extservices type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop25 on /apex/com.android.devicelock@344503000 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop25 on /apex/com.android.devicelock type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-37 on /apex/com.android.uwb@371020500 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-37 on /apex/com.android.uwb type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop27 on /apex/com.android.vndk.v34@1 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop27 on /apex/com.android.vndk.v34 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-38 on /apex/com.android.telephonycore@370399999 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-38 on /apex/com.android.telephonycore type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-40 on /apex/com.android.art@371000140 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-40 on /apex/com.android.art type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop30 on /apex/com.android.tzdata@371021100 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop30 on /apex/com.android.tzdata type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop31 on /apex/com.android.apex.cts.shim@1 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop31 on /apex/com.android.apex.cts.shim type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-43 on /apex/com.android.conscrypt@370549380 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-43 on /apex/com.android.conscrypt type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-51 on /apex/com.android.profiling@371020780 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-51 on /apex/com.android.profiling type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-47 on /apex/com.android.healthfitness@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-47 on /apex/com.android.healthfitness type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop35 on /apex/com.android.hardware.biometrics.fingerprint.virtual@1 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop35 on /apex/com.android.hardware.biometrics.fingerprint.virtual type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-15 on /apex/com.android.tethering@371021120 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-15 on /apex/com.android.tethering type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-16 on /apex/com.android.sdkext@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-16 on /apex/com.android.sdkext type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop38 on /apex/com.android.i18n@1 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop38 on /apex/com.android.i18n type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-48 on /apex/com.android.crashrecovery@370547060 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-48 on /apex/com.android.crashrecovery type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-41 on /apex/com.android.webapp@370399999 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-41 on /apex/com.android.webapp type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop41 on /apex/com.android.runtime@1 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/loop41 on /apex/com.android.runtime type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-49 on /apex/com.android.npumanager@370399999 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-49 on /apex/com.android.npumanager type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop43 on /apex/com.android.virt@370399999 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/loop43 on /apex/com.android.virt type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /apex/com.android.tethering/lib64/libnetd_updatable.so type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /apex/com.android.tethering/etc/bpf/mainline/netd.o type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /apex/com.android.tethering/etc/bpf/mainline/offload.o type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /apex/com.android.tethering/etc/bpf/mainline/clatd.o type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /apex/com.android.tethering/etc/bpf/mainline/dscpPolicy.o type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-0 on /apex/com.android.tethering/etc/bpf/mainline/test.o type erofs (ro,seclabel,noatime,user_xattr,acl,cache_strategy=readaround)
+=== block devices ===
+total 0
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 abl -> /dev/block/sde36
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 ablbak -> /dev/block/sde37
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 aop -> /dev/block/sde16
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 aopbak -> /dev/block/sde17
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 apdp -> /dev/block/sde8
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk01 -> /dev/block/sda4
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk02 -> /dev/block/sda5
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk03 -> /dev/block/sda6
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk04 -> /dev/block/sda7
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk05 -> /dev/block/sda10
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk06 -> /dev/block/sda14
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk07 -> /dev/block/sda16
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk08 -> /dev/block/sda22
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk09 -> /dev/block/sda24
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk31 -> /dev/block/sdd1
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk32 -> /dev/block/sdd3
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk33 -> /dev/block/sdd5
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk41 -> /dev/block/sde5
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk43 -> /dev/block/sde24
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk44 -> /dev/block/sde31
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk45 -> /dev/block/sde40
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bk47 -> /dev/block/sde50
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk51 -> /dev/block/sdf3
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 bk52 -> /dev/block/sdf4
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 bluetooth -> /dev/block/sde27
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 boot -> /dev/block/sde49
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 cache -> /dev/block/sda31
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 catecontentfv -> /dev/block/sde29
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 catefv -> /dev/block/sde19
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 cateloader -> /dev/block/sde32
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 cdt -> /dev/block/sdd2
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 cmnlib -> /dev/block/sde20
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 cmnlib64 -> /dev/block/sde22
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 cmnlib64bak -> /dev/block/sde23
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 cmnlibbak -> /dev/block/sde21
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 core_nhlos -> /dev/block/sde51
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 countrycode -> /dev/block/sda11
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 cust -> /dev/block/sda33
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 dbg -> /dev/block/sda3
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 ddr -> /dev/block/sdd4
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 devcfg -> /dev/block/sde14
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 devcfgbak -> /dev/block/sde15
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 devinfo -> /dev/block/sda19
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 dip -> /dev/block/sde28
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 dsp -> /dev/block/sde48
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 dtbo -> /dev/block/sde45
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 exaid -> /dev/block/sda32
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 ffu -> /dev/block/sda17
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 frp -> /dev/block/sda9
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 fsc -> /dev/block/sdf2
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 fsg -> /dev/block/sdf1
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 gsort -> /dev/block/sde44
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 hyp -> /dev/block/sde42
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 hypbak -> /dev/block/sde43
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 ifaa -> /dev/block/sde46
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 imagefv -> /dev/block/sda29
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 keymaster -> /dev/block/sde25
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 keymasterbak -> /dev/block/sde26
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 keystore -> /dev/block/sda8
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 limits -> /dev/block/sde4
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 logdump -> /dev/block/sda26
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 logfs -> /dev/block/sda15
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 logo -> /dev/block/sde47
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 metadata -> /dev/block/sda21
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 minidump -> /dev/block/sda27
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 misc -> /dev/block/sda12
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 modem -> /dev/block/sde52
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 modemst1 -> /dev/block/sdf5
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 modemst2 -> /dev/block/sdf6
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 msadp -> /dev/block/sde9
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 multiimgoem -> /dev/block/sde1
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 multiimgqti -> /dev/block/sde2
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 oem_misc1 -> /dev/block/sda20
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 oops -> /dev/block/sda18
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 persist -> /dev/block/sdf7
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 persistbak -> /dev/block/sdf8
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 qupfw -> /dev/block/sde6
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 qupfwbak -> /dev/block/sde7
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 rawdump -> /dev/block/sda28
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 recovery -> /dev/block/sda30
+lrwxrwxrwx 1 root root 14 1973-04-11 07:10 sda -> /dev/block/sda
+lrwxrwxrwx 1 root root 14 1973-04-11 07:10 sdb -> /dev/block/sdb
+lrwxrwxrwx 1 root root 14 1973-04-11 07:10 sdc -> /dev/block/sdc
+lrwxrwxrwx 1 root root 14 1973-04-11 07:10 sdd -> /dev/block/sdd
+lrwxrwxrwx 1 root root 14 1973-04-11 07:10 sde -> /dev/block/sde
+lrwxrwxrwx 1 root root 14 1973-04-11 07:10 sdf -> /dev/block/sdf
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 secdata -> /dev/block/sde3
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 splash -> /dev/block/sda23
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 spunvm -> /dev/block/sde41
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 ssd -> /dev/block/sda2
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 storsec -> /dev/block/sde11
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 super -> /dev/block/sda25
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 switch -> /dev/block/sda1
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 toolsfv -> /dev/block/sde35
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 tz -> /dev/block/sde38
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 tzbak -> /dev/block/sde39
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 uefisecapp -> /dev/block/sde33
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 uefisecappbak -> /dev/block/sde34
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 uefivarstore -> /dev/block/sde18
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 userdata -> /dev/block/sda34
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 vbmeta -> /dev/block/sde10
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 vbmeta_system -> /dev/block/sde12
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 vbmeta_vendor -> /dev/block/sde13
+lrwxrwxrwx 1 root root 16 1973-04-11 07:10 vm-data -> /dev/block/sda13
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 xbl -> /dev/block/sdb2
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 xbl_config -> /dev/block/sdb1
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 xbl_configbak -> /dev/block/sdc1
+lrwxrwxrwx 1 root root 15 1973-04-11 07:10 xblbak -> /dev/block/sdc2
+=== mappings ===
+total 0
+drwxr-xr-x 2 root root 920 2026-11-29 15:00 by-uuid
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.adbd -> /dev/block/dm-29
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.adservices -> /dev/block/dm-32
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.appsearch -> /dev/block/dm-36
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.art -> /dev/block/dm-40
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.cellbroadcast -> /dev/block/dm-22
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.configinfrastructure -> /dev/block/dm-34
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.conscrypt -> /dev/block/dm-43
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.crashrecovery -> /dev/block/dm-48
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.extservices -> /dev/block/dm-39
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.healthfitness -> /dev/block/dm-47
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.ipsec -> /dev/block/dm-31
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.media -> /dev/block/dm-27
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.media.swcodec -> /dev/block/dm-30
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.mediaprovider -> /dev/block/dm-24
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.neuralnetworks -> /dev/block/dm-23
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.npumanager -> /dev/block/dm-49
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.ondevicepersonalization -> /dev/block/dm-21
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.os.statsd -> /dev/block/dm-26
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.permission -> /dev/block/dm-20
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.profiling -> /dev/block/dm-51
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.resolv -> /dev/block/dm-18
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.rkpd -> /dev/block/dm-25
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.scheduling -> /dev/block/dm-17
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.sdkext -> /dev/block/dm-16
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.telephonycore -> /dev/block/dm-38
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.tethering -> /dev/block/dm-15
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.uprobestats -> /dev/block/dm-28
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.uwb -> /dev/block/dm-37
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.webapp -> /dev/block/dm-41
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 com.android.wifi -> /dev/block/dm-14
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 my_bigball -> /dev/block/dm-10
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 my_carrier -> /dev/block/dm-9
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 my_engineering -> /dev/block/dm-8
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 my_heytap -> /dev/block/dm-11
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 my_manifest -> /dev/block/dm-4
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 my_product -> /dev/block/dm-3
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 my_region -> /dev/block/dm-7
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 my_stock -> /dev/block/dm-6
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 odm -> /dev/block/dm-12
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 product -> /dev/block/dm-2
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 system -> /dev/block/dm-0
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 system_ext -> /dev/block/dm-1
+lrwxrwxrwx 1 root root  16 1973-04-11 07:10 userdata -> /dev/block/dm-53
+lrwxrwxrwx 1 root root  15 1973-04-11 07:10 vendor -> /dev/block/dm-5
+=== df ===
+Filesystem        Size Used Avail Use% Mounted on
+/dev/block/dm-0   885M 885M     0 100% /
+tmpfs             2.6G 2.7M  2.6G   1% /dev
+tmpfs             2.6G  28K  2.6G   1% /mnt
+/dev/block/sda21   10M 1.0M  8.9M  11% /metadata
+/dev/block/dm-1   892M 892M     0 100% /system_ext
+/dev/block/dm-2   141M 141M     0 100% /product
+/dev/block/dm-5   551M 551M     0 100% /vendor
+/dev/block/dm-12  8.7M 8.7M     0 100% /odm
+/dev/block/dm-3   2.2G 2.2G     0 100% /my_product
+/dev/block/dm-6   3.0G 3.0G     0 100% /my_stock
+/dev/block/dm-7    11M  11M     0 100% /my_region
+/dev/block/dm-4   340K 340K     0 100% /my_manifest
+/dev/block/dm-8    16K  16K     0 100% /my_engineering
+/dev/block/dm-9   4.0K 4.0K     0 100% /my_carrier
+/dev/block/dm-10  4.0K 4.0K     0 100% /my_bigball
+/dev/block/dm-11  4.0K 4.0K     0 100% /my_heytap
+tmpfs             2.6G  16K  2.6G   1% /apex
+tmpfs             2.6G 4.0K  2.6G   1% /bootstrap-apex
+tmpfs             2.6G 1.0M  2.6G   1% /linkerconfig
+/dev/block/loop0  796K 764K   32K  96% /bootstrap-apex/com.android.tzdata@371021100
+/dev/block/loop1   59M  59M     0 100% /bootstrap-apex/com.android.virt@370399999
+/dev/block/loop3   20M  20M     0 100% /bootstrap-apex/com.android.i18n@1
+/dev/block/loop2   12M  12M   44K 100% /bootstrap-apex/com.android.runtime@1
+tmpfs             2.6G    0  2.6G   0% /tmp
+tmpfs             2.6G    0  2.6G   0% /mnt/vm
+overlay-overlay    11M  11M     0 100% /product/app
+overlay-overlay    11M  11M     0 100% /product/priv-app
+overlay-overlay    11M  11M     0 100% /product/lib64
+overlay-overlay    11M  11M     0 100% /product/lib
+overlay-overlay   2.2G 2.2G     0 100% /product/etc/permissions
+overlay-overlay   2.2G 2.2G     0 100% /product/framework
+/dev/block/sde52  320M 151M  169M  48% /vendor/firmware_mnt
+/dev/block/sde48   59M  24M   35M  41% /vendor/dsp
+/dev/block/sdf7    57M 4.2M   53M   8% /mnt/vendor/persist
+/dev/block/sde27   64M 736K   63M   2% /vendor/bt_firmware
+/dev/block/dm-53  107G  20G   87G  19% /data
+tmpfs             2.6G    0  2.6G   0% /data_mirror
+/dev/block/dm-17  232K 104K  128K  45% /apex/com.android.scheduling@370549100
+/dev/block/dm-18  232K  24K  208K  11% /apex/com.android.resolv@371020260
+/dev/block/loop5  139M 139M     0 100% /apex/com.google.android.gmssystem@13
+/dev/block/loop7  2.7M 2.7M     0 100% /apex/com.android.compos@370399999
+/dev/block/dm-20   29M  29M   28K 100% /apex/com.android.permission@371017160
+/dev/block/dm-14   18M  18M   32K 100% /apex/com.android.wifi@371020840
+/dev/block/dm-21   14M  14M   28K 100% /apex/com.android.ondevicepersonalization@370547060
+/dev/block/dm-22   23M  23M   28K 100% /apex/com.android.cellbroadcast@371017160
+/dev/block/dm-23  4.6M 4.6M   28K 100% /apex/com.android.neuralnetworks@370547060
+/dev/block/dm-27  6.0M 6.0M   32K 100% /apex/com.android.media@371018040
+/dev/block/dm-25  1.3M 1.3M   28K  99% /apex/com.android.rkpd@370549040
+/dev/block/dm-24   31M  31M   32K 100% /apex/com.android.mediaprovider@371513040
+/dev/block/dm-26  3.2M 3.1M   32K 100% /apex/com.android.os.statsd@371020260
+/dev/block/dm-28  2.6M 2.5M   28K  99% /apex/com.android.uprobestats@371508080
+/dev/block/dm-31  836K 808K   28K  97% /apex/com.android.ipsec@370547060
+/dev/block/dm-29  7.8M 7.8M   32K 100% /apex/com.android.adbd@370547060
+/dev/block/dm-30   34M  34M   36K 100% /apex/com.android.media.swcodec@371018040
+/dev/block/dm-32   21M  21M   32K 100% /apex/com.android.adservices@370547060
+/dev/block/dm-36  4.2M 4.2M   32K 100% /apex/com.android.appsearch@370549320
+/dev/block/dm-34  5.4M 5.4M   28K 100% /apex/com.android.configinfrastructure@371017160
+/dev/block/dm-39  6.0M 6.0M   32K 100% /apex/com.android.extservices@370549343
+/dev/block/loop25 7.5M 7.4M   28K 100% /apex/com.android.devicelock@344503000
+/dev/block/dm-37  6.6M 6.6M   28K 100% /apex/com.android.uwb@371020500
+/dev/block/loop27  13M  13M     0 100% /apex/com.android.vndk.v34@1
+/dev/block/dm-38  324K 324K     0 100% /apex/com.android.telephonycore@370399999
+/dev/block/dm-40   30M  30M   40K 100% /apex/com.android.art@371000140
+/dev/block/loop30 796K 764K   32K  96% /apex/com.android.tzdata@371021100
+/dev/block/loop31 232K 108K  124K  47% /apex/com.android.apex.cts.shim@1
+/dev/block/dm-43  5.4M 5.4M   28K 100% /apex/com.android.conscrypt@370549380
+/dev/block/dm-51  2.3M 2.2M   32K  99% /apex/com.android.profiling@371020780
+/dev/block/dm-47   16M  16M   32K 100% /apex/com.android.healthfitness@370547060
+/dev/block/loop35 360K 360K     0 100% /apex/com.android.hardware.biometrics.fingerprint.virtual@1
+/dev/block/dm-15   28M  28M   32K 100% /apex/com.android.tethering@371021120
+/dev/block/dm-16  1.1M 1.0M   32K  98% /apex/com.android.sdkext@370547060
+/dev/block/loop38  20M  20M     0 100% /apex/com.android.i18n@1
+/dev/block/dm-48  336K 304K   32K  91% /apex/com.android.crashrecovery@370547060
+/dev/block/dm-41  3.7M 3.7M     0 100% /apex/com.android.webapp@370399999
+/dev/block/loop41  12M  12M   44K 100% /apex/com.android.runtime@1
+/dev/block/dm-49  2.6M 2.6M     0 100% /apex/com.android.npumanager@370399999
+/dev/block/loop43  59M  59M     0 100% /apex/com.android.virt@370399999
+/dev/block/dm-53  2.6G 197M  2.4G   8% /my_product/media/bootanimation/bootanimation.zip
+overlay           2.6G 197M  2.4G   8% /product/media
+overlay           2.6G 197M  2.4G   8% /product/overlay
+overlay           2.6G 197M  2.4G   8% /my_product/media
+overlay           2.6G 197M  2.4G   8% /my_stock/media
+/dev/fuse         107G  20G   87G  19% /mnt/installer/0/emulated

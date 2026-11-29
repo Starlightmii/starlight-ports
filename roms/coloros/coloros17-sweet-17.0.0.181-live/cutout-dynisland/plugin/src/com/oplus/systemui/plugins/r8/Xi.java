@@ -1,0 +1,9 @@
+package com.oplus.systemui.plugins.r8;
+
+import com.oplus.systemui.plugins.R;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract class Xi {
+    public static final int[] a = {R.attr.couiIntentSeekBarConicLight, R.attr.couiIntentSeekBarConicLightColor, R.attr.couiIntentSeekBarFollowSystemTheme, R.attr.couiIntentSeekBarPlaybackState, R.attr.couiIntentSeekBarShowSecondaryProgress, R.attr.couiIntentSeekBarShowThumb, R.attr.couiIntentSeekBarSize, R.attr.couiIntentSeekBarUseMaterialEffect, R.attr.couiSeekBarIsFollowThumb, R.attr.couiSeekBarSecondaryProgressColor};
+    public static final int[] b = {R.attr.couiSeekBarAdaptiveVibrator, R.attr.couiSeekBarBackGroundEnlargeScale, R.attr.couiSeekBarBackgroundColor, R.attr.couiSeekBarBackgroundHeight, R.attr.couiSeekBarBackgroundHighlightColor, R.attr.couiSeekBarBackgroundRadius, R.attr.couiSeekBarBackgroundRoundCornerWeight, R.attr.couiSeekBarDeformation, R.attr.couiSeekBarEnableVibrator, R.attr.couiSeekBarInnerShadowSize, R.attr.couiSeekBarInteractionMin, R.attr.couiSeekBarMaxWidth, R.attr.couiSeekBarMinHeight, R.attr.couiSeekBarPhysicsEnable, R.attr.couiSeekBarProgressColor, R.attr.couiSeekBarProgressEnlargeScale, R.attr.couiSeekBarProgressFull, R.attr.couiSeekBarProgressHeight, R.attr.couiSeekBarProgressPaddingHorizontal, R.attr.couiSeekBarProgressRadius, R.attr.couiSeekBarProgressRoundCornerWeight, R.attr.couiSeekBarProgressScaleRadius, R.attr.couiSeekBarShadowColor, R.attr.couiSeekBarShadowSize, R.attr.couiSeekBarShowGlitterEffect, R.attr.couiSeekBarShowProgress, R.attr.couiSeekBarShowText, R.attr.couiSeekBarShowThumb, R.attr.couiSeekBarStartMiddle, R.attr.couiSeekBarText, R.attr.couiSeekBarTextColor, R.attr.couiSeekBarTextMarginTop, R.attr.couiSeekBarThumbColor, R.attr.couiSeekBarThumbOutRadius, R.attr.couiSeekBarThumbShadowColor, R.attr.couiSeekBarThumbShadowSize};
+}

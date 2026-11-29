@@ -1,0 +1,73 @@
+package org.apache.commons.codec.language;
+
+import org.apache.commons.codec.EncoderException;
+import org.apache.commons.codec.StringEncoder;
+
+/* JADX INFO: loaded from: classes.dex */
+public class RefinedSoundex implements StringEncoder {
+    private final char[] soundexMapping;
+    public static final String US_ENGLISH_MAPPING_STRING = "01360240043788015936020505";
+    private static final char[] US_ENGLISH_MAPPING = US_ENGLISH_MAPPING_STRING.toCharArray();
+    public static final RefinedSoundex US_ENGLISH = new RefinedSoundex();
+
+    public RefinedSoundex() {
+        this.soundexMapping = US_ENGLISH_MAPPING;
+    }
+
+    public int difference(String str, String str2) {
+        return SoundexUtils.difference(this, str, str2);
+    }
+
+    @Override // org.apache.commons.codec.Encoder
+    public Object encode(Object obj) throws EncoderException {
+        if (obj instanceof String) {
+            return soundex((String) obj);
+        }
+        throw new EncoderException("Parameter supplied to RefinedSoundex encode is not of type java.lang.String");
+    }
+
+    public char getMappingCode(char c5) {
+        if (Character.isLetter(c5)) {
+            return this.soundexMapping[Character.toUpperCase(c5) - 'A'];
+        }
+        return (char) 0;
+    }
+
+    public String soundex(String str) {
+        if (str == null) {
+            return null;
+        }
+        String strClean = SoundexUtils.clean(str);
+        if (strClean.length() == 0) {
+            return strClean;
+        }
+        StringBuffer stringBuffer = new StringBuffer();
+        stringBuffer.append(strClean.charAt(0));
+        char c5 = '*';
+        for (int i7 = 0; i7 < strClean.length(); i7++) {
+            char mappingCode = getMappingCode(strClean.charAt(i7));
+            if (mappingCode != c5) {
+                if (mappingCode != 0) {
+                    stringBuffer.append(mappingCode);
+                }
+                c5 = mappingCode;
+            }
+        }
+        return stringBuffer.toString();
+    }
+
+    public RefinedSoundex(char[] cArr) {
+        char[] cArr2 = new char[cArr.length];
+        this.soundexMapping = cArr2;
+        System.arraycopy(cArr, 0, cArr2, 0, cArr.length);
+    }
+
+    @Override // org.apache.commons.codec.StringEncoder
+    public String encode(String str) {
+        return soundex(str);
+    }
+
+    public RefinedSoundex(String str) {
+        this.soundexMapping = str.toCharArray();
+    }
+}

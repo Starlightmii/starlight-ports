@@ -1,0 +1,170 @@
+# ColorOS 17 (sweet) live build `CPH2573_17.0.0.181(EX01)` — resource manifest
+# Live-collected from the running OS (current, after OTA updates).
+# Primary purpose: reusable Sweet Extras + attestation/integrity resources for other ROMs.
+
+source:
+  live_build: "CPH2573_17.0.0.181(EX01)"
+  live_ota: "CPH2573_11.H.88_3880_202611261700"
+  live_ota_date: 2026-11-26
+  archived_zip: "~/Downloads/ColorOS17-sweet-v176-20261124.zip"   # older OTA, superseded by updates
+  device: "sweet / sweetin / OP595DL1"
+  soc: "SM7150 (snapdragon 732G)"
+
+collected:
+  identity: identity/identity.txt
+  props_all: props/all_props.txt
+  partitions: partitions/mounts.txt
+  selinux_raw: selinux/
+  init: init/init_candidates.txt
+  firmware:
+    list: firmware/firmware_list.txt
+    props: firmware/firmware_props.txt
+  overlays:
+    list: overlays/overlay_list.txt
+    dirs: overlays/overlay_dirs.txt
+    apks: overlays/overlay_apks.txt
+
+sweet_extras:
+  package: com.cos.sweetextras
+  version: "1.2 (code 3)"
+  install: "/system_ext/priv-app/CosSweetExtras/CosSweetExtras.apk"
+  code: sweet-extras/apk/CosSweetExtras.apk
+  permissions: sweet-extras/permissions/privapp-permissions-cos-extras.xml
+  decompiled: sweet-extras/decompiled/jadx/
+  dumpsys: sweet-extras/dumpsys_package.txt
+  settings_hooks:
+    - action: com.android.settings.MANUFACTURER_APPLICATION_SETTING
+    - category: com.oplus.settings.category.ia.special_function
+  functions:
+    - attestation: keybox import/remote-fetch/reset/status
+    - play_integrity: pif profile + security patch + targets.txt + restart GMS
+    - system_blur: Off/Light/Medium/High tiers + SF boot tier
+    - extra_dim: below 2-nit AMOLED floor
+
+integrity_stack:
+  vendor_service:
+    binder: "vendor.cos.extras.ICosExtras/default"
+    selinux_domain: cos_extras_service
+    binary: "/system/bin/oplus_hal_stubs"
+    binary_copy: integrity/vendor-service/oplus_hal_stubs
+    selinux_domain_exec: hal_oplus_port_exec
+    transactions:
+      1: set keybox | 2: clear keybox | 3: set pif | 4: clear pif
+      5: set targets | 6: clear targets | 7: set patch | 8: clear patch
+      9: get config | 10: set blur level | 11: restart SystemUI
+    config_status_fields: [keybox_source, keybox_size, keybox_mtime, builtin_keybox1, pif_source, patch_custom, blur_level, blur_reboot_needed, sf_blur, gauss_level, debug_gauss, anim_level, ram_tier]
+  builtin_keybox:
+    path: /system/etc/security/cos_attest.xml
+    copy: integrity/keybox/cos_attest.xml
+    device_id: integritybox
+    algorithm: ecdsa
+    cert_chain_count: 4
+    leaf_cn: "da993da33b744eab32ccf333a6747412"
+    expiry: 2026-12-04
+  framework_jar:
+    path: /system/framework/cos-keybox.jar
+    copy: integrity/framework/cos-keybox.jar
+    decompiled: integrity/framework/*.java
+    role: KeyStoreSpi re-signs attestation chain with loaded keybox; blocks DroidGuard without keybox
+    boot_hash_prop: ro.boot.vbmeta.digest
+    patch_file: /data/misc/oplus_hal/patch.txt
+  user_data_dir:
+    path: /data/misc/oplus_hal/
+    selinux: oplus_hal_data_file (plat_file_contexts:772)
+    files: [keybox.xml, pif.json, targets.txt, patch.txt]
+    flags: [.cos_sweet_bg_dexopt_v3, .cos_sweet_blur_v6, .cos_sweet_density_v1, .cos_sweet_pkgcache_v16, .cos_sweet_power_v2, .cos_sweet_provision_v4, .cos_sweet_qs_ringer_v2, .cos_sweet_setupwiz_disabled_v1, .cos_sweet_stock_comms_v1, .cos_sweet_zram_4g_v1]
+
+selinux:
+  source: integrity/selinux/
+  service_type: cos_extras_service
+  property_type: cos_extras_prop
+  data_file_type: oplus_hal_data_file
+  props: [sys.cos.blur_apply, sys.cos.restart_sysui]  # plat_property_contexts:1981-1982
+  service_ctx: "vendor.cos.extras.ICosExtras/default -> cos_extras_service (plat_service_contexts:753)"
+  allows:
+    - hal_oplus_port -> cos_extras_service (service_manager add/find)
+    - priv_app/platform_app/system_app/system_server -> cos_extras_service (find)
+    - hal_oplus_port -> cos_extras_prop (property set/read)
+    - hal_oplus_port/cos_post_boot -> oplus_hal_data_file (full file/dir)
+    - gmscore_app -> oplus_hal_data_file (dir search/getattr)
+
+reuse:
+  self_contained: true
+  gms_need: [vendor service present, framework jar loaded (Zygisk), keybox present]
+  keybox_note: "Google-issued shared key, expires 2026-12-04; STRONG attestation on locked BL; revocable by Google"
+
+git:
+  commit_rule: "ROM binaries / large images are NOT committed (see repo .gitignore). Key trim files (keybox xml, apk, jar, decompiled sources) are kept as collected resources."
+
+# ── OTA update system (reverse-engineered, reusable) ───────────────────────────
+ota_system:
+  overview: ota/README-OTA.md
+  build_playbook: ota/BUILD-YOUR-OWN-OTA.md
+  components:
+    - {pkg: com.oplus.ota, apk: ota/apps/OTA.apk, version: "17.0.3", role: main OTA client}
+    - {pkg: com.oplus.cota, apk: ota/apps/Cota.apk, version: "2.2.4", role: carrier/CloudOTA}
+    - {pkg: com.oplus.romupdate, apk: ota/apps/RomUpdate.apk, version: "17.0.8", role: ROM update engine}
+    - {pkg: com.oplus.upgradeguide, apk: ota/apps/UpgradeGuide.apk, version: "17.0.2", role: upgrade guide}
+    - {binary: cotad, path: ota/bin/cotad, role: AIDL ICotaService mount daemon}
+  decompiled:
+    - ota/apps/jx_ota/
+    - ota/apps/jx_cota/
+    - ota/apps/jx_romupdate/
+  server_config: ota/com.oplus.app-features.xml
+  main_ota_server: "https://rus-service-in.allawnos.com/post/"
+  sau_server: "https://sau-server-in.allawnos.com/post/"
+  opex_server: "https://opex-service-in.allawnos.com/"
+  component_server: "https://ota.serverhive.in"
+  ab_update: true
+  key_props: [ro.build.display.ota, ro.build.version.ota, ro.oplus.image.*, ro.oplus.mainline.version.name]
+  flow: [trigger, check, notify_heytap_push, download, verify_signature, install_ab, apply_cotad, reboot]
+
+# ── Everything-special collection ──────────────────────────────────────────────
+special_collection:
+  apps_oplus:           # APKs collected from live OS (system_ext/priv-app, my_stock, product, my_product).
+                       # NOTE: gallery/games/theme-space/market are NOT collected — they come with the donor
+                       # payload.bin when porting (see porting logs). OplusCamera IS kept: it works on sweetin.
+    dir: apps/oplus
+    packages: [COSA, KeKeUserCenter, KeKePay, OplusAppPlatform, OplusBootReg, OplusCallRecorder, OplusCamera, OplusExSystemService, OplusLauncher, OplusNearComm, OplusNrMode, OplusOperationManual, OplusPhoneActivation, OplusScreenRecorder, OplusSecurityKeyboard, OplusVirtualComm, OppoCompass2, OppoWeather2, OppoWeatherService, BlurService, DeepThinker, AvatarPicker, VideoGallery, PhoneManager, DoubleWakeSettingsV2]
+    oplus_camera_kept: "OplusCamera.apk — custom camera, works on sweetin vendor (LFS ~183MB)"
+    not_collected_from_payload: [OppoGallery2, OplusGames, KeKeThemeSpace, KeKeMarket]  # come in payload.bin
+  framework_jars:
+    dir: framework
+    items: [oplus-framework.jar, oplus-services.jar, cos-keybox.jar, vendor.oplus.hardware.*-java.jar, oplus/arm64, system_ext_property_contexts]
+  vendor_hal:
+    dir: vendor-hal
+    items: [oplus_hal_stubs, cos_face_hal]
+  init_rc:
+    dir: init
+    count: 24
+  theme_overlays:
+    pui: {dir: overlays/pui, count: 19}
+    oplus: {dir: overlays/oplus, count: 31}   # includes 22 fingerprint animation overlays
+    fingerprint_animations: "SystemUIFingerprintRes_17_0_New_* (COSMOS/FIREWORKS/FY/HY/Halo/JJ/MelodicStream/QY/RIPPLE/STRIPE/SW/NONE)"
+  feature_config:
+    extension: {dir: config/extension, count: 17}
+    oplus: {dir: config/oplus, count: 9}
+  media_theme:
+    dir: media
+    uxicons_count: 2249
+    items: [theme/uxicons/hdpi, theme/*.xml, touchstyle/touch_style_preview.m4v, quickboot, spatializer, HoloAudio]
+  props:
+    oplus: props/oplus_props.txt   # 440 lines
+    full: props/all_props.txt
+
+# ── Camera cutout / Dynamic Island ─────────────────────────────────────────────
+cutout_dynisland:
+  overview: cutout-dynisland/README.md
+  shape_overlay: cutout-dynisland/overlays/framework_res_overlay.display.product.apk
+  systemui_overlay: cutout-dynisland/overlays/SystemUISweetOverlay.apk
+  seedling_plugin: cutout-dynisland/plugin/SystemUIPlugin.apk
+  framework_engine: [cutout-dynisland/framework/OplusDisplayCompatUtils.java, cutout-dynisland/framework/OplusDisplayCompatData.java, cutout-dynisland/framework/OplusPropertyList.java]
+  compat_config: cutout-dynisland/config/sys_display_compat_config.xml
+  props: cutout-dynisland/props/cutout_props.txt
+  key_props:
+    screenhole_pos: "ro.oplus.display.screenhole.positon=515,30:565,80"
+    notch: "ro.miui.notch=1"
+    density: "ro.sf.lcd_density=440"
+  cutout_path: "M -24.5 51.75 a 24.5 24.5 0 1 0 49 0 a 24.5 24.5 0 1 0 -49 0 Z"
+  live_boundingrect: "Rect(507, 0 - 573, 93)  top inset 93"
+  modes: [DEFAULT=0, SHOW=1, HIDE=2]

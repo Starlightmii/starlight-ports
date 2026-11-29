@@ -1,0 +1,43 @@
+package okhttp3.internal;
+
+import javax.annotation.Nullable;
+import javax.net.ssl.SSLSocket;
+import okhttp3.Address;
+import okhttp3.Call;
+import okhttp3.ConnectionPool;
+import okhttp3.ConnectionSpec;
+import okhttp3.Headers;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.internal.connection.Exchange;
+import okhttp3.internal.connection.RealConnectionPool;
+
+/* JADX INFO: compiled from: r8-map-id-b565cb26f39f3c231e5f1151eb1cd89d1c12d6915f88cf936615615b1226768a */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class Internal {
+    public static Internal instance;
+
+    public static void initializeInstanceForTests() {
+        new OkHttpClient();
+    }
+
+    public abstract void addLenient(Headers.Builder builder, String str);
+
+    public abstract void addLenient(Headers.Builder builder, String str, String str2);
+
+    public abstract void apply(ConnectionSpec connectionSpec, SSLSocket sSLSocket, boolean z);
+
+    public abstract int code(Response.Builder builder);
+
+    public abstract boolean equalsNonHost(Address address, Address address2);
+
+    @Nullable
+    public abstract Exchange exchange(Response response);
+
+    public abstract void initExchange(Response.Builder builder, Exchange exchange);
+
+    public abstract Call newWebSocketCall(OkHttpClient okHttpClient, Request request);
+
+    public abstract RealConnectionPool realConnectionPool(ConnectionPool connectionPool);
+}

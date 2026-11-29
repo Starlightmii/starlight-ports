@@ -1,0 +1,53 @@
+/system/etc/selinux:
+total 456
+-rw-r--r-- 1 root root    1481 1970-01-01 05:30 bug_map
+drwxr-xr-x 2 root root     339 1970-01-01 05:30 mapping
+-rw-r--r-- 1 root root   51265 1970-01-01 05:30 plat_file_contexts
+-rw-r--r-- 1 root root   13948 1970-01-01 05:30 plat_hwservice_contexts
+-rw-r--r-- 1 root root    1544 1970-01-01 05:30 plat_keystore2_key_contexts
+-rw-r--r-- 1 root root   21536 1970-01-01 05:30 plat_mac_permissions.xml
+-rw-r--r-- 1 root root  128592 1970-01-01 05:30 plat_property_contexts
+-rw-r--r-- 1 root root    4937 1970-01-01 05:30 plat_seapp_contexts
+-rw-r--r-- 1 root root 3336046 1970-01-01 05:30 plat_sepolicy.cil
+-rw-r--r-- 1 root root      65 1970-01-01 05:30 plat_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root     142 1970-01-01 05:30 plat_sepolicy_genfs_202504.cil
+-rw-r--r-- 1 root root     525 1970-01-01 05:30 plat_sepolicy_genfs_202604.cil
+-rw-r--r-- 1 root root     303 1970-01-01 05:30 plat_sepolicy_genfs_202704.cil
+-rw-r--r-- 1 root root   54857 1970-01-01 05:30 plat_service_contexts
+-rw-r--r-- 1 root root     832 1970-01-01 05:30 plat_tee_service_contexts
+
+/system_ext/etc/selinux:
+total 780
+-rw-r--r-- 1 root root       0 1970-01-01 05:30 bug_map
+drwxr-xr-x 2 root root     339 1970-01-01 05:30 mapping
+-rw-r--r-- 1 root root      65 1970-01-01 05:30 plat_sepolicy_and_mapping_debug.sha256
+-rw-r--r-- 1 root root 3338252 1970-01-01 05:30 plat_sepolicy_debug.cil
+-rw-r--r-- 1 root root   32350 1970-01-01 05:30 system_ext_file_contexts
+-rw-r--r-- 1 root root     523 1970-01-01 05:30 system_ext_hwservice_contexts
+-rw-r--r-- 1 root root     179 1970-01-01 05:30 system_ext_keystore2_key_contexts
+-rw-r--r-- 1 root root   69451 1970-01-01 05:30 system_ext_mac_permissions.xml
+-rw-r--r-- 1 root root   87239 1970-01-01 05:30 system_ext_property_contexts
+-rw-r--r-- 1 root root    6824 1970-01-01 05:30 system_ext_seapp_contexts
+-rw-r--r-- 1 root root 1676845 1970-01-01 05:30 system_ext_sepolicy.cil
+-rw-r--r-- 1 root root      65 1970-01-01 05:30 system_ext_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root      65 1970-01-01 05:30 system_ext_sepolicy_and_mapping_debug.sha256
+-rw-r--r-- 1 root root 1722441 1970-01-01 05:30 system_ext_sepolicy_debug.cil
+-rw-r--r-- 1 root root   14918 1970-01-01 05:30 system_ext_service_contexts
+-rw-r--r-- 1 root root     177 1970-01-01 05:30 system_ext_tee_service_contexts
+
+/vendor/etc/selinux:
+total 292
+-rw-r--r-- 1 root root       7 1970-01-01 05:30 genfs_labels_version.txt
+-rw-r--r-- 1 root root  622555 1970-01-01 05:30 plat_pub_versioned.cil
+-rw-r--r-- 1 root root       7 1970-01-01 05:30 plat_sepolicy_vers.txt
+-rw-r--r-- 1 root root       0 1970-01-01 05:30 selinux_denial_metadata
+-rw-r--r-- 1 root root  107319 1970-01-01 05:30 vendor_file_contexts
+-rw-r--r-- 1 root root   11901 1970-01-01 05:30 vendor_hwservice_contexts
+-rw-r--r-- 1 root root     173 1970-01-01 05:30 vendor_keystore2_key_contexts
+-rw-r--r-- 1 root root    6595 1970-01-01 05:30 vendor_mac_permissions.xml
+-rw-r--r-- 1 root root   23596 1970-01-01 05:30 vendor_property_contexts
+-rw-r--r-- 1 root root    1540 1970-01-01 05:30 vendor_seapp_contexts
+-rw-r--r-- 1 root root 1369030 1970-01-01 05:30 vendor_sepolicy.cil
+-rw-r--r-- 1 root root    4663 1970-01-01 05:30 vendor_service_contexts
+-rw-r--r-- 1 root root     171 1970-01-01 05:30 vendor_tee_service_contexts
+-rw-r--r-- 1 root root    4748 1970-01-01 05:30 vndservice_contexts

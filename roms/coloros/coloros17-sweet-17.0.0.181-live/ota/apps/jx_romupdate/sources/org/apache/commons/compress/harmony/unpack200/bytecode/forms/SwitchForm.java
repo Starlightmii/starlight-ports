@@ -1,0 +1,28 @@
+package org.apache.commons.compress.harmony.unpack200.bytecode.forms;
+
+import org.apache.commons.compress.harmony.unpack200.bytecode.ByteCode;
+import org.apache.commons.compress.harmony.unpack200.bytecode.CodeAttribute;
+
+/* JADX INFO: compiled from: r8-map-id-b565cb26f39f3c231e5f1151eb1cd89d1c12d6915f88cf936615615b1226768a */
+/* JADX INFO: loaded from: classes.dex */
+public abstract class SwitchForm extends VariableInstructionForm {
+    public SwitchForm(int i, String str) {
+        super(i, str);
+    }
+
+    @Override // org.apache.commons.compress.harmony.unpack200.bytecode.forms.ByteCodeForm
+    public void fixUpByteCodeTargets(ByteCode byteCode, CodeAttribute codeAttribute) {
+        int[] byteCodeTargets = byteCode.getByteCodeTargets();
+        int length = byteCodeTargets.length;
+        int[] iArr = new int[length];
+        int byteCodeIndex = byteCode.getByteCodeIndex();
+        int iIntValue = codeAttribute.byteCodeOffsets.get(byteCodeIndex).intValue();
+        for (int i = 0; i < length; i++) {
+            iArr[i] = codeAttribute.byteCodeOffsets.get(byteCodeTargets[i] + byteCodeIndex).intValue() - iIntValue;
+        }
+        int[] rewrite = byteCode.getRewrite();
+        for (int i2 = 0; i2 < length; i2++) {
+            setRewrite4Bytes(iArr[i2], rewrite);
+        }
+    }
+}

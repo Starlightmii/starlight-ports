@@ -1,0 +1,83 @@
+package com.google.common.collect;
+
+import java.io.Serializable;
+import java.util.Map;
+
+/* JADX INFO: loaded from: classes.dex */
+final class ImmutableMapValues<K, V> extends ImmutableCollection<V> {
+    private final ImmutableMap<K, V> map;
+
+    public static final class SerializedForm<V> implements Serializable {
+        private static final long serialVersionUID = 0;
+        final ImmutableMap<?, V> map;
+
+        public SerializedForm(ImmutableMap<?, V> immutableMap) {
+            this.map = immutableMap;
+        }
+
+        public Object readResolve() {
+            return this.map.values();
+        }
+    }
+
+    public ImmutableMapValues(ImmutableMap<K, V> immutableMap) {
+        this.map = immutableMap;
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection
+    public ImmutableList<V> asList() {
+        final ImmutableList<Map.Entry<K, V>> immutableListAsList = this.map.entrySet().asList();
+        return new ImmutableList<V>(this) { // from class: com.google.common.collect.ImmutableMapValues.2
+            final /* synthetic */ ImmutableMapValues this$0;
+
+            {
+                this.this$0 = this;
+            }
+
+            @Override // java.util.List
+            public V get(int i9) {
+                return (V) ((Map.Entry) immutableListAsList.get(i9)).getValue();
+            }
+
+            @Override // com.google.common.collect.ImmutableCollection
+            public boolean isPartialView() {
+                return true;
+            }
+
+            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+            public int size() {
+                return immutableListAsList.size();
+            }
+
+            @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
+            public Object writeReplace() {
+                return super.writeReplace();
+            }
+        };
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean contains(Object obj) {
+        return obj != null && u6.u(iterator(), obj);
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection
+    public boolean isPartialView() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public int size() {
+        return this.map.size();
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection
+    public Object writeReplace() {
+        return new SerializedForm(this.map);
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet
+    public h9 iterator() {
+        return new h3(this);
+    }
+}

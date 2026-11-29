@@ -1,0 +1,139 @@
+# ColorOS 17 (sweet) — live build `CPH2573_17.0.0.181(EX01)` resource collection
+
+> **Status:** Collected from the **live** device at build `CPH2573_17.0.0.181(EX01)` (OTA `CPH2573_11.H.88_3880_202611261700`, 2026-11-26). This is the current OS after applying OTA updates on top of the older `ColorOS17-sweet-v176-20261124.zip`. This folder documents what the *running* OS actually ships so other ROMs can reuse the resources.
+
+## Live device identity (the OS that was actually running)
+
+| Field | Value |
+|-------|-------|
+| Display build | `CPH2573_17.0.0.181(EX01)` |
+| OTA version | `CPH2573_11.H.88_3880_202611261700` |
+| Fingerprint | `OnePlus/CPH2573IN/OP595DL1:17/CP2A.260605.016/U.R4T3.22751b6_43faa1_435e14:user/release-keys` |
+| System fingerprint | `qti/qssi_64/qssi_64:17/CP2A.260605.016/1793246579074:user/release-keys` |
+| ODM/vendor fp | `Redmi/sweet_global/sweet:13/TKQ1.221013.002/V14.0.9.0.TKFMIXM:user/release-keys` (Xiaomi sweet vendor) |
+| Android / API | 17 / 37 (compileSdk 37) |
+| Security patch | 2026-11-01 |
+| SoC | SM7150 (Snapdragon 732G), `sm6150`, `ro.soc.model=SM7150` |
+| Boot state | `ro.boot.verifiedbootstate=green`, `veritymode=enforcing`, `vbmeta.device_state=locked`, digest `1376ab7e...b7f32` |
+| Bootloader | locked (`ro.boot.flash.locked=1`) |
+| Ab OTA partitions | abl, aop, aop_config, bluetooth, boot, cpucp, devcfg, dsp, dtbo, featenabler, hyp, imagefv, init_boot, keymaster, modem, my_bigball/carrier/company/engineering/heytap/manifest/preload/product/region/stock, odm, oplus_sec, product, qupfw, recovery, shrm, splash, system, system_dlkm, system_ext, tz, uefi, vbmeta(+system/vendor), vendor, vendor_boot, vendor_dlkm, xbl(+config/ramdump) |
+
+## Live partition layout (all EROFS ro)
+
+`/`=`dm-0`, `/system_ext`=`dm-1`, `/product`=`dm-2`, `/vendor`=`dm-5`, `/odm`=`dm-12`, `/my_product`=`dm-3`, `/my_stock`=`dm-6`, `/my_region`=`dm-7`, `/my_manifest`=`dm-4`, `/my_engineering`=`dm-8`, `/my_carrier`=`dm-9`, `/my_bigball`=`dm-10`, `/my_heytap`=`dm-11`. `/mnt/vendor/persist`=ext4 rw. `/vendor/dsp`=ext4.
+
+Firmware inventory: `firmware/firmware_list.txt` (vendor/firmware, firmware_mnt, dsp), `firmware/firmware_props.txt` (modem/adsp/cdsp/tz/hyp/abl/xbl/keymaster/qupfw props).
+
+## Contents
+
+| Directory | What it holds |
+|-----------|---------------|
+| `sweet-extras/` | The **Sweet Extras** app + permissions (see below) |
+| `integrity/` | The whole attestation/Play Integrity stack the ROM ships |
+| `integrity/keybox/cos_attest.xml` | **Built-in ROM keybox** (`/system/etc/security/cos_attest.xml`) |
+| `integrity/framework/` | `cos-keybox.jar` (`/system/framework/cos-keybox.jar`) + decompiled sources |
+| `integrity/vendor-service/oplus_hal_stubs` | The `oplus_hal_stubs` binary that implements `vendor.cos.extras.ICosExtras` |
+| `integrity/selinux/` | SELinux types/rules for `cos_extras_*` and `oplus_hal_data_file` |
+| `overlays/` | Overlay inventory (system UI / GMS / carrier / settings) |
+| `props/`, `identity/`, `partitions/`, `selinux/`, `init/`, `firmware/` | Raw live dumps |
+| `logs/` | Collection notes |
+
+---
+
+## Sweet Extras app
+
+- Package `com.cos.sweetextras`, label "Sweet Extras", version 1.2 (code 3), minSdk 33 / target 35 / compileSdk 37.
+- APK: `/system_ext/priv-app/CosSweetExtras/CosSweetExtras.apk` — `sweet-extras/apk/`.
+- Permissions: `sweet-extras/permissions/privapp-permissions-cos-extras.xml` (system_ext).
+- Registered in Settings as a "special function" via
+  `com.android.settings.MANUFACTURER_APPLICATION_SETTING` + `com.oplus.settings.category.ia.special_function`.
+- Decompiled sources: `sweet-extras/decompiled/jadx/`.
+- `dumpsys package` snapshot: `sweet-extras/dumpsys_package.txt`.
+
+### What it does
+1. **Attestation & Keybox** — import `keybox.xml`, fetch remote keybox over HTTPS, check Google revocation status, reset to built-in. Live status: ROM Built-in, EC key, Google root, chain valid, leaf `CN=da993da33b744eab32ccf333a6747412` (matches the built-in keybox leaf, expiry 2026-12-04).
+2. **Play Integrity & Targets** — PIF profile (`pif.json` import/edit/remote/reset, currently ROM's sealed profile), attestation security patch (`patch.txt`), `targets.txt` per-app auto/leaf-hack/skip, restart GMS+Play Store.
+3. **System blur + Extra Dim** — blur tiers Off/Light/Medium/High (writes `system_material_blur_enable`, `disable_window_blurs`, SF boot tier via `sys.cos.blur_boot`), and Extra Dim below 2-nit (`reduce_bright_colors_*`). Live: blur level 0 (off), dim off.
+
+## Integrity stack (how it works)
+
+The ROM ships a **custom vendor attestation service** + a **framework jar** that re-signs the OEM attestation chain with a ROM keybox.
+
+- **Vendor binder service:** `vendor.cos.extras.ICosExtras/default`, SELinux domain `cos_extras_service`,
+  implemented by `/system/bin/oplus_hal_stubs` (domain `hal_oplus_port_exec` → `hal_oplus_port`).
+  Binder transactions (see `ExtrasClient.java`): 1=set keybox, 2=clear keybox, 3=set pif, 4=clear pif,
+  5=set targets, 6=clear targets, 7=set patch, 8=clear patch, 9=get config, 10=set blur level, 11=restart SystemUI.
+  Config state is returned as `key=value` lines (fields: `keybox_source`, `keybox_size`, `keybox_mtime`, `builtin_keybox1`, `pif_source`, `patch_custom`, `blur_level`, `blur_reboot_needed`, `sf_blur`, `gauss_level`, `debug_gauss`, `anim_level`, `ram_tier`).
+- **Built-in keybox:** `/system/etc/security/cos_attest.xml` (1 keybox, `DeviceID="integritybox"`, ECDSA, 4-cert chain ending at Google Droid CA3, leaf = the `da993da3...` cert). This is the "ROM built-in" the UI resets to.
+- **Custom user data dir:** `/data/misc/oplus_hal/` (SELinux `oplus_hal_data_file`, from `plat_file_contexts:772`). The service stores `keybox.xml`, `pif.json`, `targets.txt`, `patch.txt` here; config feature-flags are committed as `.cos_sweet_*` marker files (e.g. `.cos_sweet_pkgcache_v16`, `.cos_sweet_blur_v6`).
+- **Framework jar:** `/system/framework/cos-keybox.jar` (package `k.*` + `com.oplus.port.compat`). Installs a `KeyStoreSpi` that wraps AndroidKeyStore, blocks DroidGuard unless a keybox is present, and re-signs attestation cert chains using the loaded keybox (`d.p()`). Reads `ro.boot.vbmeta.digest` for the verified-boot hash (tag 704) and bakes `SECURITY_PATCH` into the attestation extension.
+- **SELinux rules (from `plat_sepolicy_debug.cil`):**
+  - `cos_extras_service` — service_manager type; `hal_oplus_port` can add/find, `priv_app`/`platform_app`/`system_app`/`system_server` can find.
+  - `cos_extras_prop` — property type for `sys.cos.blur_apply`, `sys.cos.restart_sysui` (`plat_property_contexts:1981-1982`); `hal_oplus_port` can set/read.
+  - `oplus_hal_data_file` — data_file/core_data_file; `hal_oplus_port` and `cos_post_boot` get full dir/file access; `gmscore_app` gets dir search/getattr (so GMS can read the signed material).
+  - Service context: `plat_service_contexts:753` → `vendor.cos.extras.ICosExtras/default` = `cos_extras_service`.
+
+### Reuse notes for other ROMs
+- The app + `oplus_hal_stubs` + `cos-keybox.jar` + `cos_attest.xml` + `oplus_hal_data_file` SELinux type + `cos_extras_service`/`cos_extras_prop` are all **self-contained** — they do not depend on the rest of ColorOS for integrity.
+- GMS/Play only needs the service to be present and the framework jar to be loaded (Zygisk can inject it; see the `cos-keybox-loader` fix). The keybox is a shared/leaked Google-issued key (expires 2026-12-04) — reusable as-is for STRONG attestation on a locked bootloader, but Google may revoke it.
+- `ro.boot.vbmeta.digest` must be non-empty for the boot-hash attestation tag; a custom vbmeta digest will be propagated into the attestation certificate.
+
+---
+
+## Everything "special" collected from the live OS
+
+This is the full set of OPLUS/OPPO/ColorOS-unique resources pulled from the running build.
+Each is a self-contained, reusable asset (no ROM binary commits — see `.gitignore`; only
+the key binaries are kept here as collected references).
+
+### 1. OPPO/OPLUS system apps — `apps/oplus/` (29 APKs)
+`COSA`, `KeKeMarket`, `KeKeThemeSpace`, `KeKeUserCenter`, `KeKePay`, `OplusAppPlatform`,
+`OplusBootReg`, `OplusCallRecorder`, `OplusCamera`, `OplusExSystemService`, `OplusGames`,
+`OplusLauncher`, `OplusNearComm`, `OplusNrMode`, `OplusOperationManual`, `OplusPhoneActivation`,
+`OplusScreenRecorder`, `OplusSecurityKeyboard`, `OplusVirtualComm`, `OppoCompass2`, `OppoGallery2`,
+`OppoWeather2`, `OppoWeatherService`, `BlurService`, `DeepThinker`, `AvatarPicker`, `VideoGallery`,
+`PhoneManager`, `DoubleWakeSettingsV2`.
+
+### 2. Framework — `framework/` (13 jars)
+`oplus-framework.jar`, `oplus-services.jar` (the OPLUS system service core), `cos-keybox.jar`,
+the vendor AIDL/HIDL java stubs (`vendor.oplus.hardware.*`): fingerprint, olc2, osense, MixLut3D,
+nfcExtns, opluslights, commondcs, rpmh. Plus `oplus/` (arm64 jni) and `system_ext_property_contexts`.
+
+### 3. Vendor HAL / native service — `vendor-hal/`
+`oplus_hal_stubs` — implements `vendor.cos.extras.ICosExtras` (integrity + blur engine).
+`cos_face_hal` — OPLUS face-recognition HAL (runs as `vendor.oplus.hardware.biometrics.face@1.0-service`).
+
+### 4. Init services — `init/` (24 .rc)
+All `oplus_*` / `sys.oplus.*` / `cos_*` init scripts: memory management (`oplus_mm_configure`,
+`oplus_f2fs_ufs_tune`, `oplus_kswapd_profile`), stability (`oplus_stability`, `oplus_system_debug`,
+`oplus_abnormal_reboot_records`), networking (`oplus_net_bpfloader`, `oplus_gaia`,
+`oplus_winscope_init`, `opluscvt`), logo/video (`init.oplus.custom_logo`, `init.oplus.video`), perf (`oplus_performance_bench`).
+
+### 5. OPLUS/PUI theme overlays — `overlays/pui/` (19) and `overlays/oplus/` (31)
+PUI theme RROs (status icons, battery styles, quick panel, QS tiles, task icons, launcher colors,
+plugin color, OTA card) + OPLUS system overlays (StockComms framework, Settings/SettingsProvider,
+carrier, bluetooth resource, wifi, framework RRO) + the 22 **fingerprint animation overlays**
+(`SystemUIFingerprintRes_17_0_New_*`: COSMOS, FIREWORKS, FY, HY, Halo, JJ, MelodicStream, QY,
+RIPPLE, STRIPE, SW, NONE — each Icon/Press).
+
+### 6. Feature/config XML — `config/extension/` (17) and `config/oplus/` (9)
+Feature gate XMLs (`feature_com.android.systemui.xml`, `feature_com.android.settings.xml`,
+`feature_aod.xml`, `feature_op_uxdesign.xml`, `feature_oplus.software.ai_statistic_enable.xml`,
+`com.oplus.app-features.xml`, …) + oplus-specific configs (carriers/channel maps, pinfile,
+VVR, refresh-rate, SAR, GMS RSA).
+
+### 7. Media/theme — `media/`
+`theme/uxicons/hdpi/` (2249 icons), `theme/` metadata XMLs (allApps, drawableMapping, icon_version,
+themeInfo), `touchstyle/touch_style_preview.m4v`, `quickboot/` (charger boot images),
+`spatializer/`, `HoloAudio/` (audio res + holo movie).
+
+### 8. Props — `props/oplus_props.txt` (440 lines) + `props/all_props.txt`
+Full OPLUS property surface: `ro.oplus.*`, `persist.oplus.*`, `ro.oplus.audio.*`,
+`ro.oplus.camera.*`, `ro.oplus.display.*`, `ro.oplus.components.list`, `sys.cos.*`,
+`sys.cloud.*`, `persist.oplus.theia.*` etc.
+
+### Reuse
+All of the above are the "special" bits that make this ColorOS build distinct from AOSP/Lineage —
+the OPLUS service framework, the PUI theme engine, the fingerprint animations, the media/quickboot
+assets, and the integrity stack. They are independent of sweet's Xiaomi vendor and can be layered
+onto other ROMs (GMS or not).

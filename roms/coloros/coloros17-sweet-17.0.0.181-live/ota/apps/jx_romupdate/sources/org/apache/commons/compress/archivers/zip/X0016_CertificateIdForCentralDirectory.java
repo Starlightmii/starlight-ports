@@ -1,0 +1,30 @@
+package org.apache.commons.compress.archivers.zip;
+
+import java.util.zip.ZipException;
+
+/* JADX INFO: compiled from: r8-map-id-b565cb26f39f3c231e5f1151eb1cd89d1c12d6915f88cf936615615b1226768a */
+/* JADX INFO: loaded from: classes.dex */
+public class X0016_CertificateIdForCentralDirectory extends PKWareExtraHeader {
+    static final ZipShort HEADER_ID = new ZipShort(22);
+    private PKWareExtraHeader.HashAlgorithm hashAlg;
+    private int rcount;
+
+    public X0016_CertificateIdForCentralDirectory() {
+        super(HEADER_ID);
+    }
+
+    public PKWareExtraHeader.HashAlgorithm getHashAlgorithm() {
+        return this.hashAlg;
+    }
+
+    public int getRecordCount() {
+        return this.rcount;
+    }
+
+    @Override // org.apache.commons.compress.archivers.zip.PKWareExtraHeader, org.apache.commons.compress.archivers.zip.ZipExtraField
+    public void parseFromCentralDirectoryData(byte[] bArr, int i, int i2) throws ZipException {
+        assertMinimalLength(4, i2);
+        this.rcount = ZipShort.getValue(bArr, i);
+        this.hashAlg = PKWareExtraHeader.HashAlgorithm.getAlgorithmByCode(ZipShort.getValue(bArr, i + 2));
+    }
+}

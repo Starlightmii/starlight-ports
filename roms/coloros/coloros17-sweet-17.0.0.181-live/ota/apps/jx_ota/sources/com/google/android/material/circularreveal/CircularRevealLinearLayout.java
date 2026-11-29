@@ -1,0 +1,92 @@
+package com.google.android.material.circularreveal;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.widget.LinearLayout;
+import sc.b;
+import u5.d;
+import u5.e;
+
+/* JADX INFO: loaded from: classes.dex */
+public class CircularRevealLinearLayout extends LinearLayout implements e {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public final b f5466a;
+
+    public CircularRevealLinearLayout(Context context) {
+        this(context, null);
+    }
+
+    @Override // u5.e
+    public final void d() {
+        this.f5466a.getClass();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        b bVar = this.f5466a;
+        if (bVar != null) {
+            bVar.c(canvas);
+        } else {
+            super.draw(canvas);
+        }
+    }
+
+    @Override // u5.e
+    public final void e(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // u5.e
+    public final void f() {
+        this.f5466a.getClass();
+    }
+
+    public Drawable getCircularRevealOverlayDrawable() {
+        return (Drawable) this.f5466a.f13064e;
+    }
+
+    @Override // u5.e
+    public int getCircularRevealScrimColor() {
+        return ((Paint) this.f5466a.c).getColor();
+    }
+
+    @Override // u5.e
+    public d getRevealInfo() {
+        return this.f5466a.f();
+    }
+
+    @Override // u5.e
+    public final boolean h() {
+        return super.isOpaque();
+    }
+
+    @Override // android.view.View
+    public final boolean isOpaque() {
+        b bVar = this.f5466a;
+        return bVar != null ? bVar.g() : super.isOpaque();
+    }
+
+    @Override // u5.e
+    public void setCircularRevealOverlayDrawable(Drawable drawable) {
+        this.f5466a.k(drawable);
+    }
+
+    @Override // u5.e
+    public void setCircularRevealScrimColor(int i9) {
+        this.f5466a.l(i9);
+    }
+
+    @Override // u5.e
+    public void setRevealInfo(d dVar) {
+        this.f5466a.m(dVar);
+    }
+
+    public CircularRevealLinearLayout(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.f5466a = new b(this);
+    }
+}

@@ -1,0 +1,5 @@
+package com.oplus.anim;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface a0 {
+}
