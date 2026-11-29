@@ -1,0 +1,6 @@
+<oplus-config>
+    <oplus-feature name="oplus.software.effect.surround_effect_support"/>
+    <!-- XuXiaoyan@MULTIMEDIA.DISPLAY.SF, 2023/5/31, Add for resoultionsiwtch feature start -->
+    <!-- Add for resolutionswitch feature end -->
+</oplus-config>
+

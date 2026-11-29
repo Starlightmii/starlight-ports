@@ -12,17 +12,54 @@ source:
 
 collected:
   identity: identity/identity.txt
+  identity_keyed: identity/identity_props.txt
   props_all: props/all_props.txt
+  props_build: props/build-props/*.build.prop   # per-partition, shows which partition owns each prop
   partitions: partitions/mounts.txt
   selinux_raw: selinux/
+  selinux_full:
+    system: selinux/system/          # plat_sepolicy.cil + contexts + mapping/{202404,202504,202604,31-34}.cil
+    system_ext: selinux/system_ext/  # system_ext_sepolicy.cil + contexts + mapping/
+    product: selinux/product/        # product_sepolicy.cil + contexts + mapping/
+    note: "no precompiled_sepolicy on this build; vendor plat_sepolicy_vers=202604"
+  vintf:
+    system: vintf/system/            # manifest.xml + 10 fragments + compatibility_matrix.{device,6,7,8,202404,202504,202604}
+    system_ext: vintf/system_ext/    # OPLUS HAL fragments
+    product: vintf/product/
+  permissions: permissions/{system,system_ext,product,vendor}/   # platform-oplus, privapp-oplus, features_config, QTI
+  sysconfig: config/sysconfig/{system,system_ext,product}/
+  my_partitions_etc: config/my_partitions/                        # my_* default-permissions/permissions/sysconfig/config/settings/security/extension/startup
+  apex_list: apex/apex_list.txt                                    # only com.android.vndk.v34.apex in system_ext/apex
+  package_list:
+    all: apps/package_list.txt
+    third_party: apps/package_list_3rdparty.txt
+  framework_trio:
+    framework.jar: framework/framework.jar
+    services.jar: framework/services.jar
+    framework-res.apk: framework/framework-res.apk
+    oplus_service_jobscheduler: framework/oplus-service-jobscheduler.jar
+    boot_oplus_framework_vdex: framework/boot-oplus-framework.vdex
+    arm64: framework/arm64/boot-oplus-framework.{art,oat}
+  system_ext_framework: system_ext-framework/   # oplus-framework-res.apk + oplus-*.jar + QTI IMS/UCE + oplusex/
+  init_core:
+    system: init/system-core/        # 72 rc + hw/init.rc
+    system_ext: init/system_ext-core/ # 57 rc
+    product: init/product-core/       # 6 rc
   init: init/init_candidates.txt
   firmware:
     list: firmware/firmware_list.txt
     props: firmware/firmware_props.txt
   overlays:
-    list: overlays/overlay_list.txt
+    list: overlays/overlay_list.txt        # 251-line live state (cmd overlay list)
     dirs: overlays/overlay_dirs.txt
-    apks: overlays/overlay_apks.txt
+    apks: overlays/overlay_apks.txt        # 201 device overlay APK paths
+    inventory: overlays/overlay_inventory.tsv  # collected yes/no per APK
+    donor_apks: overlays/{product,system_ext,my_stock,my_region,my_product_cust_IN,vendor,odm}/
+  camera:
+    vendor_hw_libs: vendor-boot/vendor/lib64-hw/   # camera.qcom.so + camera.provider impl
+    vendor_tuning: vendor-boot/vendor/etc-camera/  # CFR/LDC/almalence/morpho configs
+  apps_added: [OplusGestureUI.apk, SystemUIPlugin.apk]
+  deep_collect_log: logs/2026-11-29-deep-collect.md
 
 sweet_extras:
   package: com.cos.sweetextras
@@ -49,9 +86,17 @@ integrity_stack:
     binary_copy: integrity/vendor-service/oplus_hal_stubs
     selinux_domain_exec: hal_oplus_port_exec
     transactions:
-      1: set keybox | 2: clear keybox | 3: set pif | 4: clear pif
-      5: set targets | 6: clear targets | 7: set patch | 8: clear patch
-      9: get config | 10: set blur level | 11: restart SystemUI
+      1: "set keybox"
+      2: "clear keybox"
+      3: "set pif"
+      4: "clear pif"
+      5: "set targets"
+      6: "clear targets"
+      7: "set patch"
+      8: "clear patch"
+      9: "get config"
+      10: "set blur level"
+      11: "restart SystemUI"
     config_status_fields: [keybox_source, keybox_size, keybox_mtime, builtin_keybox1, pif_source, patch_custom, blur_level, blur_reboot_needed, sf_blur, gauss_level, debug_gauss, anim_level, ram_tier]
   builtin_keybox:
     path: /system/etc/security/cos_attest.xml

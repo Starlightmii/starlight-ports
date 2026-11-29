@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.oplus.ota">
+        <permission name="android.permission.ACCESS_CACHE_FILESYSTEM"/>
+        <permission name="android.permission.BATTERY_STATS"/>
+        <permission name="android.permission.MANAGE_USERS"/>
+        <permission name="android.permission.NOTIFY_PENDING_SYSTEM_UPDATE"/>
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+        <permission name="android.permission.REAL_GET_TASKS"/>
+        <permission name="android.permission.REBOOT"/>
+        <permission name="android.permission.RECOVERY"/>
+        <permission name="android.permission.SCHEDULE_EXACT_ALARM"/>
+        <permission name="android.permission.STATUS_BAR"/>
+        <permission name="android.permission.SUBSTITUTE_NOTIFICATION_APP_NAME"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="com.heytap.mcs.permission.SEND_PUSH_MESSAGE"/>
+        <permission name="com.oplus.permission.safe.APP_MANAGER"/>
+        <permission name="com.oplus.permission.safe.PROTECT"/>
+        <permission name="com.oplus.permission.safe.SAFE_MANAGER"/>
+        <permission name="com.oplus.permission.safe.SETTINGS"/>
+        <permission name="com.oplus.permission.safe.UPDATE"/>
+        <permission name="com.oppo.permission.safe.APP_MANAGER"/>
+        <permission name="com.oppo.permission.safe.PROTECT"/>
+        <permission name="com.oppo.permission.safe.SAFE_MANAGER"/>
+        <permission name="com.oppo.permission.safe.SETTINGS"/>
+        <permission name="com.oppo.permission.safe.UPDATE"/>
+    </privapp-permissions>
+</permissions>

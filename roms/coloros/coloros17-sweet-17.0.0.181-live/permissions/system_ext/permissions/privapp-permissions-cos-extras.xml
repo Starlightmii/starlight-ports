@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.cos.sweetextras">
+        <permission name="com.oplus.permission.safe.SETTINGS"/>
+        <permission name="com.oppo.permission.safe.SETTINGS"/>
+        <permission name="com.oppo.permission.safe.SETTINGS_SEARCH"/>
+        <permission name="android.permission.WRITE_SETTINGS"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="android.permission.FORCE_STOP_PACKAGES"/>
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
+        <permission name="android.permission.CLEAR_APP_USER_DATA"/>
+        <permission name="android.permission.REBOOT"/>
+    </privapp-permissions>
+</permissions>

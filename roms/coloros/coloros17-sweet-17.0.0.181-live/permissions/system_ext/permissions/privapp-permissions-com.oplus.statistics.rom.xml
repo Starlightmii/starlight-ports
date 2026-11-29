@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.oplus.statistics.rom">
+        <permission name="android.permission.BATTERY_STATS"/>
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="oplus.permission.OPLUS_COMPONENT_SAFE"/>
+        <permission name="com.oplus.permission.safe.SECURITY"/>
+        <permission name="com.oplus.permission.safe.APP_MANAGER"/>
+        <permission name="com.oplus.permission.safe.PHONE"/>
+    </privapp-permissions>
+</permissions>

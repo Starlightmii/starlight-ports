@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <unavailable-feature name="com.google.android.apps.dialer.SUPPORTED" />
+    <unavailable-feature name="com.google.android.apps.dialer.call_recording_audio" />
+    <unavailable-feature name="oplus.software.dial.unsupported" />
+    <initial-package-state package="com.android.contacts" stopped="false" />
+    <initial-package-state package="com.android.incallui" stopped="false" />
+    <initial-package-state package="com.android.mms" stopped="false" />
+    <initial-package-state package="com.oplus.blacklistapp" stopped="false" />
+    <initial-package-state package="com.ted.number" stopped="false" />
+    <initial-package-state package="com.oplus.callrecorder" stopped="false" />
+    <initial-package-state package="com.oplus.phonenoareainquire" stopped="false" />
+</config>

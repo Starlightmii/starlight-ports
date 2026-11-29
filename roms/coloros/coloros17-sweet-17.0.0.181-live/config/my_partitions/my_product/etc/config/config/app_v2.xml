@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app version="1.0">
+  <disable pkg="com.google.android.euicc" priority="7"/>
+  <disable pkg="com.heytap.market" priority="7"/>
+  <enable pkg="com.oplus.aimemory" priority="7"/>
+  <enable pkg="com.oplus.appbooster" priority="7"/>
+  <disable pkg="com.oplus.doublewake.settings" priority="5"/>
+  <enable pkg="com.oplus.omoji" priority="7"/>
+  <enable pkg="com.android.contacts" priority="1"/>
+  <enable pkg="com.android.incallui" priority="1"/>
+  <enable pkg="com.android.mms" priority="1"/>
+  <enable pkg="com.oplus.blacklistapp" priority="1"/>
+  <enable pkg="com.ted.number" priority="1"/>
+  <enable pkg="com.oplus.callrecorder" priority="1"/>
+  <enable pkg="com.oplus.phonenoareainquire" priority="1"/>
+  <disable pkg="com.google.android.dialer" priority="1"/>
+  <disable pkg="com.google.android.contacts" priority="1"/>
+  <disable pkg="com.google.android.apps.messaging" priority="1"/>
+</app>

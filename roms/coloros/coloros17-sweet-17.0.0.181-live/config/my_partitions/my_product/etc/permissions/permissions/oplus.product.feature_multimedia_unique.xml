@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<oplus-config>
+	<oplus-feature name="oplus.software.haptic_vibrator_v1.support"/>
+	<oplus-feature name="oplus.software.audio.dualspk_support"/>
+	<oplus-feature name="oplus.software.bluetooth_volume_sync"/>
+	<oplus-feature name="oplus.software.video.surround_record_support"/>
+	<oplus-feature name="oplus.software.display.dynamic_fps_switch"/>
+	<oplus-feature name="oplus.software.display.refreshrate_default_smart"/>
+	<oplus-feature name="oplus.software.display.oha_support"/>
+	<oplus-feature name="oplus.software.multi_app.volume.adjust.support"/>
+	<oplus-feature name="oplus.software.audio.media_control"/>
+	<oplus-feature name="oplus.software.audio.volume_default_adjust"/>
+</oplus-config>

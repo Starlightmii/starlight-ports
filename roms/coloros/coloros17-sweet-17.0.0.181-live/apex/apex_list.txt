@@ -1,0 +1,54 @@
+/product/apex:
+total 135936
+drwxr-xr-x  2 root root        80 1970-01-01 05:30 .
+drwxr-xr-x 13 root root       218 1970-01-01 05:30 ..
+-rw-r--r--  1 root root 146501632 1970-01-01 05:30 com.google.android.gmssystem.prodvic.apex
+
+/system/apex:
+total 226044
+drwxr-xr-x  2 root root     1913 1970-01-01 05:30 .
+drwxr-xr-x 13 root root      297 1970-01-01 05:30 ..
+-rw-r--r--  1 root root   360448 1970-01-01 05:30 com.android.apex.cts.shim.apex
+-rw-r--r--  1 root root 21557248 1970-01-01 05:30 com.android.i18n.apex
+-rw-r--r--  1 root root  2252800 1970-01-01 05:30 com.android.npumanager.capex
+-rw-r--r--  1 root root 12967936 1970-01-01 05:30 com.android.runtime.apex
+-rw-r--r--  1 root root   442368 1970-01-01 05:30 com.android.telephonycore.capex
+-rw-r--r--  1 root root 63033344 1970-01-01 05:30 com.android.virt.apex
+-rw-r--r--  1 root root  3309568 1970-01-01 05:30 com.android.webapp.capex
+-rw-r--r--  1 root root  3744362 1970-01-01 05:30 com.google.android.adbd_compressed.apex
+-rw-r--r--  1 root root  8954473 1970-01-01 05:30 com.google.android.adservices_compressed.apex
+-rw-r--r--  1 root root  2105960 1970-01-01 05:30 com.google.android.appsearch_compressed.apex
+-rw-r--r--  1 root root 13841002 1970-01-01 05:30 com.google.android.art_compressed.apex
+-rw-r--r--  1 root root  6201961 1970-01-01 05:30 com.google.android.cellbroadcast_compressed.apex
+-rw-r--r--  1 root root  2617961 1970-01-01 05:30 com.google.android.configinfrastructure_compressed.apex
+-rw-r--r--  1 root root  2404969 1970-01-01 05:30 com.google.android.conscrypt_compressed.apex
+-rw-r--r--  1 root root   221801 1970-01-01 05:30 com.google.android.crashrecovery_compressed.apex
+-rw-r--r--  1 root root  8114176 1970-01-01 05:30 com.google.android.devicelock.apex
+-rw-r--r--  1 root root  3138153 1970-01-01 05:30 com.google.android.extservices_tplus_compressed.apex
+-rw-r--r--  1 root root  6144614 1970-01-01 05:30 com.google.android.healthfitness_compressed.apex
+-rw-r--r--  1 root root   426601 1970-01-01 05:30 com.google.android.ipsec_compressed.apex
+-rw-r--r--  1 root root 16376422 1970-01-01 05:30 com.google.android.media.swcodec_compressed.apex
+-rw-r--r--  1 root root  2851431 1970-01-01 05:30 com.google.android.media_compressed.apex
+-rw-r--r--  1 root root 14344807 1970-01-01 05:30 com.google.android.mediaprovider_compressed.apex
+-rw-r--r--  1 root root  2114153 1970-01-01 05:30 com.google.android.neuralnetworks_compressed.apex
+-rw-r--r--  1 root root  6779494 1970-01-01 05:30 com.google.android.ondevicepersonalization_compressed.apex
+-rw-r--r--  1 root root  1757798 1970-01-01 05:30 com.google.android.os.statsd_compressed.apex
+-rw-r--r--  1 root root  9781865 1970-01-01 05:30 com.google.android.permission_compressed.apex
+-rw-r--r--  1 root root  1041002 1970-01-01 05:30 com.google.android.profiling_compressed.apex
+-rw-r--r--  1 root root    66153 1970-01-01 05:30 com.google.android.resolv_compressed.apex
+-rw-r--r--  1 root root   766567 1970-01-01 05:30 com.google.android.rkpd_compressed.apex
+-rw-r--r--  1 root root   139882 1970-01-01 05:30 com.google.android.scheduling_compressed.apex
+-rw-r--r--  1 root root   610920 1970-01-01 05:30 com.google.android.sdkext_compressed.apex
+-rw-r--r--  1 root root 13202026 1970-01-01 05:30 com.google.android.tethering_compressed.apex
+-rw-r--r--  1 root root   962560 1970-01-01 05:30 com.google.android.tzdata6.apex
+-rw-r--r--  1 root root  1253993 1970-01-01 05:30 com.google.android.uprobestats_compressed.apex
+-rw-r--r--  1 root root  2953832 1970-01-01 05:30 com.google.android.uwb_compressed.apex
+-rw-r--r--  1 root root  7664231 1970-01-01 05:30 com.google.android.wifi_compressed.apex
+
+/system_ext/apex:
+total 15496
+drwxr-xr-x  2 root root      167 1970-01-01 05:30 .
+drwxr-xr-x 14 root root      234 1970-01-01 05:30 ..
+-rw-r--r--  1 root root  3121152 1970-01-01 05:30 com.android.compos.apex
+-rw-r--r--  1 root root   524288 1970-01-01 05:30 com.android.hardware.biometrics.fingerprint.virtual.apex
+-rw-r--r--  1 root root 13656064 1970-01-01 05:30 com.android.vndk.v34.apex
