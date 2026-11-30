@@ -345,3 +345,17 @@ deep_scan_more_2026_11_30:
     - "ODM SKU props: GLOBAL/INDIA-pro/INDIA-std/JAPAN; odm first in prop load order"
     - "two qdcm display panel calibrations (k6_38_0c_0a, k6_38_0e_0b)"
     - "no qcril_database, no spn-conf.xml, no /vendor/etc/bluetooth on this build"
+
+# ── v198 OTA update (dirty flash) ──────────────────────────────────────────────
+v198_update:
+  build: "CPH2573_17.0.0.198(EX01)"
+  ota: "CPH2573_11.H.105_4050_202611291841"
+  flash: "7.89GB recovery dirty flash, booted clean"
+  donor: "same as v181: OnePlus 12 family (CPH2573) ColorOS 17 on Xiaomi sweet vendor"
+  changed:
+    - v198-update/services.jar.v198      # system_server - DIFF from v181
+    - v198-update/oplus-services.jar.v198  # OPLUS services - DIFF
+    - LMK/PSI tuning (thrashing_limit 60, psi_complete 250, filecache_min_kb 153600)
+    - persist.oplus.display.screen.widthgroup/heightgroup props
+    - ro.oplus.colorx.newvkfw_support 1->0
+  unchanged: [framework.jar, framework-res.apk, oplus-framework.jar, vdex, Settings, SystemUI, OplusLauncher, my_* partitions, SEpolicy 202604, VINTF level 7, VNDK v34]
