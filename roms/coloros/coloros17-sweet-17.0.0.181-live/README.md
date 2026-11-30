@@ -35,6 +35,7 @@ Firmware inventory: `firmware/firmware_list.txt` (vendor/firmware, firmware_mnt,
 | `integrity/vendor-service/oplus_hal_stubs` | The `oplus_hal_stubs` binary that implements `vendor.cos.extras.ICosExtras` |
 | `integrity/selinux/` | SELinux types/rules for `cos_extras_*` and `oplus_hal_data_file` |
 | `overlays/` | Overlay inventory (system UI / GMS / carrier / settings) + the donor RRO APKs themselves |
+| `overlays/starlight/` | 14 live Starlight Hold/About RROs (from the running module) |
 | `props/`, `identity/`, `partitions/`, `selinux/`, `init/`, `firmware/` | Raw live dumps |
 | `props/build-props/` | Raw per-partition `build.prop` (which partition *owns* each prop — see deep-collect log) |
 | `vintf/` | Framework-side VINTF: `/system`, `/system_ext`, `/product` manifests + compatibility matrices |
@@ -42,11 +43,25 @@ Firmware inventory: `firmware/firmware_list.txt` (vendor/firmware, firmware_mnt,
 | `permissions/{system,system_ext,product,vendor}/` | `platform-oplus.xml`, `privapp-permissions-oplus.xml`, `com.oplus.features_config.xml`, QTI perm XMLs |
 | `config/sysconfig/`, `config/my_partitions/` | `preinstalled-packages-*`, hiddenapi allowlists, `my_*` default-permissions/extension/sysconfig |
 | `framework/` (trio) | `framework.jar` + `services.jar` + `framework-res.apk` from this exact build (matched pair) |
+| `framework/more/` | 43 more framework jars (telephony-common, ims-common, voip-common, framework-telecom, subsystem-framework, QPerformance/QX/Ux, WfdCommon, …) |
 | `system_ext-framework/` | `oplus-framework-res.apk` + `oplus-telephony-common`/`oplus-wifi-service`/`oplus-subsystem-service`/QTI IMS jars |
 | `apex/apex_list.txt` | APEX inventory (this build ships only `com.android.vndk.v34.apex`) |
 | `apps/package_list*.txt` | `pm list packages -f` inventory (535 pkgs / 35 third-party) |
 | `apps/oplus/`, `apps/google/` | 51 OPLUS/ColorOS + 30 Google system APKs; index in `apps/APPS-MANIFEST-2026-11-29.tsv`, skips in `apps/_skipped_large.txt` |
-| `logs/` | Collection notes (`collection-log.md`, `2026-11-29-deep-collect.md`) |
+| `odm/` | Whole `/odm` (59): Dolby DMS/DMS360/DAX HALs, codec2 shims, 4 SKU build props, `precompiled_sepolicy`, vintf/init/selinux |
+| `system/etc/` | 443 files: audio_effects, apns-conf, bluetooth/, full permissions+sysconfig, security/cacerts, displayconfig, motion_predictor |
+| `system_ext/etc/` | 564 files: OPLUS configs + the 24 init rc / 7 permissions / 4 sysconfig (missing earlier) |
+| `product/etc/` | 73 files: product permissions/sysconfig/security/vintf |
+| `my_product/etc/` | 387 files: OPLUS audio policy overrides, camera LUTs, vibrator, VRR/refresh, SAR, wifi product |
+| `my_stock/etc/` | 51 files: power_profile, thermal, omoji, gamespace, startup |
+| `vendor-boot/` | Boot chain + vendor (boot.img.zst, dtbo, vbmeta, firmware-boot, vendor config/drivers/camera/audio/lib64-hw/lib-hw/hal-bin/etc) — see `vendor-boot/README.md` |
+| `kernel/` | `/proc/config.gz` decoded, cmdline, version, DT QCOM ids (kernel = 4.14.357-openela-VantomKernel) |
+| `inventory/` | Full lib/bin/app path lists (vendor lib64 619, vendor lib 294, vendor bin 251, system lib64 938, app APKs) |
+| `perf-optimization/` | Performance props + 42 configs (oomadj, thermal, perfservice, VRR/refresh-rate) |
+| `donor-abi/` | Donor ABI analysis (64-bit OnePlus 12 donor vs 32-bit-capable sweet vendor) |
+| `ota/` | OTA system: Cota/OTA/RomUpdate APKs + cotad + server config + build-our-own playbook |
+| `cutout-dynisland/` | Camera cutout + Dynamic Island (framework overlay, screenhole props, Seedling plugin + decompiled sources) |
+| `logs/` | Collection notes (`collection-log.md`, `2026-11-29-deep-collect.md`, `2026-11-30-*`) |
 
 ---
 

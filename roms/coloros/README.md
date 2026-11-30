@@ -1,5 +1,7 @@
 # ColorOS 17 Port — Redmi Note 10 Pro Max (sweetin)
 
+> **Live-ROM resource collection:** [`coloros17-sweet-17.0.0.181-live/`](coloros17-sweet-17.0.0.181-live/) is a **5.4 GB reference build** pulled from the running device (`CPH2573_17.0.0.181(EX01)`, OnePlus 12-family ColorOS 17 on Xiaomi sweet vendor). It contains the vendor/boot chain, framework jars, OPLUS/Google apps, configs, permissions, VINTF, SELinux, integrity stack, OTA system, cutout/Dynamic-Island, perf tuning, and donor-ABI analysis. Use it as the "what a working port ships" reference.
+
 > **Current goal and constraints:** See the canonical `PROJECT.md` at the repository root. Work is **recovery/sideload only**; do not use fastboot. HOS4 is a working `sweetin` reference and must not be flashed.
 >
 > **Deliverable:** `build/ColorOS17-CandidateC-sweetin-recovery.zip` — a recovery-native package (real `update-binary` + `updater-script`) that installs through OrangeFox "Install ZIP" or `adb sideload`. No fastboot, no data wipe. It is already staged on the device at `/data/` and `/sdcard1/Download/`.

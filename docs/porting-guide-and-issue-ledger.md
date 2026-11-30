@@ -174,3 +174,21 @@ version; details in `roms/coloros/logs/`.
 - `feature_inventory.py`, `xml_feature_toggle.py`, `apply_prop_plan.py` — the "ask owner first" gate
 - `config_sync.py`, `needed_check.py`, `apex_info.py`, `find_donor_strings.py`
 - `baseline_capture.sh`, `backup_partitions.sh` — working-ROM baselines & backups
+
+## Part D — Live-ROM reference collection (the "working port" evidence)
+
+[`roms/coloros/coloros17-sweet-17.0.0.181-live/`](../roms/coloros/coloros17-sweet-17.0.0.181-live/)
+is a **5.4 GB reference build** pulled from the running device (`CPH2573_17.0.0.181(EX01)`,
+OnePlus 12-family ColorOS 17 on the Xiaomi sweet vendor). Use it as "what a working port
+ships":
+
+- **Vendor/boot chain** — `vendor-boot/` (boot.img, dtbo, vbmeta, firmware-boot, vendor
+  config/selinux/vintf/init/seccomp/drivers/camera/audio/lib64-hw/lib-hw/hal-bin)
+- **Framework** — `framework/` (matched framework/services.jar + framework-res.apk), `framework/more/`, `system_ext-framework/`
+- **Apps** — `apps/oplus/` (57) + `apps/google/` (33) system APKs + package lists
+- **Configs** — `system/`, `system_ext/`, `product/`, `my_product/`, `my_stock/`, `odm/`,
+  `permissions/`, `vintf/`, `selinux/`, `config/`
+- **Kernel** — `kernel/` (config/cmdline/DT ids), `inventory/` (full lib/bin/app lists)
+- **Specialized** — `integrity/` (keybox, cos-keybox.jar), `ota/`, `cutout-dynisland/`,
+  `perf-optimization/`, `donor-abi/`, `live-fix-reference/`
+- **Fix-ref audit** — which failure-report fixes map to live files: `logs/2026-11-30-fix-reference-collect.md`
