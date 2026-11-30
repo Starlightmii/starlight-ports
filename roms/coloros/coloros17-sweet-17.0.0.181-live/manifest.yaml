@@ -292,3 +292,10 @@ perf_optimization:
   configs: perf-optimization/configs/                            # 42 files (oomadj, thermal, perfservice, vrr/refresh-rate, media_codecs)
   aod_app: apps/oplus/Aod.apk   # Always-On-Display app (collected)
   runtime: {refresh: "120Hz (renderFrameRate 120)", anim_scale: 1.0, density: 440}
+# ── Donor ABI mismatch (64-bit donor vs 32-bit-capable sweet vendor) ────────────
+donor_abi:
+  overview: donor-abi/README.md
+  donor: {rom: "OnePlus 15 global CPH2747/SM8850", zygote: zygote64, abilist: "arm64-v8a only"}
+  sweet_vendor: {zygote: zygote64_32, abilist: "arm64-v8a,armeabi-v7a,armeabi", lib32_count: 294, lib64_count: 619}
+  conflict: "donor system 64-bit-only - missing init.zygote64_32.rc; forcing zygote64 kills 32-bit apps/HAL libs"
+  fix: [add init.zygote64_32.rc, set ro.zygote=zygote64_32, restore abilist incl armeabi, ship 32-bit system libs]
