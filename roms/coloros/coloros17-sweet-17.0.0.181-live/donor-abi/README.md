@@ -42,3 +42,11 @@
 - framework has arm64 only (no arm32)
 
 **Hybrid mismatch:** 64-bit OnePlus 12 ColorOS system on sweet's dual-ABI Xiaomi vendor (vendor/lib 32-bit=294). Zygote64_32 rc files exist but system runs zygote64.
+
+## Why the 64-bit OS boots on sweet (2026-11-30)
+
+- sweet/sweetin SoC (SM7150) is **arm64** (`uname -m=aarch64`, `abilist64=arm64-v8a`) — fully 64-bit capable, NOT 32-bit-only.
+- Xiaomi vendor is **dual-ABI**: `/vendor/lib64` (64-bit)=619 files, `/vendor/lib` (32-bit)=294 files.
+- The 64-bit ColorOS system uses the **64-bit vendor HALs** (bluetooth/camera/audio/hwcomposer all PRESENT in lib64) → runs natively.
+- The 32-bit vendor libs exist only for 32-bit apps; a 64-bit-only OS (zygote64) simply doesn't use them.
+- So there is no conflict: 64-bit system + 64-bit vendor libs on arm64 hardware = works. The 32-bit copies are unused for this build.
