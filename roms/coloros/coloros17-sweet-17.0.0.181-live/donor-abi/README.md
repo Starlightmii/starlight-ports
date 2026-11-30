@@ -30,3 +30,15 @@
 - live system ABI (getprop): zygote64, arm64-v8a only
 - v1 analysis: `roms/coloros/logs/2026-10-29-coloros17-sweet-v1-port-analysis.md` (§64-bit-only ABI)
 - bootloop fix: `roms/coloros/logs/2026-11-21-v2-bootloop-fix.md`
+
+## Live ROM donor + ABI confirmation (2026-11-30 scan)
+
+**Donor model:** `CPH2573` = **OnePlus 12 family** (ColorOS 17, `OP595DL1`, `oplus/ossi`, `flagship_series`, SM8650-class). System fingerprint `OnePlus/CPH2573IN/OP595DL1:17/CP2A.260605.016/...`.
+
+**ROM ABI type: 64-bit only**
+- `ro.zygote=zygote64` (no 32-bit zygote)
+- `ro.product.cpu.abilist=arm64-v8a` only; `abilist32` empty
+- system/lib (32-bit)=46, system_ext/lib (32-bit)=0, product/lib (32-bit)=2; all lib64 heavy
+- framework has arm64 only (no arm32)
+
+**Hybrid mismatch:** 64-bit OnePlus 12 ColorOS system on sweet's dual-ABI Xiaomi vendor (vendor/lib 32-bit=294). Zygote64_32 rc files exist but system runs zygote64.
