@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<filter-conf>
+    <version>2024112001</version>
+    <filter-name>sys_custom_memory_nirvana_config</filter-name>
+
+    <config name="memoryReleasePolicyConfig" type="bundle">
+        <item name="ThermalKillPolicy" type="int" value="1"/>
+        <item name="ThermalKillTempThreshold" type="int" value="42000"/>
+    </config>
+
+</filter-conf>

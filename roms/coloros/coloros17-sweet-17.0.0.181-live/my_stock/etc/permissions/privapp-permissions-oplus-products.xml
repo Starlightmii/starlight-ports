@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<permissions>
+	<privapp-permissions package="com.oplus.ambient.livealert">
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.pantanal.ums">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+		<permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.devicehub">
+		<permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.phonemanager">
+		<permission name="android.permission.REBOOT"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.phonemanager">
+		<permission name="android.permission.SET_BIOMETRIC_DIALOG_ADVANCED"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.phonemanager">
+		<permission name="android.permission.SET_BIOMETRIC_DIALOG_ADVANCED"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.android.incallui">
+		<permission name="android.permission.NOTIFICATION_DURING_SETUP"/>
+	</privapp-permissions>
+</permissions>
+<!-- Timestamp 2026-07-24T20:04:24 #1579134 -->

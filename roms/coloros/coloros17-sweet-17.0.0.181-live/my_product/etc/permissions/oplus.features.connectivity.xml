@@ -1,0 +1,18 @@
+<oplus-config>
+<!-- hanshirong@CONNECTIVITY.WIFI.ARCHITECHURE, 2020/10/23   -->
+    <oplus-feature name="oplus.software.wlan.dual_sta" />
+    <oplus-feature name="oplus.software.wlan.dbs" />
+<!-- LiXiong@CONNECTIVITY.WIFI.NETWORK.ROUTERBOOST, 2020/09/27   -->
+    <oplus-feature name="oplus.software.wlan.routerboost" />
+<!-- Zhouhuiquan@CONNECTIVITY.WIFI.CONNECT.3574191, 2022/10/20, Add for wifi connection self cure v3 -->
+    <oplus-feature name="oplus.software.wlan.connection_selfcure_v3" />
+<!-- ZhaoXiang@CONNECTIVITY.WIFI.NETWORK, 2022/2/25 -->
+    <oplus-feature name="oplus.software.wlan.seamless_switch" />
+<!-- SunZhao@CONNECTIVITY.WIFI.NETSHARE.3777878, 2022/09/02 -->
+    <oplus-feature name="oplus.software.wlan.net_share" />
+<!-- ZhengDeng@CONNECTIVITY.WIFI.BASIC.P2P.3615099, 2022/09/15, add for AP-GC CONNECT -->
+    <oplus-feature name="oplus.software.wlan.ap_gc_connect" />
+<!-- fangbinghua@CONNECTIVITY.WIFI.HARDWARE.WSA, 2022/11/22, this product is not suppot wsa, just for stbc-mrc -->
+    <oplus-feature name="oplus.software.wlan.smart_antenna" />
+<!-- LiuZixuan@CONNECTIVITY.WIFI.CONNECT.SAP.5470030, 2023/07/24, Add for SAP 5G160M feature -->
+</oplus-config>

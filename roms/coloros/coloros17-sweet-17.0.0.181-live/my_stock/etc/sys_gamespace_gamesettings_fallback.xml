@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    游戏设置页面功能项配置
+    用于配置各个功能项的包名和标签名称
+    版本号：1.0
+
+    使用说明：
+    - name: 功能项名称（英文标识）
+    - packageName: 目标应用的包名
+    - label: 功能项显示标签（中文名称）
+    - imageRes: 图片资源名称（可选，省略时使用默认游戏图标）
+    - page_config 下的 pages 列表：需要配置的页面ID列表，参考 Constants.UIMain 和 UISub 中的 ID 常量, level 只用于区分是几级页面
+-->
+<game-settings-config model="OnePlus" version="2026072201">
+    <!-- 页面配置 -->
+    <item name="page_config">
+        <pages>
+            <!-- pageId rules:
+                 1. Level-1 pages use the base page id directly, e.g. 2002 / 3004 / 4002.
+                 2. Level-2 pages extend the level-1 id by 3 digits, starting from 000. -->
+            <!-- 通用能力 1001:游戏服务, 1002:游戏助手, 1003:游戏架构,1004:游戏赛事 未配置id,入口不显示-->
+            <group name="general_capability" level="1">
+                <page id="1001" />
+                <page id="1002" />
+                <page id="1003" />
+            </group>
+            <!-- 性能调度 2001:帧率, 2002:操控, 2003:网络 未配置id，入口不显示-->
+            <group name="performance_scheduling" level="1">
+                <page id="2001" />
+                <page id="2002" />
+                <page id="2003" />
+            </group>
+            <!-- 多维体验 3001:画质, 3002:音效, 3003:4D 振感, 3004:游戏光效, 3005:游戏滤镜, 3006:游戏语音 未配置id,入口不显示-->
+            <group name="multi_experience" level="1">
+                <page id="3001" />
+                <page id="3002" />
+                <page id="3003" />
+                <page id="3004" />
+                <page id="3005" />
+                <page id="3006" />
+            </group>
+            <!-- 游戏服务 4001:游戏配件, 4002:游戏体验场 4003:帮助与反馈 未配置id,入口不显示-->
+            <group name="game_service" level="1">
+                <page id="4001" />
+            </group>
+
+            <!-- 特色功能 5001:游戏指令, 5002:游戏预更新 未配置id,入口不显示-->
+            <group name="special_features" level="1">
+                <page id="5001" />
+                <page id="5003" />
+            </group>
+
+            <!-- 二级页面-帧率 2001000:超级帧率, 2001001:高帧率页面(144/165/185) 未配置id,入口不显示-->
+            <group name="frame_rate" level="2">
+                <page id="2001000" />
+                <page id="2001001" />
+            </group>
+
+            <!-- 二级页面-操控 2002000:疾速触控, 2002001:手感调节, 2002002:陀螺仪调节 未配置id,入口不显示-->
+            <group name="control" level="2">
+                <page id="2002000" />
+                <page id="2002001" />
+                <page id="2002002" />
+            </group>
+
+            <!-- 二级页面-画质 3001000:超级分辨率, 3001001:超级 HDR 画质 未配置id,入口不显示-->
+            <group name="graphics_quality" level="2">
+                <page id="3001000" />
+                <page id="3001001" />
+            </group>
+            <!-- 二级页面-音效 3002000:音效增强, 3002002:全息音频, 3002003:蓝牙低延迟 未配置id,入口不显示-->
+            <group name="audio_effect" level="2">
+                <page id="3002000" />
+                <page id="3002002" />
+                <page id="3002003" />
+            </group>
+
+            <!-- 二级页面-游戏语音 3006000:趣味语音包 3006001:游戏变声 未配置id,入口不显示-->
+            <group name="game_voice" level="2">
+                <page id="3006001" />
+            </group>
+
+            <!-- 二级页面-游戏指令 5001000:指令录制, 5001001:游戏连点 未配置id,入口不显示-->
+            <group name="game_command" level="2">
+                <page id="5001000" />
+                <page id="5001001" />
+            </group>
+
+            <!-- ai_asset_source：已配置（0）→ 仅 AI 素材；无本组或组内无 page → 真实素材（assets、drawable 等） -->
+            <group name="ai_asset_source">
+                <!--                <page id="0" />-->
+            </group>
+        </pages>
+    </item>
+
+    <!--
+   系统设置合法入口：entry 的 name 为 Intent extra key 列表（逗号分隔），Intent 存在任一 key 即合法。
+   仅配置 disable_entry_check 一项时：关闭入口校验（任意拉起方式均合法，用于调试等）。
+     -->
+    <item name="settings_entry_source">
+        <config>
+            <entry
+                name=":settings:oplus_from_main_page,:settings:oplus_from_search_page,start_from_global_search,:settings:fragment_args_key" />
+        </config>
+    </item>
+
+    <!-- 游戏列表
+      name ：区域，内销为CN, 外销须与当前区域一致（忽略大小写），若为空，全区域生效
+      packageName：单个包名
+      label：游戏名称
+     -->
+    <item name="game_list">
+        <config>
+            <entry name="GLOBAL" label="Honkai: Star Rail" packageName="com.HoYoverse.hkrpgoversea" />
+            <entry name="GLOBAL" label="Genshin Impact" packageName="com.miHoYo.GenshinImpact" />
+            <entry name="GLOBAL" label="Wuthering Waves" packageName="com.kurogame.wutheringwaves.global" />
+            <entry name="GLOBAL" label="PUBG MOBILE" packageName="com.tencent.ig" />
+            <entry name="GLOBAL" label="PUBG MOBILE" packageName="com.pubg.krmobile" />
+            <entry name="GLOBAL" label="PUBG MOBILE" packageName="com.vng.pubgmobile" />
+            <entry name="GLOBAL" label="PUBG MOBILE" packageName="com.rekoo.pubgm" />
+            <entry name="GLOBAL" label="BGMI" packageName="com.pubg.imobile" />
+            <entry name="GLOBAL" label="Mobile Legends: Bang Bang" packageName="com.mobile.legends" />
+            <entry name="GLOBAL" label="Mobile Legends: Bang Bang" packageName="com.mobile.legends:UnityKillsMe" />
+            <entry name="GLOBAL" label="Free Fire" packageName="com.dts.freefireth" />
+            <entry name="GLOBAL" label="Free Fire MAX" packageName="com.dts.freefiremax" />
+            <entry name="GLOBAL" label="Honor of Kings" packageName="com.levelinfinite.sgameGlobal" />
+            <entry name="GLOBAL" label="Honor of Kings" packageName="com.levelinfinite.sgameGlobal.midaspay" />
+            <entry name="GLOBAL" label="Arena of Valor" packageName="com.ngame.allstar.eu" />
+            <entry name="GLOBAL" label="Arena of Valor" packageName="com.garena.game.kgtw" />
+            <entry name="GLOBAL" label="EA SPORTS FC™ Mobile Soccer" packageName="com.ea.gp.fifamobile" />
+            <entry name="GLOBAL" label="Call of Duty" packageName="com.activision.callofduty.shooter" />
+            <entry name="GLOBAL" label="Call of Duty" packageName="com.garena.game.codm" />
+            <entry name="GLOBAL" label="Brawl Stars" packageName="com.supercell.brawlstars" />
+            <entry name="GLOBAL" label="Pokémon GO" packageName="com.nianticlabs.pokemongo" />
+            <entry name="GLOBAL" label="Higgs Domino" packageName="com.neptune.domino" />
+            <entry name="GLOBAL" label="Ludo King®" packageName="com.ludo.king" />
+            <entry name="GLOBAL" label="PUBG MOBILE LITE" packageName="com.tencent.iglite" />
+            <entry name="GLOBAL" label="Garena Liên Quân Mobile" packageName="com.garena.game.kgvn" />
+            <entry name="GLOBAL" label="Garena RoV: Football Fever" packageName="com.garena.game.kgth" />
+            <entry name="GLOBAL" label="Teen Patti Gold" packageName="com.teenpatti.hd.gold" />
+        </config>
+    </item>
+</game-settings-config>

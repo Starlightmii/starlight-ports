@@ -1,0 +1,73 @@
+{
+    "version": 2026090101,
+    "feature": {
+        "colorx": {
+            "cx_package_name": "com.oneplus.colorx",
+            "coolex_white_list": [
+                "com.tencent.ig"
+            ],
+            "coolex_white_list_v2": [
+                {
+                  "pkg": "com.tencent.ig",
+                  "graphic_api": "gles"
+                }
+            ],
+            "edr3_white_list": [
+                "com.miHoYo.GenshinImpact",
+                "com.riotgames.league.wildrift",
+                "com.tencent.ig",
+                "com.mobile.legends",
+                "com.mobile.legends:UnityKillsMe",
+                "com.activision.callofduty.shooter"
+            ],
+	    "edr3_white_list_v2": [
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.riotgames.league.wildrift",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.ig",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.mobile.legends",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.mobile.legends:UnityKillsMe",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.activision.callofduty.shooter",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "rus_file": {
+                "sys_coolex_gamedata_yuanshen_hdr": [
+                    "com.miHoYo.GenshinImpact"
+                ],
+                "sys_coolex_gamedata_mobilelegends_hdr": [
+                    "com.mobile.legends",
+                    "com.mobile.legends:UnityKillsMe"
+                ],
+                "sys_coolex_gamedata_wildrift_hdr": [
+                    "com.riotgames.league.wildrift"
+                ],
+                "sys_coolex_gamedata_callofduty_hdr": [
+                    "com.activision.callofduty.shooter"
+                ],
+                "sys_coolex_gamedata_ig_hdr": [
+                    "com.tencent.ig"
+                ]
+            }
+        }
+    }
+}

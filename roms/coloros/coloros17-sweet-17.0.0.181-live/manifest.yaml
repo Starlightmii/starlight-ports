@@ -309,3 +309,39 @@ fix_references:
     my_product_extension: vendor-boot/vendor/etc/extension/   # com.oplus.app-features.xml + oplus-feature.xml
     starlight_overlays: overlays/starlight/   # 14 Starlight Hold/About RROs (live on device)
   not_on_live_note: "vendor default.prop, dms-hal rc, mi_ric rc, atfwd seccomp policy, settings/CTS fix RROs are BUILD-TREE artifacts - NOT present on this live ROM (live uses dms-sp-hal, no dolby dms service, atfwd as app)."
+# ── Deep scan 2026-11-30: full per-partition /etc trees + key libs ─────────────
+deep_scan_more_2026_11_30:
+  log: logs/2026-11-30-deep-scan-more.md
+  source: "live device dd89fda1, CPH2573_17.0.0.181(EX01), adb root"
+  new_trees:
+    vendor_etc: {dir: vendor-boot/vendor/etc, files: 372, size: 36M, note: "complete /vendor/etc minus recovery.img (audio/media/camera/sensors/gnss/wifi/nfc/dolby/thermal/acdb/qdcm/usb/permissions/vintf/selinux/seccomp/init)"}
+    odm: {dir: odm, files: 59, size: 19M, note: "whole /odm: dolby HALs+codec2 shims, 4 SKU build props, precompiled_sepolicy, vintf/init/selinux"}
+    my_product_etc: {dir: my_product/etc, files: 387, size: 18M, note: "OPLUS audio policy overrides, camera LUTs, vibrator, VRR/refresh, SAR, wifi product"}
+    my_stock_etc: {dir: my_stock/etc, files: 51, size: 656K, note: "power_profile, thermal, omoji, gamespace, startup"}
+    system_etc: {dir: system/etc, files: 443, size: 26M, note: "audio_effects, apns-conf, bluetooth, permissions, sysconfig, security/cacerts, displayconfig, motion_predictor"}
+    system_ext_etc: {dir: system_ext/etc, files: 564, size: 18M, note: "OPLUS system_ext configs + the 24 init rc / 7 permissions / 4 sysconfig missing before; excl recording-prompt + quickboot"}
+    product_etc: {dir: product/etc, files: 73, size: 700K, note: "permissions/sysconfig/security/vintf"}
+  new_libs:
+    framework_more: {dir: framework/more, files: 43, size: 15M, note: "telephony-common, ims-common, voip-common, framework-telecom, subsystem-framework, tcm*, ifaa, QPerformance/QX/Ux, WfdCommon, ext, am/content/sm/svc, android.hardware/hidl java stubs"}
+    vendor_lib64_key: {dir: vendor-boot/vendor/lib64-key, files: 63, size: 40M, note: "display.config/gralloc/sensors/gnss/qmi/ril/drm/keymaster/vibrator/audio-helper/camera-impl; full 619 list in inventory/"}
+    vendor_dsp: {dir: vendor-boot/vendor/dsp, files: 71, size: 24M, note: "adsp/cdsp audio DSP modules (AlacDecoder/AudioSphere/Ldac/Heaac/CHRE)"}
+    vendor_modules: {dir: vendor-boot/vendor/lib-modules, files: 5, size: 28K, note: "only mmc_test.ko + module metadata"}
+  kernel:
+    dir: kernel/
+    files: [kernel_config.gz, kernel_config.txt, kernel_cmdline.txt, kernel_version.txt, devicetree/*]
+    note: "running kernel = 4.14.357-openela-VantomKernel (custom), NOT stock ColorOS; config is that kernel's"
+  inventory:
+    dir: inventory/
+    lists: [vendor_lib64_list.txt, vendor_lib_list.txt, vendor_bin_list.txt, other_libs.txt, system_lib64_list.txt, system_lib_list.txt, system_apps_list.txt, se_product_apps_list.txt]
+  skipped:
+    - "/vendor/etc/recovery.img (128M; already in firmware-boot/recovery.img)"
+    - "/system_ext/etc/recording-prompt (136 PCM voice prompts, 10M)"
+    - "/system_ext/etc/media/quickboot (already in media/quickboot)"
+    - "full /vendor/lib64 (429M) + /vendor/lib (61M) -> lists only + 63 key libs"
+  notable:
+    - "running kernel is custom VantomKernel, not donor stock kernel"
+    - "/vendor/etc/audio is self-symlink sku_sweet -> /vendor/etc (configs live at /vendor/etc root)"
+    - "dual audio policy: vendor + my_product OPLUS override"
+    - "ODM SKU props: GLOBAL/INDIA-pro/INDIA-std/JAPAN; odm first in prop load order"
+    - "two qdcm display panel calibrations (k6_38_0c_0a, k6_38_0e_0b)"
+    - "no qcril_database, no spn-conf.xml, no /vendor/etc/bluetooth on this build"

@@ -1,0 +1,806 @@
+service oplus_hal_stubs /system/bin/oplus_hal_stubs
+    class core
+    user root
+    group root system input uhid readproc
+    seclabel u:r:hal_oplus_port:s0
+
+service cos_face_hal /system/bin/cos_face_hal
+    class late_start
+    user system
+    group system camera input
+    seclabel u:r:hal_oplus_port:s0
+
+service cos_post_boot /system/bin/sh /system/bin/cos_post_boot.sh
+    user root
+    group root system shell
+    seclabel u:r:cos_post_boot:s0
+    disabled
+    oneshot
+
+service cos_restart_sysui /system/bin/sh -c "killall com.android.systemui; setprop sys.cos.restart_sysui 0"
+    user root
+    group root system
+    seclabel u:r:cos_post_boot:s0
+    disabled
+    oneshot
+
+on early-init
+    setprop ro.product.mod_device sweet_global
+    setprop logd.kernel false
+    setprop bootreceiver.enable 0
+    setprop sys.oplus.hmbird.manager.enable 0
+    setprop sys.gcsupression.optimize.enable 0
+    setprop log.tag.HoraeHelper S
+    setprop log.tag.HoraeProxyUtil S
+    setprop log.tag.HoraeTest S
+    setprop log.tag.OplusBatteryService S
+    setprop log.tag.OplusTrafficStats S
+    setprop log.tag.OsenseResManagerService S
+    setprop log.tag.OplusDynamicFrameRateRUS S
+    setprop log.tag.RefreshRate S
+    setprop log.tag.FlexibleWindowManagerService S
+    setprop log.tag.QuickStartUtils_OplusStartingSurfaceControllerBase S
+    setprop log.tag.ThemeUtils S
+    setprop log.tag.OplusMediaControlService S
+    setprop log.tag.AudioBoost S
+    setprop log.tag.AppOps S
+    setprop log.tag.OplusWifiHalService S
+    setprop log.tag.ThermalHalWrapper S
+    setprop log.tag.HardwarePropertiesManagerService-JNI S
+    setprop log.tag.postman S
+    setprop log.tag.OplusNetd S
+    setprop log.tag.DynamicFramerate S
+    setprop log.tag.ColorTouchNodeManagerService S
+    setprop log.tag.DmtpClient S
+    setprop log.tag.OplusSlaManager S
+    setprop log.tag.OwmTrafficMonitor S
+    setprop log.tag.OplusWifiService S
+    setprop log.tag.MSP-LOG-SDK- S
+    setprop log.tag.MSP-LOG-SDK-RateLimitManager S
+    setprop log.tag.WindowContextListenerImpl S
+    setprop log.tag.TestFixed S
+    setprop log.tag.OplusGestureAnimationManagerPolicy S
+    setprop log.tag.OplusModemActivityInfoManager S
+    setprop log.tag.OplusTelephonyFactory S
+    setprop log.tag.OplusMediaMonitor S
+    setprop log.tag.OplusAtlasVideo S
+    setprop log.tag.OplusAppSwitchRuleInfo S
+    setprop log.tag.OplusPhoneSwitcher S
+    setprop log.tag.OplusDataStrategy S
+    setprop log.tag.OplusJoystickManager S
+    setprop log.tag.HmbirdWinInfoManager S
+    setprop log.tag.QosScheduler S
+    setprop log.tag.Osense-HmbirdSceneRecogManager S
+    setprop log.tag.SDP.SysUi.BaseSeedling S
+    setprop log.tag.PluginSeedling--Capsule S
+    setprop log.tag.PluginSeedling--Base S
+    setprop log.tag.SystemUi--QuickSettings S
+    setprop log.tag.SystemUi--Notification S
+    setprop log.tag.SystemUi--Media S
+    setprop log.tag.SystemUi--Common S
+    setprop log.tag.SystemUi--Volume S
+    setprop log.tag.vendor.qti.bluetooth@1.0-ibs_handler S
+    setprop log.tag.vendor.qti.bluetooth@1.0-wake_lock S
+    setprop log.tag.oplus_btm_ble_gap S
+    setprop log.tag.bt_device_interop S
+    setprop log.tag.bt_btif_dm S
+    setprop log.tag.BluetoothRemoteDevices S
+    setprop log.tag.OplusFaceManager S
+    setprop log.tag.UAH-UahAdaptHelper S
+    setprop log.tag.OplusAfsManager S
+    setprop log.tag.AFS_CONFIG S
+    setprop log.tag.QC-time-services S
+    setprop log.tag.Battery S
+    setprop log.tag.OplusMemoryJobRestriction S
+    setprop log.tag.OplusWifiResidenceRecognition S
+    setprop log.tag.ScorerUtils S
+    setprop log.tag.AdbWifiNetworkMonitor S
+    setprop log.tag.AppWidgetServiceImpl S
+    setprop log.tag.OplusStartingWindowManager S
+    setprop log.tag.PluginSeedling--StatusBar S
+    setprop log.tag.SystemUi--Statusbar S
+    setprop log.tag.SubsysEventListenerManager S
+    setprop log.tag.NAS-NetworkEvent S
+    setprop log.tag.NotificationService--OplusNotificationFixHelper S
+    setprop log.tag.NotificationService--OplusNotificationManagerServiceExtImpl S
+    setprop log.tag.OplusStatusBarManagerServiceEnhance S
+    setprop log.tag.OplusTransitionController S
+    setprop log.tag.OplusWindowSwitchManagerService S
+    setprop log.tag.BroadcastProcessQueueExtImpl S
+    setprop log.tag.OplusBenchHelper S
+    setprop log.tag.OplusCustomizeCacheManager S
+    setprop log.tag.OplusProxyWakeLock S
+    setprop log.tag.DlbDap2Process S
+    setprop log.tag.LinkPower S
+    setprop log.tag.MediaDataManager S
+    setprop log.tag.QuickBackInputPolicy S
+    setprop log.tag.NetworkTypeController W
+    setprop log.tag.TelephonyCountryDetector W
+    setprop log.tag.Ts43PhoneNumberController W
+    setprop log.tag.DataStrategyStateMonitor W
+    setprop log.tag.Phone-0 W
+    setprop log.tag.Phone-1 W
+    setprop log.tag.SurfaceView W
+    setprop log.tag.SurfaceControl W
+    setprop log.tag.surfaceview_callback W
+    setprop log.tag.surfaceview_layout W
+    setprop log.tag.LocalBus W
+    setprop log.tag.AudioTrack W
+    setprop log.tag.AudioFlinger W
+    setprop log.tag.PatchPanel W
+    setprop log.tag.AudioRecord W
+    setprop log.tag.APM_AudioPolicyManager W
+    setprop log.tag.AudioPolicyManagerExtImpl W
+    setprop log.tag.GameAudioEffects W
+    setprop ro.appcompat_override.ro.boot.verifiedbootstate "green"
+    setprop ro.appcompat_override.ro.boot.flash.locked "1"
+    setprop ro.appcompat_override.ro.boot.vbmeta.device_state "locked"
+    setprop ro.appcompat_override.ro.boot.vbmeta.digest "1376ab7eef4e0aa412854276492aa0c62fc02b963bab18603ae8e1f3f10b7f32"
+    setprop ro.appcompat_override.ro.boot.vbmeta.hash_alg "sha256"
+    setprop ro.appcompat_override.ro.boot.vbmeta.size "8576"
+    setprop ro.appcompat_override.vendor.boot.verifiedbootstate "green"
+    setprop ro.appcompat_override.vendor.boot.vbmeta.device_state "locked"
+    setprop ro.appcompat_override.ro.boot.veritymode "enforcing"
+    setprop ro.appcompat_override.ro.boot.selinux "enforcing"
+    setprop ro.appcompat_override.ro.boot.warranty_bit "0"
+    setprop ro.appcompat_override.ro.warranty_bit "0"
+    setprop ro.appcompat_override.ro.secureboot.lockstate "locked"
+    setprop ro.appcompat_override.ro.secureboot.devicelock "1"
+    setprop ro.appcompat_override.ro.is_ever_orange "0"
+    setprop ro.appcompat_override.ro.oem_unlock_supported "0"
+    setprop ro.appcompat_override.ro.crypto.state "encrypted"
+    setprop ro.appcompat_override.ro.vendor.boot.warranty_bit "0"
+    setprop ro.appcompat_override.ro.vendor.warranty_bit "0"
+    setprop ro.appcompat_override.oplusboot.verifiedbootstate "green"
+    setprop ro.appcompat_override.ro.debuggable "0"
+    setprop ro.appcompat_override.ro.force.debuggable "0"
+    setprop ro.appcompat_override.ro.build.keys "release-keys"
+    setprop ro.appcompat_override.ro.secure "1"
+    setprop ro.appcompat_override.ro.adb.secure "1"
+    setprop ro.appcompat_override.init.svc.adbd "stopped"
+    setprop ro.appcompat_override.init.svc.adb_root "stopped"
+    setprop ro.appcompat_override.service.adb.root "0"
+    setprop ro.appcompat_override.sys.usb.state "mtp"
+    setprop ro.appcompat_override.ro.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.build.type "user"
+    setprop ro.appcompat_override.ro.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.build.product "bluejay"
+    setprop ro.appcompat_override.ro.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.build.flavor "bluejay_beta-user"
+    setprop ro.appcompat_override.ro.build.description "bluejay_beta-user 17 ZP11.261016.008 16754936 release-keys"
+    setprop ro.appcompat_override.ro.build.version.incremental "16754936"
+    setprop ro.appcompat_override.ro.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.build.version.real_security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.first_api_level "32"
+    setprop ro.appcompat_override.ro.board.first_api_level "32"
+    setprop ro.appcompat_override.ro.board.api_level "32"
+    setprop ro.appcompat_override.ro.vendor.api_level "32"
+    setprop ro.appcompat_override.ro.product.brand "google"
+    setprop ro.appcompat_override.ro.product.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.device "bluejay"
+    setprop ro.appcompat_override.ro.product.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.product.bootimage.brand "google"
+    setprop ro.appcompat_override.ro.product.bootimage.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.bootimage.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.bootimage.device "bluejay"
+    setprop ro.appcompat_override.ro.product.bootimage.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.bootimage.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.bootimage.build.type "user"
+    setprop ro.appcompat_override.ro.bootimage.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.bootimage.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.bootimage.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.bootimage.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.odm.brand "google"
+    setprop ro.appcompat_override.ro.product.odm.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.odm.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.odm.device "bluejay"
+    setprop ro.appcompat_override.ro.product.odm.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.odm.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.odm.build.type "user"
+    setprop ro.appcompat_override.ro.odm.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.odm.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.odm.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.odm.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.odm_dlkm.brand "google"
+    setprop ro.appcompat_override.ro.product.odm_dlkm.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.odm_dlkm.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.odm_dlkm.device "bluejay"
+    setprop ro.appcompat_override.ro.product.odm_dlkm.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.odm_dlkm.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.odm_dlkm.build.type "user"
+    setprop ro.appcompat_override.ro.odm_dlkm.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.odm_dlkm.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.odm_dlkm.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.odm_dlkm.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.product.brand "google"
+    setprop ro.appcompat_override.ro.product.product.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.product.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.product.device "bluejay"
+    setprop ro.appcompat_override.ro.product.product.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.product.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.product.build.type "user"
+    setprop ro.appcompat_override.ro.product.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.product.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.product.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.system.brand "google"
+    setprop ro.appcompat_override.ro.product.system.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.system.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.system.device "bluejay"
+    setprop ro.appcompat_override.ro.product.system.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.system.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.system.build.type "user"
+    setprop ro.appcompat_override.ro.system.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.system.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.system.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.system.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.system_dlkm.brand "google"
+    setprop ro.appcompat_override.ro.product.system_dlkm.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.system_dlkm.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.system_dlkm.device "bluejay"
+    setprop ro.appcompat_override.ro.product.system_dlkm.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.system_dlkm.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.system_dlkm.build.type "user"
+    setprop ro.appcompat_override.ro.system_dlkm.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.system_dlkm.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.system_dlkm.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.system_dlkm.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.system_ext.brand "google"
+    setprop ro.appcompat_override.ro.product.system_ext.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.system_ext.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.system_ext.device "bluejay"
+    setprop ro.appcompat_override.ro.product.system_ext.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.system_ext.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.system_ext.build.type "user"
+    setprop ro.appcompat_override.ro.system_ext.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.system_ext.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.system_ext.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.system_ext.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.vendor.brand "google"
+    setprop ro.appcompat_override.ro.product.vendor.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.vendor.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.vendor.device "bluejay"
+    setprop ro.appcompat_override.ro.product.vendor.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.vendor.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.vendor.build.type "user"
+    setprop ro.appcompat_override.ro.vendor.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.vendor.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.vendor.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.vendor.build.version.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.product.vendor_dlkm.brand "google"
+    setprop ro.appcompat_override.ro.product.vendor_dlkm.manufacturer "Google"
+    setprop ro.appcompat_override.ro.product.vendor_dlkm.model "Pixel 6a"
+    setprop ro.appcompat_override.ro.product.vendor_dlkm.device "bluejay"
+    setprop ro.appcompat_override.ro.product.vendor_dlkm.name "bluejay_beta"
+    setprop ro.appcompat_override.ro.vendor_dlkm.build.id "ZP11.261016.008"
+    setprop ro.appcompat_override.ro.vendor_dlkm.build.type "user"
+    setprop ro.appcompat_override.ro.vendor_dlkm.build.tags "release-keys"
+    setprop ro.appcompat_override.ro.vendor_dlkm.build.fingerprint "google/bluejay_beta/bluejay:CANARY/ZP11.261016.008/16754936:user/release-keys"
+    setprop ro.appcompat_override.ro.vendor_dlkm.build.security_patch "2026-11-05"
+    setprop ro.appcompat_override.ro.vendor_dlkm.build.version.security_patch "2026-11-05"
+
+on property:ro.boot.hwc=INDIA
+    setprop ro.product.mod_device sweetin_in_global
+
+on property:ro.boot.hwc=IN
+    setprop ro.product.mod_device sweetin_in_global
+
+on property:ro.boot.hwc=GLOBAL
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=JAPAN
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=EEA
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=EU
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=RU
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=ID
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=TR
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=TW
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.hwc=MI
+    setprop ro.boot.product.vendor.sku sweet
+
+on property:ro.boot.product.vendor.sku=sweet
+    enable vendor.nfc_hal_service
+    start vendor.nfc_hal_service
+
+on post-fs
+    mount none /system/etc/mystock_android_features.xml /my_stock/etc/permissions/com.oplus.android-features.xml bind
+    mount none /system/etc/mystock_processor_config.xml /my_stock/etc/extension/config_processor_com.android.settings.xml bind
+    mount none /system/etc/mystock_app_v2.xml /my_stock/etc/config/app_v2.xml bind
+    mount none /system/etc/mystock_sys_oomadj_config.xml /my_stock/etc/sys_oomadj_config.xml bind
+    mount none /system/etc/mystock_memory_nirvana_config.xml /my_stock/etc/extension/sys_memory_nirvana_config.xml bind
+    mount none /system/etc/myregion_app_features.xml /my_region/etc/extension/com.oplus.app-features.xml bind
+    mount none /vendor/etc/dolby/multimedia_dolby_dax_default.xml /odm/etc/dolby/multimedia_dolby_dax_default.xml bind
+    mount none /system/etc/security/otacerts.zip /my_engineering/etc/security/otacerts.zip bind
+    rm /metadata/apex/images/active
+    rm /metadata/apex/images/apex.img.metadata
+    rm /metadata/apex/images/backup
+    setprop dalvik.vm.madvise.vdexfile.size 0
+    setprop dalvik.vm.madvise.odexfile.size 0
+    setprop dalvik.vm.madvise.artfile.size 0
+    setprop dalvik.vm.heaptargetutilization 0.75
+
+on post-fs-data
+    mkdir /data/misc/oplus_hal 0751 root system
+    chmod 0751 /data/misc/oplus_hal
+    restorecon_recursive /data/misc/oplus_hal
+    mkdir /data/ota_package/OTA 0775 system cache
+    mkdir /data/ota_package/OTA/.otaPackage 0775 system cache
+    mkdir /data/ota_package/recovery 0775 system cache
+    chown system system /data/system/locksettings.db
+    chmod 0660 /data/system/locksettings.db
+    setprop dalvik.vm.madvise.vdexfile.size 0
+    setprop dalvik.vm.madvise.odexfile.size 0
+    setprop dalvik.vm.madvise.artfile.size 0
+    setprop dalvik.vm.heaptargetutilization 0.75
+    setprop persist.device_config.activity_manager_native_boot.bcast_max_running_process_queues 2
+    exec u:r:cos_post_boot:s0 system system -- /system/bin/sh /system/bin/cos_early_data.sh
+    setprop persist.logd.kernel false
+    setprop logd.kernel false
+    setprop persist.logd.log.load.on 0
+    setprop persist.sys.alwayson.enable false
+    setprop persist.log.tag.Telecom I
+    setprop sys.gcsupression.optimize.enable 0
+    setprop persist.sys.force_sw_gles 0
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.sys.oplus.material_blur_switch false
+    setprop persist.bluetooth.a2dp_offload.disabled true
+    setprop persist.bluetooth.leaudio_offload.disabled true
+    setprop persist.vendor.qcom.bluetooth.enable.splita2dp false
+    setprop persist.sys.oplus.bt.le_audio false
+    setprop persist.sys.oplus.bt.cache_hcilog_mode 0
+    setprop persist.sys.oplus.bt.cache_hcilog_allow_all_devices 0
+    setprop persist.bluetooth.snooplogfilter.profiles.a2dp.enabled false
+    setprop persist.bluetooth.snooplogfilter.profiles.rfcomm.enabled false
+    setprop persist.vendor.tracing.hsuart.enabled 0
+    setprop persist.sys.oplus.bt.diagnose_tool_on false
+    setprop persist.sys.oplus.bt.switch_log.enable false
+    setprop persist.vendor.service.bt.iot.enablelogging false
+    setprop persist.sys.horae.enable 0
+    setprop persist.sys.midasd.enable 0
+    setprop persist.sys.midasd.start 0
+    setprop persist.sys.midas_ostats.restriction 1
+    setprop persist.sys.ostatsd.enable 0
+    setprop persist.sys.ostatsd.start 0
+    setprop persist.sys.ostats_pullerd.enable 0
+    setprop persist.sys.ostats_pullerd.start 0
+    setprop persist.sys.ostats_tpd.enable 0
+    setprop persist.sys.ostats_tpd.start 0
+    setprop persist.sys.oplus.nandswap.condition true
+    setprop persist.sys.oplus.nandswap.cfg "2,4,6"
+    mkdir /data/misc/oplus_hal/face 0770 system system
+    setprop persist.sys.oplus.nandswap.storage.min 1
+    setprop persist.sys.dft_process.status false
+    setprop persist.sys.debuglog.config ""
+    setprop persist.sys.log.tcpdump ""
+    setprop persist.debug.coresight.config ""
+    setprop persist.wm.debug.shell_transit true
+    setprop persist.wm.debug.nav_blockable_animation false
+    setprop persist.wm.debug.nav_blockable_animation_lite_os false
+    setprop persist.wm.debug.task_switch false
+    setprop persist.sys.input_java_level 0
+    setprop persist.sys.input_native_level 0
+    setprop debug.sf.oplus_display_trace.enable 0
+    setprop debug.oplus.systrace_enhance false
+    setprop debug.screencapdump.enable false
+    setprop debug.sys.wmblackdetect.enable false
+    setprop sys.oplus.smart.trace ""
+    setprop sys.oplus.storage.tracing.switch 0
+    setprop sys.oplus.storage.tracing.enable 0
+    setprop debug.vendor.perf.smart_touch.trace 0
+    setprop persist.ims.disableDebugLogs 1
+    setprop persist.vendor.ims.disableDebugLogs 1
+    setprop persist.sys.oplusdebug.tpcatcher 0
+    setprop sys.olc.service.on false
+    setprop persist.sys.assert.panic false
+    setprop persist.sys.oplus.need_log 0
+    setprop persist.sys.doDump.Switch 0
+    setprop persist.sys.gaia.periodic_dump.enable false
+    setprop persist.sys.debuglog.config.scenes ""
+    setprop persist.sys.log.requester ""
+    setprop persist.sys.olc.logging.package ""
+    setprop persist.sys.olc.target_path ""
+    setprop persist.sys.olc.workstatus ""
+    setprop persist.sys.oiface.enable 0
+    setprop persist.vendor.fingerprint.sensor_type side
+    setprop persist.sys.block.fingerprint false
+    setprop persist.vendor.radio.poweron_opt 0
+    setprop persist.nfc_vendor_extn.lib_file_name none
+
+on property:sys.cos.clean_pkgcache=1
+    exec - root system -- /system/bin/rm -rf /data/system/package_cache
+
+on property:sys.cos.clean_sessions=1
+    rm /data/system/install_sessions.xml
+    rm /data/system/install_sessions.xml.bak
+
+on property:sys.cos.clean_dialer_job=*
+    rm ${sys.cos.clean_dialer_job}
+
+on property:sys.cos.clean_appfeat=1
+    rm /data/system/config_feature.db
+    rm /data/system/config_feature.db-wal
+    rm /data/system/config_feature.db-shm
+    rm /data/system/config_feature.db-journal
+    rm /data/user_de/0/android/databases/config_feature.db
+    rm /data/user_de/0/android/databases/config_feature.db-wal
+    rm /data/user_de/0/android/databases/config_feature.db-shm
+    rm /data/user_de/0/android/databases/config_feature.db-journal
+    rm /data/data/android/databases/config_feature.db
+    rm /data/data/android/databases/config_feature.db-wal
+    rm /data/data/android/databases/config_feature.db-shm
+    rm /data/data/android/databases/config_feature.db-journal
+
+on property:sys.cos.blur_boot=0_6g
+    setprop ro.surface_flinger.supports_background_blur 0
+    setprop ro.oplus.gaussianlevel 2
+    setprop ro.oplus.animationlevel 1
+
+on property:sys.cos.blur_boot=0_8g
+    setprop ro.surface_flinger.supports_background_blur 0
+    setprop ro.oplus.gaussianlevel 2
+    setprop ro.oplus.animationlevel 2
+
+on property:sys.cos.blur_boot=1_6g
+    setprop ro.surface_flinger.supports_background_blur 0
+    setprop ro.oplus.gaussianlevel 2
+    setprop ro.oplus.animationlevel 1
+
+on property:sys.cos.blur_boot=1_8g
+    setprop ro.surface_flinger.supports_background_blur 0
+    setprop ro.oplus.gaussianlevel 2
+    setprop ro.oplus.animationlevel 2
+
+on property:sys.cos.blur_boot=2_6g
+    setprop ro.surface_flinger.supports_background_blur 1
+    setprop ro.oplus.gaussianlevel 3
+    setprop ro.oplus.animationlevel 2
+
+on property:sys.cos.blur_boot=2_8g
+    setprop ro.surface_flinger.supports_background_blur 1
+    setprop ro.oplus.gaussianlevel 3
+    setprop ro.oplus.animationlevel 2
+
+on property:sys.cos.blur_boot=3_6g
+    setprop ro.surface_flinger.supports_background_blur 1
+    setprop ro.oplus.gaussianlevel 3
+    setprop ro.oplus.animationlevel 2
+
+on property:sys.cos.blur_boot=3_8g
+    setprop ro.surface_flinger.supports_background_blur 1
+    setprop ro.oplus.gaussianlevel 3
+    setprop ro.oplus.animationlevel 3
+
+on property:sys.cos.blur_apply=0_6g
+    setprop debug.systemui.gaussblur_level 3
+    setprop persist.sys.oplus.anim_level 3
+    setprop persist.sys.oplus.systemui.dynamic_blur false
+    setprop persist.sys.oplus.blur.max_active_windows 1
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim false
+    setprop persist.full_scene_continuous.enable false
+    setprop persist.transition.activity_or_task_secondary.enable false
+
+on property:sys.cos.blur_apply=0_8g
+    setprop debug.systemui.gaussblur_level 3
+    setprop persist.sys.oplus.anim_level 2
+    setprop persist.sys.oplus.systemui.dynamic_blur false
+    setprop persist.sys.oplus.blur.max_active_windows 1
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim false
+    setprop persist.full_scene_continuous.enable false
+    setprop persist.transition.activity_or_task_secondary.enable false
+
+on property:sys.cos.blur_apply=1_6g
+    setprop debug.systemui.gaussblur_level 3
+    setprop persist.sys.oplus.anim_level 3
+    setprop persist.sys.oplus.systemui.dynamic_blur false
+    setprop persist.sys.oplus.blur.max_active_windows 1
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim false
+    setprop persist.full_scene_continuous.enable false
+    setprop persist.transition.activity_or_task_secondary.enable false
+
+on property:sys.cos.blur_apply=1_8g
+    setprop debug.systemui.gaussblur_level 3
+    setprop persist.sys.oplus.anim_level 2
+    setprop persist.sys.oplus.systemui.dynamic_blur false
+    setprop persist.sys.oplus.blur.max_active_windows 1
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim false
+    setprop persist.full_scene_continuous.enable false
+    setprop persist.transition.activity_or_task_secondary.enable false
+
+on property:sys.cos.blur_apply=2_6g
+    setprop debug.systemui.gaussblur_level 2
+    setprop persist.sys.oplus.anim_level 2
+    setprop persist.sys.oplus.systemui.dynamic_blur false
+    setprop persist.sys.oplus.blur.max_active_windows 2
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim false
+    setprop persist.full_scene_continuous.enable false
+    setprop persist.transition.activity_or_task_secondary.enable false
+
+on property:sys.cos.blur_apply=2_8g
+    setprop debug.systemui.gaussblur_level 2
+    setprop persist.sys.oplus.anim_level 2
+    setprop persist.sys.oplus.systemui.dynamic_blur false
+    setprop persist.sys.oplus.blur.max_active_windows 2
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim false
+    setprop persist.full_scene_continuous.enable false
+    setprop persist.transition.activity_or_task_secondary.enable false
+
+on property:sys.cos.blur_apply=3_6g
+    setprop debug.systemui.gaussblur_level 1
+    setprop persist.sys.oplus.anim_level 2
+    setprop persist.sys.oplus.systemui.dynamic_blur true
+    setprop persist.sys.oplus.blur.max_active_windows 2
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim true
+    setprop persist.full_scene_continuous.enable true
+    setprop persist.transition.activity_or_task_secondary.enable true
+
+on property:sys.cos.blur_apply=3_8g
+    setprop debug.systemui.gaussblur_level 1
+    setprop persist.sys.oplus.anim_level 1
+    setprop persist.sys.oplus.systemui.dynamic_blur true
+    setprop persist.sys.oplus.blur.max_active_windows 2
+    setprop persist.sys.oplus.blur.dirty_skip true
+    setprop persist.wm.debug.spring_slide_anim true
+    setprop persist.full_scene_continuous.enable true
+    setprop persist.transition.activity_or_task_secondary.enable true
+
+on property:sys.cos.restart_sysui=1
+    start cos_restart_sysui
+
+on boot
+    stop cotad
+    stop tcpdumplog
+    stop oplus_gaia
+    stop criticallog
+    setprop sys.oplus.hmbird.manager.enable 0
+    stop oiface
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/background/cpus 0-2
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuctl/top-app/cpu.shares 20480
+    write /dev/cpuctl/top-app/cpu.uclamp.min 20.00
+    write /dev/cpuctl/top-app/cpu.uclamp.boosted 1
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/display/cpu.shares 20480
+    write /dev/cpuctl/display/cpu.uclamp.min 25.00
+    write /dev/cpuctl/display/cpu.uclamp.boosted 1
+    write /dev/cpuctl/display/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/systemui/cpu.shares 16384
+    write /dev/cpuctl/systemui/cpu.uclamp.min 15.00
+    write /dev/cpuctl/systemui/cpu.uclamp.boosted 1
+    write /dev/cpuctl/systemui/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/sstop/cpu.shares 16384
+    write /dev/cpuctl/sstop/cpu.uclamp.min 10.00
+    write /dev/cpuctl/sstop/cpu.uclamp.boosted 1
+    write /dev/cpuctl/sstop/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground_window/cpu.shares 12288
+    write /dev/cpuctl/foreground_window/cpu.uclamp.min 10.00
+    write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/system/cpu.shares 10240
+    write /dev/cpuctl/foreground/cpu.shares 8192
+    write /dev/cpuctl/foreground/cpu.uclamp.min 5.00
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/system-background/cpu.shares 2048
+    write /dev/cpuctl/system-background/cpu.uclamp.max 40.00
+    write /dev/cpuctl/background/cpu.shares 1024
+    write /dev/cpuctl/background/cpu.uclamp.max 35.00
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 256
+    write /proc/sys/kernel/sched_downmigrate 55
+    write /proc/sys/kernel/sched_upmigrate 75
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1497600 1:1497600 2:1497600 3:1497600 4:1497600 5:1497600 6:1708800 7:1708800"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 150
+    write /sys/block/sda/queue/scheduler deadline
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /sys/block/sda/queue/rq_affinity 2
+    write /sys/block/sde/queue/scheduler deadline
+    write /sys/block/sde/queue/iostats 0
+    write /sys/block/sde/queue/add_random 0
+    write /sys/block/sde/queue/rq_affinity 2
+    write /sys/kernel/mm/lru_gen/enabled 7
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+    write /sys/class/drm/card0/device/idle_timeout_ms 1000
+    write /config/usb_gadget/g1/functions/gsi.rndis/rndis_class_id 0
+
+on property:sys.boot_completed=1
+    stop cotad
+    stop tcpdumplog
+    stop ostatsd
+    stop ostats_pullerd
+    stop oplus_gaia
+    stop criticallog
+    stop storage_tracing
+    stop dumpstate_nwatchcall
+    stop binder_smart_trace_capture
+    stop oiface
+    chmod 0440 /proc/net/unix
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/background/cpus 0-2
+    write /dev/cpuset/system-background/cpus 0-3
+    write /config/usb_gadget/g1/functions/gsi.rndis/rndis_class_id 0
+    write /dev/cpuctl/top-app/cpu.shares 20480
+    write /dev/cpuctl/top-app/cpu.uclamp.min 20.00
+    write /dev/cpuctl/top-app/cpu.uclamp.boosted 1
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/display/cpu.shares 20480
+    write /dev/cpuctl/display/cpu.uclamp.min 25.00
+    write /dev/cpuctl/display/cpu.uclamp.boosted 1
+    write /dev/cpuctl/display/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/systemui/cpu.shares 16384
+    write /dev/cpuctl/systemui/cpu.uclamp.min 15.00
+    write /dev/cpuctl/systemui/cpu.uclamp.boosted 1
+    write /dev/cpuctl/systemui/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/sstop/cpu.shares 16384
+    write /dev/cpuctl/sstop/cpu.uclamp.min 10.00
+    write /dev/cpuctl/sstop/cpu.uclamp.boosted 1
+    write /dev/cpuctl/sstop/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground_window/cpu.shares 12288
+    write /dev/cpuctl/foreground_window/cpu.uclamp.min 10.00
+    write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/system/cpu.shares 10240
+    write /dev/cpuctl/foreground/cpu.shares 8192
+    write /dev/cpuctl/foreground/cpu.uclamp.min 5.00
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/system-background/cpu.shares 2048
+    write /dev/cpuctl/system-background/cpu.uclamp.max 40.00
+    write /dev/cpuctl/background/cpu.shares 1024
+    write /dev/cpuctl/background/cpu.uclamp.max 35.00
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 256
+    write /proc/sys/kernel/sched_downmigrate 55
+    write /proc/sys/kernel/sched_upmigrate 75
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1497600 1:1497600 2:1497600 3:1497600 4:1497600 5:1497600 6:1708800 7:1708800"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 150
+    write /sys/block/sda/queue/scheduler deadline
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /sys/block/sda/queue/rq_affinity 2
+    write /sys/block/sde/queue/scheduler deadline
+    write /sys/block/sde/queue/iostats 0
+    write /sys/block/sde/queue/add_random 0
+    write /sys/block/sde/queue/rq_affinity 2
+    write /sys/kernel/mm/lru_gen/enabled 7
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+    write /sys/class/drm/card0/device/idle_timeout_ms 1000
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/vfs_cache_pressure 100
+    write /proc/sys/vm/min_free_kbytes 32768
+    write /proc/sys/vm/watermark_scale_factor 40
+    write /proc/sys/vm/extra_free_kbytes 49152
+    setprop debug.sf.oplus_display_trace.enable 0
+    start cos_post_boot
+
+on property:persist.adb.tls_server.enable=1
+    start adbd
+
+on property:persist.adb.tls_server.enable=0 && property:sys.usb.config=mtp
+    stop adbd
+
+on property:persist.adb.tls_server.enable=0 && property:sys.usb.config=ptp
+    stop adbd
+
+on property:sys.cos.zram_target=0
+    write /proc/sys/vm/swappiness 0
+    write /proc/sys/vm/page-cluster 0
+    setprop persist.sys.oplus.nandswap.swapsize.curr 0
+    setprop persist.device_config.lmkd_native.swap_free_low_percentage 0
+
+on property:sys.cos.zram_target=2
+    write /sys/block/zram0/comp_algorithm lz4
+    swapon_all /system/etc/fstab.zram.2g
+    write /sys/block/zram0/queue/read_ahead_kb 0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+    setprop persist.sys.oplus.nandswap.swapsize 2
+    setprop persist.sys.oplus.nandswap.swapsize.curr 2
+    setprop persist.device_config.lmkd_native.swap_free_low_percentage 20
+    setprop persist.device_config.lmkd_native.psi_partial_stall_ms 50
+    setprop persist.device_config.lmkd_native.psi_complete_stall_ms 150
+    setprop persist.device_config.lmkd_native.thrashing_limit 50
+    setprop persist.device_config.lmkd_native.thrashing_limit_critical 100
+
+on property:sys.cos.zram_target=4
+    write /sys/block/zram0/comp_algorithm lz4
+    swapon_all /system/etc/fstab.zram.4g
+    write /sys/block/zram0/queue/read_ahead_kb 0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+    setprop persist.sys.oplus.nandswap.swapsize 4
+    setprop persist.sys.oplus.nandswap.swapsize.curr 4
+    setprop persist.device_config.lmkd_native.swap_free_low_percentage 20
+    setprop persist.device_config.lmkd_native.psi_partial_stall_ms 50
+    setprop persist.device_config.lmkd_native.psi_complete_stall_ms 150
+    setprop persist.device_config.lmkd_native.thrashing_limit 50
+    setprop persist.device_config.lmkd_native.thrashing_limit_critical 100
+
+on property:sys.cos.zram_target=6
+    write /sys/block/zram0/comp_algorithm lz4
+    swapon_all /system/etc/fstab.zram.6g
+    write /sys/block/zram0/queue/read_ahead_kb 0
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+    setprop persist.sys.oplus.nandswap.swapsize 6
+    setprop persist.sys.oplus.nandswap.swapsize.curr 6
+    setprop persist.device_config.lmkd_native.swap_free_low_percentage 20
+    setprop persist.device_config.lmkd_native.psi_partial_stall_ms 50
+    setprop persist.device_config.lmkd_native.psi_complete_stall_ms 150
+    setprop persist.device_config.lmkd_native.thrashing_limit 50
+    setprop persist.device_config.lmkd_native.thrashing_limit_critical 100
+
+on property:sys.cos.post_boot_tune=1
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/background/cpus 0-2
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuctl/top-app/cpu.shares 20480
+    write /dev/cpuctl/top-app/cpu.uclamp.min 20.00
+    write /dev/cpuctl/top-app/cpu.uclamp.boosted 1
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/display/cpu.shares 20480
+    write /dev/cpuctl/display/cpu.uclamp.min 25.00
+    write /dev/cpuctl/display/cpu.uclamp.boosted 1
+    write /dev/cpuctl/display/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/systemui/cpu.shares 16384
+    write /dev/cpuctl/systemui/cpu.uclamp.min 15.00
+    write /dev/cpuctl/systemui/cpu.uclamp.boosted 1
+    write /dev/cpuctl/systemui/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/sstop/cpu.shares 16384
+    write /dev/cpuctl/sstop/cpu.uclamp.min 10.00
+    write /dev/cpuctl/sstop/cpu.uclamp.boosted 1
+    write /dev/cpuctl/sstop/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground_window/cpu.shares 12288
+    write /dev/cpuctl/foreground_window/cpu.uclamp.min 10.00
+    write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/system/cpu.shares 10240
+    write /dev/cpuctl/foreground/cpu.shares 8192
+    write /dev/cpuctl/foreground/cpu.uclamp.min 5.00
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/system-background/cpu.shares 2048
+    write /dev/cpuctl/system-background/cpu.uclamp.max 40.00
+    write /dev/cpuctl/background/cpu.shares 1024
+    write /dev/cpuctl/background/cpu.uclamp.max 35.00
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 256
+    write /proc/sys/kernel/sched_downmigrate 55
+    write /proc/sys/kernel/sched_upmigrate 75
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1497600 1:1497600 2:1497600 3:1497600 4:1497600 5:1497600 6:1708800 7:1708800"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 150
+    write /sys/block/sda/queue/scheduler deadline
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    write /sys/block/sda/queue/rq_affinity 2
+    write /sys/block/sde/queue/scheduler deadline
+    write /sys/block/sde/queue/iostats 0
+    write /sys/block/sde/queue/add_random 0
+    write /sys/block/sde/queue/rq_affinity 2
+    write /sys/kernel/mm/lru_gen/enabled 7
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+    write /sys/class/drm/card0/device/idle_timeout_ms 1000
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/vfs_cache_pressure 100
+    write /proc/sys/vm/min_free_kbytes 32768
+    write /proc/sys/vm/watermark_scale_factor 40
+    write /proc/sys/vm/extra_free_kbytes 49152
+
+on property:sys.cos.post_boot_tune=1 && property:persist.sys.oplus.nandswap=true
+    write /proc/sys/vm/swappiness 100
+on property:sys.cos.post_boot_tune=1 && property:persist.sys.oplus.nandswap=false
+    write /proc/sys/vm/swappiness 0

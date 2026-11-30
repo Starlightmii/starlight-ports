@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrier_config>
+	<string name="uaProfUrl">http://uaprof.vtext.com/OnePlus/odopcph2583/odopcph2583.xml</string>
+	<string name="userAgent">odopcph2583</string>
+</carrier_config>
+<!-- Timestamp 2024-04-17T09:24:53 #111499 -->

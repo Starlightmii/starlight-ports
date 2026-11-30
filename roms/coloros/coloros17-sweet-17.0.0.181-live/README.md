@@ -218,3 +218,30 @@ Two corrections to earlier claims, evidenced on device:
 ### Settings apps (added separately)
 `Settings.apk` (279MB, LFS), `SettingsIntelligence.apk`, `SettingsProvider.apk`,
 `WirelessSettings.apk` — the ColorOS Settings UI + search + provider + wireless settings.
+
+---
+
+## Deep scan 2026-11-30 — full per-partition `/etc` + key libs
+
+Added the complete config layer that earlier passes only partially covered
+(details + per-file rationale: `logs/2026-11-30-deep-scan-more.md`):
+
+| New dir | Source | What |
+|---------|--------|------|
+| `vendor-boot/vendor/etc/` | `/vendor/etc` | audio policy/effects/mixer, media codecs/profiles, camera tuning, sensors, GNSS, WiFi, NFC, Dolby, thermal, ACDB, qdcm panel calibration, permissions/vintf/selinux/seccomp/init |
+| `odm/` | `/odm` | Dolby DMS/DMS360/DAX HALs + codec2 shims, 4 SKU build props, `precompiled_sepolicy` |
+| `my_product/etc/` | `/my_product/etc` | OPLUS audio policy overrides, camera LUTs, vibrator, VRR/refresh, SAR, WiFi product |
+| `my_stock/etc/` | `/my_stock/etc` | power_profile, thermal, omoji, gamespace, startup |
+| `system/etc/` | `/system/etc` | audio_effects, apns-conf, bluetooth, permissions, sysconfig, security/cacerts, displayconfig |
+| `system_ext/etc/` | `/system_ext/etc` | OPLUS configs + the 24 init rc / 7 permissions / 4 sysconfig previously missing |
+| `product/etc/` | `/product/etc` | product permissions/sysconfig/security/vintf |
+| `framework/more/` | `/system/framework` | 43 missing jars (telephony-common, ims-common, subsystem-framework, QPerformance, …) |
+| `vendor-boot/vendor/lib64-key/` | `/vendor/lib64` | 63 curated display/sensor/GNSS/QMI/RIL/DRM/keymaster libs |
+| `vendor-boot/vendor/dsp/` | `/vendor/dsp` | adsp/cdsp audio DSP modules |
+| `vendor-boot/vendor/lib-modules/` | `/vendor/lib/modules` | `mmc_test.ko` + metadata |
+| `kernel/` | `/proc` + DT | kernel config, cmdline, DT board/msm ids |
+| `inventory/` | `ls` | full lib/bin/app path lists |
+
+Notable: the **running kernel is a custom `4.14.357-openela-VantomKernel`**, not the donor
+boot image; `/vendor/etc/audio` is a self-symlink (`sku_sweet -> /vendor/etc`); ODM is
+SKU-aware (GLOBAL/INDIA-pro/INDIA-std/JAPAN) and first in prop load order.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LegalInfos version="1.0">
+    <MODEL_CPH2573>
+        <elabel factory_no="IN-04" region="India"/>
+    </MODEL_CPH2573>
+
+    <MODEL_CPH2583>
+        <MEX fcc_id_number="2ABZ2-AA550" show_can_rss = "true" show_hac_rating = "true" hac_number="M3/T4" canada_ic_number="12739A-AA550"/>
+    </MODEL_CPH2583>
+
+    <MODEL_CPH2581>
+        <CE />
+        <MAS />
+        <MEXICO mex_laboratory="NYCE" />
+        <KSA number="2023-2456" new_style="true"/>
+    </MODEL_CPH2581>
+</LegalInfos>

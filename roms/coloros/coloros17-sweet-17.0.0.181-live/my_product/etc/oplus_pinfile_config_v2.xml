@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pin_file_config_v2>
+    <group mem="6">
+        <item>/vendor/lib64/hw/vulkan.adreno.so</item>
+        <item>/system/lib64/libhwui.so</item>
+        <item>/system/bin/surfaceflinger</item>
+        <item>/system/framework/arm64/boot-framework.art</item>
+        <item>/apex/com.android.art/lib64/libart.so</item>
+        <item>/apex/com.android.runtime/lib64/bionic/libc.so</item>
+        <item>/system/lib64/libc++.so</item>
+    </group>
+    <group mem="8">
+        <item>/vendor/lib64/hw/vulkan.adreno.so</item>
+        <item>/system/lib64/libhwui.so</item>
+        <item>/system/bin/surfaceflinger</item>
+        <item>/system/framework/arm64/boot-framework.art</item>
+        <item>/apex/com.android.art/lib64/libart.so</item>
+        <item>/apex/com.android.runtime/lib64/bionic/libc.so</item>
+        <item>/system/lib64/libc++.so</item>
+    </group>
+    <group>
+        <item>/vendor/lib64/hw/vulkan.adreno.so</item>
+        <item>/system/lib64/libhwui.so</item>
+        <item>/system/bin/surfaceflinger</item>
+        <item>/system/framework/arm64/boot-framework.art</item>
+        <item>/apex/com.android.art/lib64/libart.so</item>
+        <item>/apex/com.android.runtime/lib64/bionic/libc.so</item>
+        <item>/system/lib64/libc++.so</item>
+    </group>
+</pin_file_config_v2>

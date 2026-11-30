@@ -1,0 +1,45 @@
+<oplus-config>
+    <!-- RF feature begin -->
+    <!-- ChenFuQiang@NETWORK.RF,2021/07/23,enable b41b pa aging -->
+    <oplus-feature name="oplus.software.radio.pa_aging_for_lte_b41b"/>
+    <!-- Mael.Ma@NETWORK.RF, 2021/07/16, enable PA ageing for NR5G-->
+    <!-- ChenFuQiang@NETWORK.RF,2021/09/03,add for supporting new pa aging-->
+    <oplus-feature name="oplus.software.radio.new_pa_aging_support"/>
+    <!-- RF feature end -->
+
+    <!-- Wanghui@NETWORK.REG.8745, 2020/07/13, modify for Feature Toggle -->
+    <oplus-feature name="oplus.software.radio.air_interface_detect_support" />
+    <!-- WangHui@NETWORK.REG.2678062,2021/12/14,add for ultimate five G -->
+    <!-- HuangZihan@NETWORK.REG.214095, 2020/08/08, add for fussi engineermode show esim test -->
+    <!-- HuangZihan@NETWORK.REG.26376, 2020/10/17, add for support check sim2 detect status -->
+    <oplus-feature name="oplus.software.radio.sim_detect_check_support" />
+
+    <!-- Xiaolong.Su@NETWORK.REG.313285, 2020/09/30, add for dual 5g Enable-->
+    <!-- ranganatha.r@NETWORK.CALL.2292473, 2021/10/22, add for WFC Disable 5G SA feature-->
+    <!-- WangHui@NETWORK.REG.2415820, 2021/11/02, add for use sts interface for engnetwork -->
+    <oplus-feature name="oplus.software.radio.engnw_sts_interface_support" />
+    <!-- pawan.kumar@NETWORK.SIM.2578395, 2021/11/17, add for add for Movistar requirement turn off hotspot while sim refresh-->
+    <oplus-feature name="oplus.software.radio.offhotspot_simrefresh"/>
+    <!-- Enco.Yuan@NETWORK.REG.2907377, 2022/01/04, add for disable get sim number from IMS Uri-->
+    <oplus-feature name="oplus.software.radio.only_get_sim_msisdn"/>
+
+    <!--ChenGuoyao@NETWORK.IMS.3105153, 2022/02/08, add for vonr switch and dynamic update-->
+    <!-- HuangZihan@NETWORK.REG, 2022/01/29, add for enable google contactsProvider only for qcom export-->
+    <oplus-feature name="oplus.software.radio.sim_contacts_support"/>
+    <!-- HouYaming@NETWORK.CALL.3926103, 2022/07/11, add for disable game space mt optimization for export-->
+    <oplus-feature name="oplus.software.radio.mt_optimization"/>
+    <!-- Wanghui@NETWORK.REG.2253441, 2021/09/24, add for sim2 det no support -->
+    <oplus-feature name="oplus.software.radio.sim2_detect_not_support" />
+    <!-- LinJinBin@NETWORK.DATA, 2022/10/31 for data eval 3.0 -->
+    <oplus-feature name="oplus.software.radio.data_eval3" />
+    <!-- HuangZihan@NETWORK.REG, 2023/01/20, add for sn220u esim -->
+
+    <!-- Liuxiaopeng@NETWORK.POWER.5418101, 2023/03/29, modify for Feature Toggle -->
+    <oplus-feature name="oplus.software.radio.nwpower_app_network_monitor_switch_enable" />
+
+    <!-- RadYeh@NETWORK.REG, 2021/06/24, Reset SA wile Airplane mode on -->
+    <!-- RadYeh@NETWORK.REG, 2021/07/07, Reset SA wile Tac changed -->
+
+    <!-- chenfuqiang@NETWORK.RF, 2023/11/08, add for STS camera service-->
+    <oplus-feature name="oplus.software.radio.subsystem_camera_service"/>
+</oplus-config>

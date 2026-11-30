@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<filter-conf>
+    <version>2026111702</version>
+    <filter-name>sys_custom_system_config_list</filter-name>
+    <feature_switch key="mem_dist_collect_enable" val="false"/>
+    <feature_switch key="app_mem_collect_enable" val="false"/>
+    <feature_switch key="feature_upload_gc_stats_enabled" val="false"/>
+    <feature_switch key="app_exit_client_feature_on" val="false"/>
+    <feature_switch key="app_exit_server_feature_on" val="false"/>
+</filter-conf>

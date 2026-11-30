@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config name="scene_event">
+    <filter-conf>
+        <version>2024080817</version>
+        <filter-name>sys_custom_osense_scene_event_config</filter-name>
+    </filter-conf>
+    <!-- CameraApp 线程 begin -->
+    <event id="6001" name="SYSTEM_CAMERA_APP_RUNNING" maxWorkDurationMs="-1" source_caller="system_app">
+        <key-thread name="UIBoosterUx" owner="cameraapp" sched_policy="ux" priority="ANIMATOR" />
+        <key-thread name="CustomGLThread" owner="cameraapp" sched_policy="ux" priority="HEAVY" />
+        <key-thread name="CameraHandlerThread" owner="cameraapp" sched_policy="ux" priority="LIGHT" />
+        <key-thread name="TaskBusThread" owner="cameraapp" sched_policy="ux" priority="HEAVY" />
+        <key-thread name="TemporaryThread" owner="cameraapp" sched_policy="ux" priority="HEAVY" />
+    </event>
+    <!-- CameraApp 线程 end -->
+
+    <!-- CameraUnit 线程 begin -->
+    <event id="6002" name="CAMERA_UNIT_RUNNING" maxWorkDurationMs="-1" source_caller="system_app">
+        <key-thread name="PreviewImageThread" owner="cameraapp" sched_policy="ux" priority="LIGHT" />
+        <key-thread name="ImageProcessThread" owner="cameraapp" sched_policy="ux" priority="LIGHT" />
+        <key-thread name="PreviewProcessThread" owner="cameraapp" sched_policy="ux" priority="LISTPICK" />
+        <key-thread name="PreviewFrameThread" owner="cameraapp" sched_policy="ux" priority="LISTPICK" />
+        <key-thread name="CaptureImageThread" owner="cameraapp" sched_policy="ux" priority="ANIMATOR" />
+        <key-thread name="PictureMetaArriveThread" owner="cameraapp" sched_policy="ux" priority="HEAVY" />
+        <key-thread name="ConfigInitThread" owner="cameraapp" sched_policy="ux" priority="LISTPICK" />
+        <key-thread name="UnitHandlerThread" owner="cameraapp" sched_policy="ux" priority="LIGHT" />
+        <key-thread name="ApsUxThread" owner="cameraapp" sched_policy="ux" priority="ANIMATOR" />
+    </event>
+    <!-- CameraUnit 线程 end -->
+
+    <!-- vipbinder 配置 begin -->
+    <!-- 按 binder node 控制策略来调整 VIP Binder 的作用范围，每个控制策略可绑定到 1 至多个 scene_event -->
+    <vip-token name="default" id="0">
+        <token interface="android.app.IActivityManager" type="all">
+            <!-- finishReceiver  -->
+            <code>24</code>
+            <!-- attachApplication  -->
+            <code>25</code>
+            <!-- serviceDoneExecuting  -->
+            <code>61</code>
+            <!-- setHasTopUi -->
+            <code>196</code>
+            <server-proc>system_server</server-proc>
+        </token>
+        <token interface="com.oplus.osense.IOsenseResManager" type="all">
+            <!-- requestSysResource java接口 -->
+            <code>16</code>
+            <!-- releaseSysResource java接口 -->
+            <code>17</code>
+            <!-- requestSysResource native接口 -->
+            <code>10011</code>
+            <!-- releaseSysResource native接口 -->
+            <code>10012</code>
+            <server-proc>system_server</server-proc>
+        </token>
+    </vip-token>
+    
+    <!-- 桌面与负一屏滑动添加的vipbinder -->
+    <vip-token name="assisitscreen-slide-to-launcher" id="2">
+        <token interface="android.view.IWindowSession" type="all">
+            <!-- setWallpaperPosition -->
+            <code>18</code>
+            <!-- setWallpaperZoomOut -->
+            <code>19</code>
+            <server-proc>system_server</server-proc>
+        </token>
+        <token interface="android.gui.ITransactionComposerListener" type="all">
+            <!--  onTransactionCompleted -->
+            <code>1</code>
+            <server-proc>com.android.launcher</server-proc>
+            <client-proc>surfaceflinger</client-proc>
+        </token>
+    </vip-token>
+    
+    <!-- 转屏动画添加的vipbinder -->
+    <vip-token name="transition-change" id="4">
+        <token interface="android.window.ITransitionPlayer" type="all">
+            <!-- onTransitionReady -->
+            <!-- requestStartTransition -->
+            <client-proc>system_server</client-proc>
+            <server-proc>com.android.systemui</server-proc>
+        </token>
+        <token interface="android.view.IWindowSession" type="all">
+            <!-- finishDrawing -->
+            <code>9</code>
+            <server-proc>system_server</server-proc>
+        </token>
+        <token interface="android.app.IApplicationThread" type="all">
+            <!-- scheduleTransaction -->
+            <code>55</code>
+            <client-proc>system_server</client-proc>
+        </token>
+    </vip-token>
+    
+
+    <!-- 桌面窗口动画流程填加的vipbinder -->
+    <vip-token name="imms-focus-change" id="6">
+        <token interface="com.android.internal.view.IInputMethodManager" type="all">
+            <!-- startInputOrWindowGainedFocus -->
+            <code>9</code>
+            <server-proc>system_server</server-proc>
+            <client-proc>com.android.launcher</client-proc>
+        </token>
+    </vip-token>
+    
+    <!-- 桌面启动应用 -->
+    <vip-token name="launcher-app-start" id="7">
+        <token interface="android.window.IRemoteTransition" type="all">
+            <!-- startAnimation-->
+            <code>1</code>
+            <client-proc>com.android.systemui</client-proc>
+            <server-proc>com.android.launcher</server-proc>
+        </token>
+    </vip-token>
+<!-- vipbinder 配置 end -->
+
+</config>

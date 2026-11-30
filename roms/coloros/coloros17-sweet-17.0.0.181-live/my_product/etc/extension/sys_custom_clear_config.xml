@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<filter-conf>
+    <version>2026111702</version>
+    <filter-name>sys_custom_clear_config</filter-name>
+    <feature_switch key="mem_general_monitor_enable" val="false"/>
+    <feature_switch key="mem_abnormal_monitor_enable" val="false"/>
+    <feature_switch key="lmkd_leak_kill_feature_enable" val="false"/>
+    <feature_switch key="lmkd_leak_kill_tip_enable" val="false"/>
+</filter-conf>

@@ -1,0 +1,44 @@
+<filter-conf>
+<version>20260528</version>
+<isOpen>1</isOpen>
+<filter-name>delay_time</filter-name>
+<memInfo total="6" enable="false"/> 
+<memInfo total="12" enable="false"/>
+<global_config>
+</global_config>
+<scenes_list>
+    <app>com.tencent.tmgp.sgame</app>
+    <app>com.tencent.tmgp.sgamece</app>
+    <app>com.tencent.tmgp.pubgmhd</app>
+    <app>com.miHoYo.Yuanshen</app>
+    <app>com.miHoYo.ys.bilibili</app>
+    <app>com.miHoYo.ys.mi</app>
+    <app>com.miHoYo.GenshinImpact</app>
+    <app>com.tencent.lolm</app>
+    <app>com.tencent.tmgp.speedmobile</app>
+    <app>com.tencent.ig</app>
+    <app>com.pubg.imobile</app>
+    <app>com.mobile.legends</app>
+    <app>com.mobile.legends:UnityKillsMe</app>
+    <app>com.dts.freefireth</app>
+    <app>com.roblox.client</app>
+    <app>com.igg.android.lordsmobile</app>
+    <app>com.activision.callofduty.shooter</app>
+    <app>com.ngame.allstar.eu</app>
+    <app>com.supercell.clashofclans</app>
+    <app>com.lilithgame.roc.gp</app>
+    <app>com.mojang.minecrafttrialpe</app>
+    <app>com.netease.mrzhna</app>
+    <app>com.netease.mrzhtw</app>
+    <app>com.vng.vltkm</app>
+    <app>com.garena.game.kgvn</app>
+    <app>jp.konami.pesam</app>
+    <app>com.riotgames.league.wildrift</app>
+    <app>com.garena.game.codm</app>
+</scenes_list>
+<app_restart_list>
+<app_restart package="com.garena.game.kgvn"  minMillis="30000" delayMillis="4000" intervalGreaterMills="3000" intervalSmallMills="2000"/>
+<app_restart package="cn.example.servicetest"  minMillis="31000" delayMillis="4000" intervalGreaterMills="3000" intervalSmallMills="2000"/>
+<app_restart package="com.netease.lztgglobal"  minMillis="31000" delayMillis="4000" intervalGreaterMills="3000" intervalSmallMills="2000"/>
+</app_restart_list>
+</filter-conf>

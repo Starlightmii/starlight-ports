@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<filter-conf>
+    <version>2026112301</version>
+    <filter-name>sys_athena_custom_config_list</filter-name>
+    <auto_cleanup_mem_threshold k="6" v="550"/>
+    <athena_lmk_mem_threshold k="6" v="650"/>
+    <athena_lmk_adj_threshold>850</athena_lmk_adj_threshold>
+    <athena_lmk_trigger_inv_second>60</athena_lmk_trigger_inv_second>
+    <config key="memory_guard_adj_threshold" type="Integer" val="850"/>
+    <config key="memory_guard_skip_system_app_min_adj" type="Integer" val="850"/>
+    <feature_switch key="athena_lmk_fast_clear_enabled" val="false"/>
+    <feature_switch key="athena_lmk_app_fast_clear_enable" val="false"/>
+    <feature_switch key="athena_lmk_scene_fast_clear_enable" val="false"/>
+    <feature_switch key="athena_lmk_activity_fast_clear_enable" val="false"/>
+    <feature_switch key="excessive_mem_black_list_enabled" val="false"/>
+    <feature_switch key="sys_level_deep_clear_switch" val="false"/>
+    <feature_switch key="resident_memory_optimize_switch" val="false"/>
+    <feature_switch key="resident_memory_optimize_switch_for_device_idle" val="false"/>
+    <feature_switch key="stop_idle_user_enabled" val="false"/>
+    <feature_switch key="boot_mem_optimize_switch" val="false"/>
+    <config_map key="feature_ams_max_cached_processes" type="Integer">
+        <sub key="6" val="28" />
+        <sub key="8" val="36" />
+    </config_map>
+    <config_map key="ams_max_cached_processes" type="Integer">
+        <sub key="6" val="28" />
+        <sub key="8" val="36" />
+    </config_map>
+    <config_map key="memory_on_trigger_threshold" type="Long">
+        <sub key="6" val="650" />
+    </config_map>
+    <config_map key="memory_on_purpose_threshold" type="Long">
+        <sub key="6" val="850" />
+    </config_map>
+    <config_map key="self_dev_startup_protect_threshold" type="Long">
+        <sub key="8" val="15000" />
+        <sub key="12" val="15000" />
+        <sub key="16" val="180000" />
+    </config_map>
+</filter-conf>

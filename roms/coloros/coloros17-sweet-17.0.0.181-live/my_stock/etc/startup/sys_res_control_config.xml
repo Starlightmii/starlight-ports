@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<filter-conf>
+	<version>2026051301</version>
+	<isOpen>1</isOpen>
+	<filter-name>sys_res_control_config</filter-name>
+
+	<previousAppAdj>
+        <policy enable="true" targetAdj="450#475#704" maxSize="3"/>
+    </previousAppAdj>
+
+	<match minSdkVersion = "37">
+		<!-- 开机未使用应用限制 -->
+		<startup type = "1" mask = "128" pkgName = "com.google.android.apps.photos" flag = "1" condition = "1">
+			<item mask = "128"  action = "android.intent.action.MEDIA_MOUNTED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.BOOT_COMPLETED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.TIMEZONE_CHANGED" flag = "1" condition = "1" priority = "-2000"/>
+		</startup>
+
+		<startup type = "1" mask = "128" pkgName = "com.google.android.apps.nbu.files" flag = "1" condition = "1">
+			<item mask = "128"  action = "android.intent.action.BOOT_COMPLETED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.TIMEZONE_CHANGED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.PACKAGE_CHANGED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.MY_PACKAGE_REPLACED" flag = "1" condition = "1" priority = "-2000"/>
+		</startup>
+
+		<startup type = "1" mask = "128" pkgName = "com.google.android.apps.maps" flag = "1" condition = "1">
+			<item mask = "128"  action = "android.intent.action.BOOT_COMPLETED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.TIMEZONE_CHANGED" flag = "1" condition = "1" priority = "-2000"/>
+		</startup>
+
+		<startup type = "1" mask = "128" pkgName = "com.google.android.apps.walletnfcrel" flag = "1" condition = "1">
+			<item mask = "128"  action = "android.intent.action.BOOT_COMPLETED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.TIMEZONE_CHANGED" flag = "1" condition = "1" priority = "-2000"/>
+			<item mask = "128"  action = "android.intent.action.PACKAGE_CHANGED" flag = "1" condition = "1" priority = "-2000"/>
+		</startup>
+	</match>
+
+</filter-conf>

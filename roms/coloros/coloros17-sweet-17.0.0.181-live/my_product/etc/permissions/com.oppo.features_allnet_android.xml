@@ -1,0 +1,5 @@
+<permissions>
+    <feature name="android.hardware.fingerprint" />
+    <feature name="oppo.docvault.support" />
+    <oplus-feature name="oplus.software.vibrator_qcom_lmvibrator" />
+</permissions>
