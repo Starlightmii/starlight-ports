@@ -299,3 +299,13 @@ donor_abi:
   sweet_vendor: {zygote: zygote64_32, abilist: "arm64-v8a,armeabi-v7a,armeabi", lib32_count: 294, lib64_count: 619}
   conflict: "donor system 64-bit-only - missing init.zygote64_32.rc; forcing zygote64 kills 32-bit apps/HAL libs"
   fix: [add init.zygote64_32.rc, set ro.zygote=zygote64_32, restore abilist incl armeabi, ship 32-bit system libs]
+# ── Fix-reference collection (from failure reports cross-reference) ─────────────
+fix_references:
+  collected_from_live:
+    atfwd_app: apps/oplus/atfwd.apk   # crash-loop fix target (system_ext/app/atfwd)
+    vendor_init_rc: vendor-boot/vendor/init/init.qcom.rc   # atfwd disabled fix
+    audio_effects: vendor-boot/vendor/audio-effects/   # vendor+system audio_effects.xml (dolby hook)
+    soundfx_libs: vendor-boot/vendor/audio-effects/lib32+lib64/   # dolby effect libs (libswdap_cos etc)
+    my_product_extension: vendor-boot/vendor/etc/extension/   # com.oplus.app-features.xml + oplus-feature.xml
+    starlight_overlays: overlays/starlight/   # 14 Starlight Hold/About RROs (live on device)
+  not_on_live_note: "vendor default.prop, dms-hal rc, mi_ric rc, atfwd seccomp policy, settings/CTS fix RROs are BUILD-TREE artifacts - NOT present on this live ROM (live uses dms-sp-hal, no dolby dms service, atfwd as app)."
