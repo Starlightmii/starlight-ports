@@ -40,6 +40,13 @@ About page, a purposeful app suite, and **no data wipe**.
 
 ## At a glance
 
+> **Want to port your own ColorOS build?** Start here:
+> [`docs/porting-for-beginners.md`](docs/porting-for-beginners.md) (donor choice + getting
+> started), [`docs/porting-guide-and-issue-ledger.md`](docs/porting-guide-and-issue-ledger.md)
+> (every failure we hit), and the **live-ROM reference**
+> [`roms/coloros/coloros17-sweet-17.0.0.181-live/`](roms/coloros/coloros17-sweet-17.0.0.181-live/)
+> (a working `CPH2573_17.0.0.181(EX01)` build to copy from).
+
 | | |
 |---|---|
 | **Device** | Redmi Note 10 Pro Max (`sweetin` / `M2101K6I`) |

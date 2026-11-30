@@ -13,3 +13,4 @@ For **sources** (verified links): `11-sources.md`
 For **"ask owner first" feature gate**: `12-feature-inventory-and-owner-decisions.md`
 For the **consolidated how-to + full issue ledger** (V1–V10): `../../docs/porting-guide-and-issue-ledger.md`
 For **device facts** (partitions, firmware, cameras): `../../docs/device-sweet.md`
+- **NEW: beginner guide** (donor choice + getting started): `../../docs/porting-for-beginners.md`
