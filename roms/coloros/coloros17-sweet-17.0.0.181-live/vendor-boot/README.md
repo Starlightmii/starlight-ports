@@ -110,3 +110,49 @@ vendor service sandboxes.
 These are the pieces the ledger says matter: the camera sensor libs (GW3/HM2 variants) are
 exactly what makes a ported camera work on sweetin, and the HAL binaries are the service
 executables the init rc refers to.
+
+---
+
+## Boot resources + ABI collection (added 2026-11-30, live device dd89fda1)
+
+### Booting files — `boot-img/`
+| path | what | importance |
+|------|------|-----------|
+| `boot-img/ramdisk/init` | first-stage `/init` binary (rs 3.1 MB, extracted from boot.img ramdisk) | exact init the kernel/ramdisk combo expects |
+| `boot-img/ramdisk/fstab.default` | first-stage fstab: ext4+erofs on system/system_ext/product/vendor/odm/my_* + overlayfs + f2fs data | mount layout a booting port must match |
+| `boot-img/ramdisk/fstab.emmc` | same, eMMC userdata variant | eMMC fallback |
+| `boot-img/ramdisk/second_stage_resources/` | present but empty in this boot image | noted, nothing to copy |
+| `boot-img/kernel_features.txt` | filtered `/proc/config.gz` report (kernel 4.14.357-openela-VantomKernel) | boot-critical kernel features |
+| `boot-img/cmdline.txt` | full `cat /proc/cmdline` (939 B) | runtime cmdline incl. avb/verity state |
+
+`prop.default` is **absent** from this ramdisk (verified `--ls`); the ramdisk only carries
+`init`, `fstab.default`, `fstab.emmc` and the dir skeleton.
+
+Kernel feature summary (all `=y`): EROFS_FS, BPF_SYSCALL, CGROUP_BPF, PSI, DM_VERITY,
+PSTORE, SECURITY_SELINUX, ANDROID_BINDERFS, UCLAMP_TASK, F2FS_FS, FUSE_FS.
+`DM_LINEAR` has no Kconfig symbol — it is a target inside `CONFIG_BLK_DEV_DM=y`.
+
+### Boot/VINTF context
+- vendor `vintf/manifest.xml`: `type="device" target-level="7"`; compatibility matrix `<version>37</version>`.
+- `ro.product.first_api_level=30`, `ro.board.first_api_level` (empty), `ro.vndk.version` (empty),
+  `ro.vendor.api_level=30`, `ro.build.version.sdk=37`.
+- system abilist = `arm64-v8a` only, `ro.zygote=zygote64`; vendor abilist is dual
+  (`arm64-v8a,armeabi-v7a,armeabi`, `ro.zygote=zygote64_32`).
+
+### 32/64-bit ABI — `abi/` and `vendor/lib-hw/`, `vendor/lib-deps-32/`
+| path | what |
+|------|------|
+| `abi/abi_props.txt` | per-partition `*.cpu.abilist*` + `ro.zygote` + API-level lines |
+| `abi/build-props/` | raw pulled build.prop: system, vendor, my_product, my_stock, my_region, my_manifest |
+| `abi/zygote-rc/` | `init.zygote32.rc`, `init.zygote64.rc` (no 64_32 / boringssl variants exist) |
+| `abi/lib-inventory.txt` | 32 vs 64 lib counts, dual-ABI HAL list, full `/vendor/lib{,64}/hw` lists |
+| `vendor/lib-hw/` | **all 23 32-bit `/vendor/lib/hw` HAL impl libs** (3.8M) |
+| `vendor/lib-deps-32/` | 120 small (<2 MB) 32-bit `/vendor/lib` NEEDED deps (18M) |
+
+Dual-ABI HALs = 22 of 37 (64-bit) / 23 (32-bit); 15 HALs are 64-only; 1 is 32-only
+(`vendor.qti.hardware.bluetooth_audio@2.1-impl.so`). `/system/framework` has only `arm64`
+(no `arm`) → 64-bit-only framework. `/system/lib` = 46 entries (32-bit compat stubs).
+
+Not collected (reason): `/system_ext`, `/product`, `/odm` have no `build.prop` (verified
+`ls: No such file or directory`); `init.zygote64_32.rc` / `init.zygote_boringssl.rc` do not
+exist on this build.

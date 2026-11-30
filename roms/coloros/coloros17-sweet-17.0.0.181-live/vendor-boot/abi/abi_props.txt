@@ -1,0 +1,55 @@
+# ABI props — CPH2573_17.0.0.181(EX01) live device (dd89fda1)
+# collected 2026-11-30 via `adb shell getprop` + per-partition build.prop
+# Device identity: product=OP595DL1, vendor base=sweet (Redmi Note 10 Pro), build.sdk=37 (Android 17)
+#
+# Platform summary: SYSTEM is 64-bit-only (abilist32 empty, zygote64).
+#                   VENDOR is dual-ABI (arm64-v8a,armeabi-v7a,armeabi; zygote64_32).
+#                   This mismatch is expected: system userspace 64-bit, vendor ships 32-bit HALs.
+
+## Runtime getprop (ro.*)
+ro.product.cpu.abilist=arm64-v8a
+ro.product.cpu.abilist32=
+ro.product.cpu.abilist64=arm64-v8a
+ro.zygote=zygote64
+ro.product.first_api_level=30
+ro.board.first_api_level=
+ro.vndk.version=
+ro.vendor.api_level=30
+ro.system.build.version.sdk=37
+ro.build.version.sdk=37
+
+## Per-partition build.prop ABI/zygote lines
+### /system/build.prop (12448 B, mode 0600)
+ro.system.product.cpu.abilist=arm64-v8a
+ro.system.product.cpu.abilist32=
+ro.system.product.cpu.abilist64=arm64-v8a
+# ro.product.cpu.abi and ro.product.cpu.abi2 are obsolete,
+# use ro.product.cpu.abilist instead.
+ro.product.cpu.abi=arm64-v8a
+
+### /vendor/build.prop (13165 B, mode 0600)
+ro.vendor.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+ro.vendor.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.vendor.product.cpu.abilist64=arm64-v8a
+ro.zygote=zygote64_32
+# Removed by post_process_props.py because overridden by ro.zygote=zygote64_32
+#ro.zygote?=zygote32
+
+### /my_manifest/build.prop (3101 B)
+ro.zygote=zygote64
+
+### /my_product/build.prop (11340 B)
+(no cpu.abilist / ro.zygote lines)
+
+### /my_stock/build.prop (1383 B)
+(no cpu.abilist / ro.zygote lines)
+
+### /my_region/build.prop (901 B)
+(no cpu.abilist / ro.zygote lines)
+
+## Missing at expected path (verified ls: No such file or directory)
+/system_ext/build.prop
+/product/build.prop
+/odm/build.prop
+# system_ext, product, odm partitions exist but carry no build.prop; their props are
+# aggregated into /system/build.prop and the /my_* partitions on this ColorOS build.

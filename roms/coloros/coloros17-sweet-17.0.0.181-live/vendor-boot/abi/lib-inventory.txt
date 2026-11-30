@@ -1,0 +1,130 @@
+# Lib inventory — 32-bit vs 64-bit — CPH2573_17.0.0.181(EX01) live device (dd89fda1)
+# collected 2026-11-30 (adb shell ls -1)
+
+## Counts (entries / .so)
+/vendor/lib64/hw       entries=  37  so=  37
+/vendor/lib/hw         entries=  23  so=  23
+/vendor/lib64          entries= 619  so= 612
+/vendor/lib            entries= 294  so= 286
+/system/lib64          entries= 938  so= 931
+/system/lib            entries=  46  so=  45
+/odm/lib64             entries=  20  so=  20
+/odm/lib               entries=   6  so=   5
+
+## /vendor/lib64/hw vs /vendor/lib/hw: dual=22  64-only=15  32-only=1
+
+### Dual-ABI HALs (present in both lib64/hw and lib/hw)
+  android.hardware.audio.effect@7.0-impl.so
+  android.hardware.audio@7.0-impl.so
+  android.hardware.camera.provider@2.4-impl.so
+  android.hardware.gnss@2.1-impl-qti.so
+  android.hardware.graphics.mapper@3.0-impl-qti-display.so
+  android.hardware.graphics.mapper@4.0-impl-qti-display.so
+  android.hardware.sensors@1.0-impl.so
+  android.hidl.memory@1.0-impl.so
+  audio.bluetooth.default.so
+  audio.primary.default.so
+  audio.primary.sm6150.so
+  audio.r_submix.default.so
+  audio.usb.default.so
+  gralloc.default.so
+  gralloc.qcom.so
+  hwcomposer.qcom.so
+  hwcomposer.sweet.so
+  local_time.default.so
+  power.default.so
+  sound_trigger.primary.sm6150.so
+  vibrator.default.so
+  vulkan.adreno.so
+
+### 64-bit-only HALs (/vendor/lib64/hw)
+  android.hardware.bluetooth@1.0-impl-qti.so
+  android.hardware.gatekeeper@1.0-impl-qti.so
+  camera.qcom.so
+  com.dsi.ant@1.0-impl.so
+  com.qti.chi.override.so
+  fingerprint.fortsense.sm6150.so
+  fingerprint.fpc.sm6150.so
+  vendor.qti.gnss@4.0-impl.so
+  vendor.qti.hardware.alarm@1.0-impl.so
+  vendor.qti.hardware.bluetooth_sar@1.1-impl.so
+  vendor.qti.hardware.btconfigstore@1.0-impl.so
+  vendor.qti.hardware.btconfigstore@2.0-impl.so
+  vendor.qti.hardware.capabilityconfigstore@1.0-impl.so
+  vendor.qti.hardware.fm@1.0-impl.so
+  vendor.qti.hardware.soter@1.0-impl.so
+
+### 32-bit-only HALs (/vendor/lib/hw)
+  vendor.qti.hardware.bluetooth_audio@2.1-impl.so
+
+## Full /vendor/lib64/hw (37)
+  android.hardware.audio.effect@7.0-impl.so
+  android.hardware.audio@7.0-impl.so
+  android.hardware.bluetooth@1.0-impl-qti.so
+  android.hardware.camera.provider@2.4-impl.so
+  android.hardware.gatekeeper@1.0-impl-qti.so
+  android.hardware.gnss@2.1-impl-qti.so
+  android.hardware.graphics.mapper@3.0-impl-qti-display.so
+  android.hardware.graphics.mapper@4.0-impl-qti-display.so
+  android.hardware.sensors@1.0-impl.so
+  android.hidl.memory@1.0-impl.so
+  audio.bluetooth.default.so
+  audio.primary.default.so
+  audio.primary.sm6150.so
+  audio.r_submix.default.so
+  audio.usb.default.so
+  camera.qcom.so
+  com.dsi.ant@1.0-impl.so
+  com.qti.chi.override.so
+  fingerprint.fortsense.sm6150.so
+  fingerprint.fpc.sm6150.so
+  gralloc.default.so
+  gralloc.qcom.so
+  hwcomposer.qcom.so
+  hwcomposer.sweet.so
+  local_time.default.so
+  power.default.so
+  sound_trigger.primary.sm6150.so
+  vendor.qti.gnss@4.0-impl.so
+  vendor.qti.hardware.alarm@1.0-impl.so
+  vendor.qti.hardware.bluetooth_sar@1.1-impl.so
+  vendor.qti.hardware.btconfigstore@1.0-impl.so
+  vendor.qti.hardware.btconfigstore@2.0-impl.so
+  vendor.qti.hardware.capabilityconfigstore@1.0-impl.so
+  vendor.qti.hardware.fm@1.0-impl.so
+  vendor.qti.hardware.soter@1.0-impl.so
+  vibrator.default.so
+  vulkan.adreno.so
+
+## Full /vendor/lib/hw (23)
+  android.hardware.audio.effect@7.0-impl.so
+  android.hardware.audio@7.0-impl.so
+  android.hardware.camera.provider@2.4-impl.so
+  android.hardware.gnss@2.1-impl-qti.so
+  android.hardware.graphics.mapper@3.0-impl-qti-display.so
+  android.hardware.graphics.mapper@4.0-impl-qti-display.so
+  android.hardware.sensors@1.0-impl.so
+  android.hidl.memory@1.0-impl.so
+  audio.bluetooth.default.so
+  audio.primary.default.so
+  audio.primary.sm6150.so
+  audio.r_submix.default.so
+  audio.usb.default.so
+  gralloc.default.so
+  gralloc.qcom.so
+  hwcomposer.qcom.so
+  hwcomposer.sweet.so
+  local_time.default.so
+  power.default.so
+  sound_trigger.primary.sm6150.so
+  vendor.qti.hardware.bluetooth_audio@2.1-impl.so
+  vibrator.default.so
+  vulkan.adreno.so
+
+## /system/framework architecture dirs
+  arm64   (only; no 'arm' dir -> 64-bit-only framework)
+
+## Note
+  /system/lib carries 46 entries (45 .so) — 32-bit compat/stub libs shipped for the
+  remaining 32-bit vendor processes, but the system abilist32 is empty and the framework
+  is arm64-only. /vendor/lib (294 entries) is the real 32-bit vendor HAL pool.
