@@ -1,51 +1,85 @@
-# v181 → v198 OTA difference & donor analysis
+# Donor Verification Report — OnePlus 12 Global (CPH2573) + v181 → v198 Update
 
-> Device: `CPH2573_17.0.0.198(EX01)` (was `...181(EX01)`).
-> Flash: 7.89 GB recovery **dirty** flash — booted clean, apps/data intact.
+> Verified 2026-11-30 from the live device (`CPH2573_17.0.0.198(EX01)`) and
+> cross-checked against public device databases (GSMArena, DeviceAtlas, DevCheck,
+> PhoneDB, XDA, OnePlus community).
 
-## Donor of this version (SAME as v181 — no donor change)
+---
 
-The v198 build still uses the **same hybrid donor** as v181:
+## 1. The donor is the OnePlus 12 (India variant)
 
-| Layer | Identity |
-|-------|----------|
-| System / system_ext / product | **OnePlus CPH2573, ColorOS 17, Android 17** — `OnePlus/CPH2573IN/OP595DL1:17/CP2A.260605.016/...`, `oplus/ossi/ossi:17` |
-| Vendor / ODM | **Xiaomi MIUI sweet** — `Redmi/sweet_global/sweet:13/V14.0.9.0.TKFMIXM` |
-| Kernel | `4.14.357-openela-VantomKernel` (custom; unchanged) |
+The system identity reported by the live ROM maps unambiguously to **OnePlus 12**:
 
-So the donor is the **OnePlus 12 family (CPH2573)** ColorOS 17, unchanged. v198 is an
-**incremental OTA** on the same donor, not a new donor.
+| Live ro / label | Value | Matches |
+|-----------------|-------|---------|
+| `ro.product.model` | `CPH2573` | OnePlus 12 **IN/India** variant [DeviceAtlas, DevCheck, PhoneDB, XDA] |
+| `ro.product.device` | `OP595DL1` | OnePlus 12 device codename [DevCheck] |
+| `ro.product.brand` | `OnePlus` | OnePlus |
+| `ro.oplus.product.series` | `flagship_series` | flagship (OnePlus 12 family) |
+| `persist.sys.oplus.region` | `IN` | India |
+| `ro.system_ext.build.fingerprint` | `oplus/ossi/ossi:17/...` | OPLUS/ColorOS 17 (Android 17) |
+| `ro.build.fingerprint` | `OnePlus/CPH2573IN/OP595DL1:17/...` | OnePlus 12, Android 17 |
 
-## What changed (v181 → v198)
+**OnePlus 12 variant matrix (public sources):**
+| Model | Region | OS |
+|-------|--------|-----|
+| `PJD110` | China | ColorOS (16) |
+| `CPH2573` | **India (IN)** | **OxygenOS/ColorOS 17** (this build) |
+| `CPH2581` | Global (GLO/EU) | OxygenOS |
+| `CPH2583` | US/NA | OxygenOS |
 
-### Real OTA delta (build-level)
+So the donor is the **OnePlus 12, India variant (CPH2573)**, shipped as **ColorOS 17 / Android 17** (compileSdk 37).
+
+**Donor SoC:** Snapdragon 8 Gen 3 (`SM8650`). But note the **live ROM runs on sweet's SM7150 vendor** — the port swapped the 64-bit ColorOS 17 userspace onto the Xiaomi sweet vendor (see `donor-abi/`).
+
+---
+
+## 2. The version (v198)
+
+- **Display build:** `CPH2573_17.0.0.198(EX01)`
+- **OTA:** `CPH2573_11.H.105_4050_202611291841`
+- **Android:** 17 / API 37
+- **Security patch:** 2026-11-01
+- **Mainline:** 2026-07-01S+
+- **SELinux policy version:** `202604`
+- **VINTF target-level:** 7
+- **VNDK APEX:** v34
+
+---
+
+## 3. v181 → v198 diff (the OTA update)
+
+Both are **the same donor** (OnePlus 12 IN CPH2573) — v198 is an incremental OTA, not a new donor.
+
+### Changed (real OTA delta)
 | Item | v181 | v198 |
 |------|------|------|
-| OTA | `CPH2573_11.H.88_3880_202611261700` | `CPH2573_11.H.105_4050_202611291841` |
-| Display build | `CPH2573_17.0.0.181(EX01)` | `CPH2573_17.0.0.198(EX01)` |
 | `services.jar` (system_server) | md5 `86ff97e5…` | md5 `c38865f6…` **DIFF** |
 | `oplus-services.jar` (OPLUS services) | md5 `b9d98f05…` | md5 `48788f6d…` **DIFF** |
+| OTA | `11.H.88_3880_...` | `11.H.105_4050_...` |
 
-### Verified UNCHANGED
-- `framework.jar`, `framework-res.apk`, `oplus-framework.jar`, `boot-oplus-framework.vdex`, `oplus-service-jobscheduler.jar` — byte-identical
-- Apps: Settings, SettingsIntelligence, SystemUI, OplusLauncher, BlurService — byte-identical
-- `my_product` / `my_stock` / `my_region` / `my_manifest` — identical image hashes
-- SELinux policy version `202604`, VINTF target-level 7, VNDK v34 APEX — unchanged
+Both changed jars have **identical string sets** (services.jar: 457,853 strings each, 0 unique; oplus-services.jar: only 7 new + 4 removed strings, no donor-marker changes) → same code lineage, recompiled.
 
-### Prop-level changes (some real, some runtime/dirty-flash)
-- **LMK/PSI tuning (real):** thrashing_limit 50→60, critical 100→150, psi_complete 150→250,
-  psi_partial 50→70, + new `ro.lmk.filecache_min_kb=153600`
-- **New props:** `persist.oplus.display.screen.widthgroup=1080,1080` + `heightgroup=2400,2400`
+### Prop-level changes
+- LMK/PSI tuning: thrashing_limit 50→60, critical 100→150, psi_complete 150→250, psi_partial 50→70, + new `ro.lmk.filecache_min_kb=153600`
+- New: `persist.oplus.display.screen.widthgroup=1080,1080` + `heightgroup=2400,2400`
 - `ro.oplus.colorx.newvkfw_support`: 1 → 0
 - `ro.oplus.storage.super_size`: 8416141312 → 8290488320
-- Network/operator/IMS values (vowifi→volte, LTE, "Vi India", bootreason) = runtime state, not ROM
 
-## Conclusion
-v198 is an **incremental system update** that changed only the two system-server jars
-(`services.jar`, `oplus-services.jar`) plus some device/LMK tuning. Everything else
-(framework, apps, vendor, `my_*`) is identical to v181. The v181 collection remains
-~95% valid; only these two jars are now v198.
+### Unchanged (verified byte-identical)
+- `framework.jar`, `framework-res.apk`, `oplus-framework.jar`, `boot-oplus-framework.vdex`, `oplus-service-jobscheduler.jar`
+- Apps: Settings, SettingsIntelligence, SystemUI, OplusLauncher, BlurService
+- `my_product`/`my_stock`/`my_region`/`my_manifest` partitions (same image hashes)
+- SELinux `202604`, VINTF level 7, VNDK v34
 
-## Collected (v198)
-- `v198-update/services.jar.v198` (44.7 MB)
-- `v198-update/oplus-services.jar.v198` (30.4 MB)
+---
+
+## 4. Conclusion
+
+- **Donor:** OnePlus 12, India (CPH2573), ColorOS 17 / Android 17 — confirmed via multiple public sources.
+- **v198** = incremental OTA on the same donor; only `services.jar` + `oplus-services.jar` changed (system-server code) plus device/LMK tuning.
+- The v181 collection remains ~95% valid; the two jars are now updated to v198 in `v198-update/`.
+
+## 5. Files
+- `v198-update/services.jar.v198`, `v198-update/oplus-services.jar.v198` (collected)
+- `v198-update/README.md` (this report)

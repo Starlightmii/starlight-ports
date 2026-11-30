@@ -359,3 +359,6 @@ v198_update:
     - persist.oplus.display.screen.widthgroup/heightgroup props
     - ro.oplus.colorx.newvkfw_support 1->0
   unchanged: [framework.jar, framework-res.apk, oplus-framework.jar, vdex, Settings, SystemUI, OplusLauncher, my_* partitions, SEpolicy 202604, VINTF level 7, VNDK v34]
+    donor_verified: "OnePlus 12 India variant (CPH2573 / OP595DL1), ColorOS 17 / Android 17 - confirmed via DeviceAtlas/DevCheck/PhoneDB/XDA"
+    donor_soc: "Snapdragon 8 Gen 3 (SM8650) - userspace ported onto sweet SM7150 vendor"
+    donor_variants: {PJD110: China, CPH2573: India-IN, CPH2581: Global-GLO/EU, CPH2583: US-NA}
