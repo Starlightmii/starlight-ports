@@ -1,0 +1,33 @@
+id: miuicamera-debug-logger
+component: camera-diagnostics
+status: testing
+version: compat15
+target_package: com.android.camera
+version_name: 6.1.000360.0
+version_code: 1502307081
+artifact: "/run/media/starlight/Data Storage/leica-cam-work/MiuiCamera-6.1-compat15-vc1502307081-signed.apk"
+summary: >-
+  Inject a Starlight diagnostics layer into the MIUI/Leica Camera 6.1 port:
+  permanent FileLogger, rotating on-device log, heartbeat, crash handler,
+  in-app dark log dialog, copy/share/export/clear, and a broadcast test API.
+files:
+  - src/com/starlight/camera/debug/CameraDiagnostics.java
+  - classes7.dex
+integration:
+  - smali/com/android/camera/CameraAppImpl.smali
+  - smali/com/android/camera/fragment/settings/CameraCommonPreferenceFragment.smali
+  - smali/com/android/camera/fragment/settings/CameraPreferenceFragment.smali
+  - smali_classes3/com/android/camera/debug/CameraDebug.smali
+settings_entry: "General -> Starlight Debug -> Starlight debug logs"
+log_path: /storage/emulated/0/Android/data/com.android.camera/files/logs/starlight-camera.log
+filelogger_path: /data/user/0/com.android.camera/cache/debug_log/
+api:
+  action: com.starlight.camera.DEBUG
+  commands: selftest, export, clear, copy, log
+verification:
+  - "Settings entry opens the dark dialog"
+  - "Live refresh every 3 seconds; heartbeat every 60 seconds"
+  - "Self-test, export, clear verified"
+  - "Credits replaced: 27,140 old tags -> Starlight"
+  - "Silent root install verified on device dd89fda1"
+pending: Clean photo-capture validation on compat15; engine activation still needs reboot.

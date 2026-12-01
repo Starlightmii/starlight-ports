@@ -1,0 +1,39 @@
+id: miuicamera-capture-npe
+component: camera-capture
+status: testing
+version: compat15
+target_package: com.android.camera
+version_name: 6.1.000360.0
+version_code: 1502307081
+summary: >-
+  Prevent the MIUI Camera photo path from crashing when
+  CaptureRequest.getNativeCopy() is unavailable on ColorOS 17, and stop the
+  inverted null guard in LocalParallelService from skipping every valid
+  capture result.
+root_cause: >-
+  Lzf/a;->a built ICustomCaptureResult only after reflection on
+  CaptureRequest.getNativeCopy(), which does not exist on ColorOS. The
+  exception path left the result null, and b$b.l dereferenced it, throwing
+  NullPointerException in onCaptureCompleted. The first guard added in compat14
+  used if-eqz, so it returned early for non-null results and only logged for
+  valid captures.
+changes:
+  - file: patches/zf-a.smali
+    detail: >-
+      Build a fallback ICustomCaptureResult (frame number, request, results,
+      capture ID, SENSOR_TIMESTAMP) before reflection; keep it in catch_1.
+  - file: patches/fa-a$a.smali
+    detail: >-
+      Catch Throwable around CameraMetadataNative.set; ColorOS lacks the hidden
+      set(CaptureRequest.Key, Object) method.
+  - file: patches/b$b.smali
+    detail: >-
+      Null guard is if-nez p1. Non-null results continue to post-processing;
+      null results log and return.
+verification:
+  - "compat15 installed silently on dd89fda1, versionCode 1502307081"
+  - "App launched; video recording produced VID_20261201_101149.mp4 (14,689,252 B)"
+  - "No fatal and no inverted null-guard log after compat15 launch"
+pending: >-
+  Clean Photo-mode shutter test must confirm a new full-resolution JPEG and no
+  crash. Previous 1080x1440 JPEG may have been a video-mode artifact.

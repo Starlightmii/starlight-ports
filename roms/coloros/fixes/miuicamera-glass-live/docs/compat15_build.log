@@ -1,0 +1,16 @@
+I: Using Apktool 3.0.3 on MiuiCamera-6.1.apk with 8 threads
+I: AndroidManifest.xml has not changed.
+I: resources.arsc has not changed.
+I: smali_classes6 has not changed.
+I: smali_classes5 has not changed.
+I: smali_classes4 has not changed.
+I: smali_classes3 has not changed.
+I: smali_classes2 has not changed.
+I: Smaling smali folder into classes.dex...
+W: Unknown file type, ignoring: ./smali/com/android/camera/fragment/FragmentBeauty.smali.bak
+W: Unknown file type, ignoring: ./smali/d0/a.smali.bak
+I: Building apk file...
+I: Importing assets...
+I: Importing lib...
+I: Importing unknown files...
+I: Built apk into: ../MiuiCamera-6.1-compat15-unsigned.apk
