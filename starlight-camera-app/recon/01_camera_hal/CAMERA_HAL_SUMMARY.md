@@ -189,6 +189,11 @@ are OFF/AUTO/USE_SCENE_MODE; scene modes include HDR.
 - Runtime request of `xiaomi.scaler.availableSuperResolutionStreamConfigurations`
   and `org.codeaurora.qcamera3.quadra_cfa.availableStreamConfigurations`
   — done: probe captured a 12000x9000 JPEG BLOB from camera 0.
+- Vendor-key catalog extracted to `vendor_tags.json` (61 unique keys across
+  `xiaomi.*`, `com.xiaomi.*`, `org.codeaurora.qcamera3.*`, `com.qti.*`),
+  per legacy device. See `VENDOR_TAGS_SUMMARY.md`. The
+  `android.request.available*Keys` arrays are numeric-coded in this dump, so
+  vendor namespaces are read from the characteristic keys themselves.
 - Whether the 108 MP SR stream requires a vendor session parameter, a
   privileged package, or only the vendor tag — none required (default template).
 - The engineer app's `test_fullsize` preview extra did not produce an

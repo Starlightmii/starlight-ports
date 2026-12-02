@@ -63,6 +63,11 @@ both values are invalid/truncated. The module cannot be enabled as-is. A shorter
 package set must be chosen, e.g. adding only the app package to the current
 58/35-char lists.
 
+Measured live (2026-12-03, see `prop_lengths_aux_privapp.txt`): current
+`vendor.camera.aux.packagelist` = 58 chars, `persist.vendor.camera.privapp.list`
+= 35 chars — both OK (<92). The split variants (`.1`/`.2`) are empty. Adding
+one package keeps each well under 92.
+
 Current values already expose `com.android.camera` to aux cameras, which is why
 the MIUI app can be in the list without the module.
 
