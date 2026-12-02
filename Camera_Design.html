@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Starlight Camera — ColorOS 17 Liquid Acrylic UI Showcase</title>
+<style>
+  :root {
+    --bg: #07090d;
+    --leica-red: #e2231a;
+    --leica-gold: #f5c36c;
+    --star-cyan: #7be3ff;
+    --live-green: #38ef7d;
+    --glass-dark: rgba(18, 22, 30, 0.34);
+    --glass-bright: rgba(255, 255, 255, 0.14);
+    --rim-top: rgba(255, 255, 255, 0.42);
+    --rim-side: rgba(255, 255, 255, 0.12);
+    --rim-chroma: rgba(125, 200, 255, 0.24);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: radial-gradient(circle at 20% 0%, #151c2b 0%, #07090d 55%, #040507 100%);
+    color: #f4f7fb;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 28px 20px 56px;
+  }
+
+  .studio-header {
+    max-width: 1480px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .studio-title h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .leica-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--leica-red);
+    box-shadow: 0 0 12px rgba(226, 35, 26, 0.85);
+    display: inline-block;
+  }
+
+  .studio-title p {
+    font-size: 13px;
+    color: rgba(244, 247, 251, 0.62);
+    margin-top: 4px;
+  }
+
+  .studio-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #eef3fa;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s var(--spring), background 0.2s;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.15); }
+  .ctrl-btn:active { transform: scale(0.94); }
+  .ctrl-btn.active { background: rgba(123, 227, 255, 0.2); border-color: rgba(123, 227, 255, 0.5); color: var(--star-cyan); }
+
+  .board {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    justify-items: center;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .screen-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(244, 247, 251, 0.68);
+  }
+
+  /* 9:20 Frameless Flagship Phone */
+  .phone {
+    position: relative;
+    width: 332px;
+    height: 716px;
+    border-radius: 44px;
+    background: #000;
+    padding: 8px;
+    box-shadow:
+      0 30px 70px rgba(0,0,0,0.75),
+      0 0 0 1px rgba(255,255,255,0.18),
+      inset 0 0 0 2px #1c2028;
+    overflow: hidden;
+  }
+
+  .display {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 36px;
+    overflow: hidden;
+    background: #0b0d12;
+  }
+
+  .scene-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Subtle lens vignette for readability */
+  .vf-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 18%, transparent 66%, rgba(0,0,0,0.62) 100%);
+  }
+
+  /* Punch-hole camera & status bar */
+  .status-bar {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.92);
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  .punch-hole {
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: #030406;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
+  }
+
+  /* ===================================================
+     COLOROS 17 LIQUID ACRYLIC GLASS MATERIAL
+     =================================================== */
+  .glass {
+    position: relative;
+    background: var(--glass-dark);
+    backdrop-filter: blur(18px) saturate(1.55) contrast(1.06);
+    -webkit-backdrop-filter: blur(18px) saturate(1.55) contrast(1.06);
+    border: 1px solid var(--rim-side);
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0.7px var(--rim-top),
+      inset 1px 0 0.5px rgba(255,255,255,0.14),
+      inset 0 -1px 1.2px var(--rim-chroma);
+    transition: transform 0.28s var(--spring), background 0.25s, box-shadow 0.25s;
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      140px circle at var(--lx, 22%) var(--ly, 15%),
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 45%,
+      transparent 75%
+    );
+    opacity: 0.85;
+  }
+
+  .glass.interactive { cursor: pointer; }
+  .glass.interactive:active {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.35),
+      inset 0 1px 1.2px rgba(255, 255, 255, 0.7),
+      inset 0 -1px 2px rgba(123, 227, 255, 0.45);
+  }
+
+  /* Top Floating Island */
+  .top-island {
+    position: absolute;
+    top: 36px;
+    left: 12px;
+    right: 12px;
+    height: 40px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    z-index: 20;
+  }
+
+  .pill-chip {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.25s var(--spring);
+  }
+  .pill-chip:active { transform: scale(0.9); }
+
+  .leica-pill {
+    background: rgba(226, 35, 26, 0.24);
+    border: 1px solid rgba(226, 35, 26, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .leica-pill.vibrant {
+    background: rgba(245, 195, 108, 0.22);
+    border-color: rgba(245, 195, 108, 0.6);
+    color: #ffe8bd;
+  }
+  .leica-pill.vibrant .leica-dot {
+    background: var(--leica-gold);
+    box-shadow: 0 0 10px rgba(245,195,108,0.85);
+  }
+
+  .mp-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .mp-pill.active {
+    background: rgba(255,255,255,0.92);
+    color: #0b0e14;
+    border-color: #fff;
+  }
+
+  .icon-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: rgba(255,255,255,0.92);
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.2s var(--spring);
+  }
+  .icon-btn:active { transform: scale(0.86); }
+
+  /* Fluid Cloud Live Pill */
+  .fluid-cloud {
+    position: absolute;
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    z-index: 20;
+    white-space: nowrap;
+  }
+
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--live-green);
+    box-shadow: 0 0 10px var(--live-green);
+    animation: pulse 1.6s infinite;
+  }
+  .pulse-dot.rec {
+    background: var(--leica-red);
+    box-shadow: 0 0 10px var(--leica-red);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.75); }
+  }
+
+  /* Right Floating Rail */
+  .right-rail {
+    position: absolute;
+    right: 12px;
+    top: 158px;
+    width: 46px;
+    border-radius: 26px;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 20;
+  }
+
+  .rail-item {
+    width: 36px;
+    padding: 6px 0;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: rgba(255,255,255,0.88);
+    cursor: pointer;
+    transition: all 0.25s var(--spring);
+  }
+  .rail-item:active { transform: scale(0.88); }
+  .rail-item .sym { font-size: 14px; line-height: 1; }
+  .rail-item.star-on {
+    background: rgba(123, 227, 255, 0.22);
+    color: var(--star-cyan);
+    box-shadow: 0 0 14px rgba(123, 227, 255, 0.35), inset 0 0 0 1px rgba(123, 227, 255, 0.55);
+  }
+
+  .rail-sep {
+    width: 22px; height: 1px;
+    background: rgba(255,255,255,0.16);
+  }
+
+  /* Viewfinder Focus Reticle */
+  .focus-box {
+    position: absolute;
+    left: 44%;
+    top: 41%;
+    width: 58px; height: 58px;
+    border: 1.5px solid rgba(255, 226, 145, 0.85);
+    border-radius: 14px;
+    box-shadow: 0 0 16px rgba(255, 226, 145, 0.22);
+    pointer-events: none;
+  }
+  .focus-box::after {
+    content: "☀";
+    position: absolute;
+    right: -18px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: rgba(255, 226, 145, 0.9);
+  }
+
+  /* Lens & Steady Deck */
+  .lens-row {
+    position: absolute;
+    bottom: 162px;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    z-index: 20;
+  }
+
+  .lens-pill {
+    height: 34px;
+    padding: 0 5px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .lens-opt {
+    min-width: 34px; height: 26px;
+    padding: 0 7px;
+    border-radius: 999px;
+    display: grid; place-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+    transition: all 0.25s var(--spring);
+  }
+  .lens-opt.active {
+    background: rgba(255,255,255,0.24);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 10px rgba(0,0,0,0.25);
+  }
+
+  .steady-pill {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .steady-pill.on {
+    background: rgba(245, 195, 108, 0.24);
+    border-color: rgba(245, 195, 108, 0.55);
+    color: #ffe6b3;
+  }
+
+  /* Mode Rail */
+  .mode-rail {
+    position: absolute;
+    bottom: 114px;
+    left: 14px; right: 14px;
+    height: 34px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 6px;
+    z-index: 20;
+  }
+
+  .mode-tab {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.58);
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mode-tab.active {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+
+  /* Bottom Capture Dock */
+  .bottom-dock {
+    position: absolute;
+    bottom: 24px;
+    left: 20px; right: 20px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+  }
+
+  .orb-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 18px;
+    color: #fff;
+  }
+
+  .thumb-orb {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f3a15f, #693b5c, #1f3352);
+    border: 2px solid rgba(255,255,255,0.55);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .thumb-orb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45), transparent 55%);
+  }
+
+  /* Liquid Glass Double-Ring Shutter */
+  .shutter-outer {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,0.14);
+    border: 2px solid rgba(255,255,255,0.68);
+    box-shadow:
+      0 10px 28px rgba(0,0,0,0.45),
+      inset 0 2px 4px rgba(255,255,255,0.5),
+      inset 0 -2px 4px rgba(123,227,255,0.28);
+    cursor: pointer;
+    transition: transform 0.25s var(--spring);
+  }
+  .shutter-outer:active { transform: scale(0.9); }
+
+  .shutter-inner {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.96), rgba(225,232,242,0.84));
+    box-shadow: inset 0 -2px 5px rgba(0,0,0,0.2), 0 0 14px rgba(255,255,255,0.35);
+    display: grid; place-items: center;
+  }
+  .shutter-inner .center-accent {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--leica-red);
+    opacity: 0.9;
+  }
+  .shutter-inner.video-rec {
+    background: radial-gradient(circle at 30% 30%, #ff5a52, var(--leica-red));
+  }
+  .shutter-inner.video-rec .stop-sq {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    background: #fff;
+  }
+
+  /* Screen 2: Morphing Look / Beauty / Upscale Sheet */
+  .upscale-toast {
+    position: absolute;
+    top: 86px;
+    left: 14px; right: 14px;
+    border-radius: 22px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    z-index: 22;
+  }
+
+  .ring-progress {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: conic-gradient(var(--star-cyan) 0deg 265deg, rgba(255,255,255,0.16) 265deg 360deg);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .ring-progress span {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(12, 16, 24, 0.88);
+    display: grid; place-items: center;
+    font-size: 12px;
+    color: var(--star-cyan);
+  }
+
+  .upscale-meta { flex: 1; }
+  .upscale-meta strong { font-size: 11.5px; display: block; color: #fff; }
+  .upscale-meta small { font-size: 9.5px; color: rgba(255,255,255,0.68); }
+
+  .look-drawer {
+    position: absolute;
+    bottom: 112px;
+    left: 12px; right: 12px;
+    border-radius: 26px;
+    padding: 12px;
+    z-index: 22;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .drawer-tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .d-tab {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: rgba(255,255,255,0.65);
+  }
+  .d-tab.active {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+
+  .lut-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+
+  .lut-card {
+    border-radius: 14px;
+    padding: 6px 4px;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    cursor: pointer;
+  }
+  .lut-card.active {
+    border-color: var(--leica-gold);
+    background: rgba(245, 195, 108, 0.18);
+  }
+  .lut-swatch {
+    height: 30px;
+    border-radius: 9px;
+    margin-bottom: 5px;
+  }
+  .lut-card span {
+    font-size: 9px;
+    font-weight: 700;
+    display: block;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.82);
+  }
+  .glass-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    position: relative;
+  }
+  .glass-fill {
+    width: 68%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--star-cyan), #fff);
+  }
+  .glass-thumb {
+    position: absolute;
+    left: 68%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(123,227,255,0.7);
+  }
+
+  /* Screen 3: Pro & Video Steady Controls */
+  .pro-deck {
+    position: absolute;
+    bottom: 162px;
+    left: 12px; right: 12px;
+    border-radius: 22px;
+    padding: 8px 6px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    z-index: 22;
+  }
+  .pro-cell {
+    text-align: center;
+    padding: 5px 2px;
+    border-radius: 14px;
+  }
+  .pro-cell.active {
+    background: rgba(255,255,255,0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .pro-cell small { display: block; font-size: 8.5px; color: rgba(255,255,255,0.6); font-weight: 700; }
+  .pro-cell strong { display: block; font-size: 10.5px; color: #fff; margin-top: 2px; }
+
+  .audio-meter {
+    position: absolute;
+    left: 14px;
+    top: 132px;
+    border-radius: 16px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    z-index: 20;
+  }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .bars i { width: 2.5px; border-radius: 2px; background: var(--live-green); display: block; }
+
+  /* Screen 4: Detached ColorOS 17 Glass Settings & Live Stream Sheet */
+  .glass-sheet {
+    position: absolute;
+    left: 10px; right: 10px; bottom: 12px; top: 82px;
+    border-radius: 28px;
+    padding: 14px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    background: rgba(16, 20, 28, 0.56);
+    overflow: hidden;
+  }
+
+  .sheet-handle {
+    width: 36px; height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.34);
+    margin: 0 auto 2px;
+  }
+
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sheet-head h2 { font-size: 15px; font-weight: 700; }
+  .sheet-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(56, 239, 125, 0.18);
+    border: 1px solid rgba(56, 239, 125, 0.45);
+    color: var(--live-green);
+  }
+
+  .seg-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: rgba(255,255,255,0.08);
+    padding: 3px;
+    border-radius: 14px;
+  }
+  .seg-tab {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 6px 2px;
+    border-radius: 11px;
+    color: rgba(255,255,255,0.65);
+  }
+  .seg-tab.active {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  .sheet-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 18px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .row-between span { font-size: 11px; font-weight: 600; color: #f2f6fc; }
+  .row-between small { font-size: 9.5px; color: rgba(255,255,255,0.6); display: block; }
+
+  .toggle {
+    width: 36px; height: 20px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.2);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s var(--spring);
+  }
+  .toggle.on { background: var(--live-green); }
+  .toggle.on::after { transform: translateX(16px); }
+
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 7px;
+  }
+  .glass-field {
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 7px 9px;
+  }
+  .glass-field label {
+    display: block;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.55);
+  }
+  .glass-field .val {
+    font-size: 11px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  .auth-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .auth-opt {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 7px 6px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.72);
+    cursor: pointer;
+  }
+  .auth-opt.active {
+    background: rgba(123, 227, 255, 0.2);
+    border-color: rgba(123, 227, 255, 0.55);
+    color: var(--star-cyan);
+  }
+
+  .api-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    color: var(--star-cyan);
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(123, 227, 255, 0.25);
+    border-radius: 11px;
+    padding: 7px 9px;
+    word-break: break-all;
+  }
+
+  .credits-footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 8px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(226,35,26,0.16), rgba(123,227,255,0.14));
+    border: 1px solid rgba(255,255,255,0.16);
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+  .credits-footer span { color: var(--star-cyan); font-weight: 700; }
+
+  .bright-mode {
+    --glass-dark: rgba(22, 26, 36, 0.44);
+  }
+</style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-title">
+      <h1><span class="leica-dot"></span> Starlight Camera — ColorOS 17 Liquid Acrylic UI</h1>
+      <p>Move cursor across any phone to see real-time Liquid Acrylic specular light-field rims. Click pills &amp; toggles to test elastic feedback.</p>
+    </div>
+    <div class="studio-controls">
+      <button class="ctrl-btn active" id="btnDay">Golden / Moody Scenes</button>
+      <button class="ctrl-btn" id="btnBright">Test Bright Sky Adaptive Frost</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <!-- ==================== SCREEN 1: MAIN PHOTO VIEWFINDER ==================== -->
+    <section class="screen-wrap">
+      <div class="screen-label">Screen 1 · Main Leica Photo Viewfinder</div>
+      <div class="phone">
+        <div class="display">
+          <canvas class="scene-canvas" data-scene="street"></canvas>
+          <div class="vf-vignette"></div>
+
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="punch-hole"></div>
+            <span>5G · 92%</span>
+          </div>
+
+          <div class="top-island glass">
+            <div class="icon-btn" title="Flash">⚡</div>
+            <div class="pill-chip leica-pill" id="leicaToggle">
+              <span class="leica-dot"></span><span>LEICA AUTH</span>
+            </div>
+            <div class="pill-chip mp-pill active" id="mpToggle">108MP</div>
+            <div class="icon-btn" title="Settings">⚙</div>
+          </div>
+
+          <div class="fluid-cloud glass interactive">
+            <span class="pulse-dot"></span>
+            <span>LIVE · 192.168.1.12:8080</span>
+            <span>🔒</span>
+          </div>
+
+          <div class="right-rail glass">
+            <div class="rail-item star-on" id="starToggle" title="Tap: Auto-Upscale | Hold: Latest">
+              <span class="sym">★</span>
+              <span>AUTO</span>
+            </div>
+            <div class="rail-sep"></div>
+            <div class="rail-item" title="Filters & Beauty">
+              <span class="sym">◐</span>
+              <span>LOOK</span>
+            </div>
+            <div class="rail-sep"></div>
+            <div class="rail-item" title="MiuiCameraDebug">
+              <span class="sym">⌘</span>
+              <span>DBG</span>
+            </div>
+          </div>
+
+          <div class="focus-box"></div>
+
+          <div class="lens-row">
+            <div class="lens-pill glass">
+              <div class="lens-opt">0.6x</div>
+              <div class="lens-opt active">1x</div>
+              <div class="lens-opt">2x</div>
+              <div class="lens-opt">5x</div>
+            </div>
+            <div class="steady-pill glass interactive">✿ MACRO</div>
+          </div>
+
+          <div class="mode-rail glass">
+            <div class="mode-tab">PRO</div>
+            <div class="mode-tab">VIDEO</div>
+            <div class="mode-tab active">PHOTO</div>
+            <div class="mode-tab">PORTRAIT</div>
+            <div class="mode-tab">NIGHT</div>
+          </div>
+
+          <div class="bottom-dock">
+            <div class="thumb-orb"></div>
+            <div class="shutter-outer">
+              <div class="shutter-inner"><span class="center-accent"></span></div>
+            </div>
+            <div class="orb-btn glass interactive">↻</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: LOOKS, BEAUTY & STARUPSCALE ==================== -->
+    <section class="screen-wrap">
+      <div class="screen-label">Screen 2 · Leica Looks, Beauty &amp; StarUpscale</div>
+      <div class="phone">
+        <div class="display">
+          <canvas class="scene-canvas" data-scene="portrait"></canvas>
+          <div class="vf-vignette"></div>
+
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="punch-hole"></div>
+            <span>5G · 92%</span>
+          </div>
+
+          <div class="top-island glass">
+            <div class="icon-btn">⚡</div>
+            <div class="pill-chip leica-pill vibrant">
+              <span class="leica-dot"></span><span>LEICA M9</span>
+            </div>
+            <div class="pill-chip mp-pill">40MP SR</div>
+            <div class="icon-btn">⚙</div>
+          </div>
+
+          <div class="upscale-toast glass">
+            <div class="ring-progress"><span>★</span></div>
+            <div class="upscale-meta">
+              <strong>StarUpscale · 74% (40 MP Photo)</strong>
+              <small>GPU Tiled Lanczos3 + Tensei Matrix · EXIF Locked</small>
+            </div>
+          </div>
+
+          <div class="look-drawer glass">
+            <div class="drawer-tabs">
+              <div class="d-tab active">Color LUTs</div>
+              <div class="d-tab">Beauty</div>
+              <div class="d-tab">Watermark</div>
+            </div>
+            <div class="lut-strip">
+              <div class="lut-card active">
+                <div class="lut-swatch" style="background: linear-gradient(135deg,#d97b42,#4c2a3b,#17202e);"></div>
+                <span>M9 Film</span>
+              </div>
+              <div class="lut-card">
+                <div class="lut-swatch" style="background: linear-gradient(135deg,#e5e5e5,#5b5b5b,#111);"></div>
+                <span>M3 B&amp;W</span>
+              </div>
+              <div class="lut-card">
+                <div class="lut-swatch" style="background: linear-gradient(135deg,#5ad2f4,#5f4b8b,#1d2036);"></div>
+                <span>Starlight</span>
+              </div>
+              <div class="lut-card">
+                <div class="lut-swatch" style="background: linear-gradient(135deg,#f4a261,#e76f51,#264653);"></div>
+                <span>Vibrant</span>
+              </div>
+            </div>
+            <div class="slider-row">
+              <span>LUT Strength</span>
+              <div class="glass-track">
+                <div class="glass-fill"></div>
+                <div class="glass-thumb"></div>
+              </div>
+              <span>68%</span>
+            </div>
+          </div>
+
+          <div class="bottom-dock">
+            <div class="thumb-orb"></div>
+            <div class="shutter-outer">
+              <div class="shutter-inner"><span class="center-accent"></span></div>
+            </div>
+            <div class="orb-btn glass interactive">↻</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: VIDEO STEADY & PRO MODE ==================== -->
+    <section class="screen-wrap">
+      <div class="screen-label">Screen 3 · Video Steady Mode &amp; Pro Dials</div>
+      <div class="phone">
+        <div class="display">
+          <canvas class="scene-canvas" data-scene="nightvideo"></canvas>
+          <div class="vf-vignette"></div>
+
+          <div class="status-bar">
+            <span>23:46</span>
+            <div class="punch-hole"></div>
+            <span>5G · 91%</span>
+          </div>
+
+          <div class="top-island glass">
+            <div class="pill-chip mp-pill active">4K · 30</div>
+            <div class="pill-chip" style="background:rgba(226,35,26,0.28);border:1px solid rgba(226,35,26,0.6);">
+              <span class="pulse-dot rec"></span><span>00:14</span>
+            </div>
+            <div class="pill-chip mp-pill">BT.709</div>
+            <div class="icon-btn">⚙</div>
+          </div>
+
+          <div class="fluid-cloud glass">
+            <span>〰 STEADY EIS ON</span>
+            <span style="opacity:.4">|</span>
+            <span style="color:var(--leica-gold);">1x Oplus FOV</span>
+          </div>
+
+          <div class="audio-meter glass">
+            <span>MIC</span>
+            <div class="bars">
+              <i style="height:5px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i>
+            </div>
+          </div>
+
+          <div class="pro-deck glass">
+            <div class="pro-cell"><small>ISO</small><strong>200</strong></div>
+            <div class="pro-cell active"><small>S</small><strong>1/60</strong></div>
+            <div class="pro-cell"><small>EV</small><strong>-0.3</strong></div>
+            <div class="pro-cell"><small>WB</small><strong>4800K</strong></div>
+            <div class="pro-cell"><small>AF</small><strong>CONT</strong></div>
+          </div>
+
+          <div class="mode-rail glass">
+            <div class="mode-tab">PRO</div>
+            <div class="mode-tab active">VIDEO</div>
+            <div class="mode-tab">PHOTO</div>
+            <div class="mode-tab">CINEMA</div>
+            <div class="mode-tab">SLOW</div>
+          </div>
+
+          <div class="bottom-dock">
+            <div class="orb-btn glass interactive" style="font-size:13px;">⏸</div>
+            <div class="shutter-outer">
+              <div class="shutter-inner video-rec"><span class="stop-sq"></span></div>
+            </div>
+            <div class="orb-btn glass interactive" style="font-size:13px;">📷</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: LOCALHOST LIVE STREAM & CONTROL API SHEET ==================== -->
+    <section class="screen-wrap">
+      <div class="screen-label">Screen 4 · Live Stream Studio &amp; Control API Sheet</div>
+      <div class="phone">
+        <div class="display">
+          <canvas class="scene-canvas" data-scene="blurred"></canvas>
+          <div class="vf-vignette"></div>
+
+          <div class="status-bar">
+            <span>23:46</span>
+            <div class="punch-hole"></div>
+            <span>5G · 91%</span>
+          </div>
+
+          <div class="top-island glass">
+            <div class="icon-btn">←</div>
+            <span style="font-size:11.5px;font-weight:700;">Starlight Settings</span>
+            <div class="pill-chip mp-pill">sweetin</div>
+          </div>
+
+          <div class="glass-sheet glass">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <h2>Localhost Live Stream</h2>
+              <span class="sheet-badge">● STREAMING</span>
+            </div>
+
+            <div class="seg-tabs">
+              <div class="seg-tab">Leica</div>
+              <div class="seg-tab">Upscale</div>
+              <div class="seg-tab active">Live API</div>
+              <div class="seg-tab">Debug</div>
+            </div>
+
+            <div class="sheet-card">
+              <div class="row-between">
+                <div>
+                  <span>Localhost Camera Stream</span>
+                  <small>Webcam / Security Cam · Zero-copy GLES</small>
+                </div>
+                <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="input-grid">
+                <div class="glass-field">
+                  <label>Bind IP</label>
+                  <div class="val">192.168.1.12</div>
+                </div>
+                <div class="glass-field">
+                  <label>Port</label>
+                  <div class="val">8080</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sheet-card">
+              <div class="row-between">
+                <span>Security Layer</span>
+                <small>Optional Auth</small>
+              </div>
+              <div class="auth-pills" id="authPills">
+                <div class="auth-opt" data-auth="open">No Auth (Open)</div>
+                <div class="auth-opt active" data-auth="lock">User + Password</div>
+              </div>
+              <div class="input-grid" id="authFields">
+                <div class="glass-field">
+                  <label>Username</label>
+                  <div class="val">starlight</div>
+                </div>
+                <div class="glass-field">
+                  <label>Password</label>
+                  <div class="val">••••••••</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sheet-card">
+              <div class="row-between">
+                <div>
+                  <span>Local Control API</span>
+                  <small>MIUI Assist Cam · Zoom, Shutter, LUTs</small>
+                </div>
+                <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="api-box">http://192.168.1.12:8080/api/control</div>
+            </div>
+
+            <div class="credits-footer">
+              <span>Starlight Camera</span> · ColorOS 17 Liquid Glass<br/>
+              All Credits: <span>Starlight</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // Procedural photography backgrounds so backdrop-filter genuinely refracts rich colors
+  function drawScene(canvas, type, brightSky = false) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.width = canvas.clientWidth * dpr;
+    const h = canvas.height = canvas.clientHeight * dpr;
+    const ctx = canvas.getContext('2d');
+
+    if (brightSky) {
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#78b9f5');
+      sky.addColorStop(0.48, '#d9ecff');
+      sky.addColorStop(0.65, '#f2d9b8');
+      sky.addColorStop(1, '#3c4b5c');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+    } else if (type === 'street') {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#182238');
+      g.addColorStop(0.35, '#5b3748');
+      g.addColorStop(0.62, '#c96f43');
+      g.addColorStop(1, '#12151f');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    } else if (type === 'portrait') {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#1d142e');
+      g.addColorStop(0.45, '#7c3c55');
+      g.addColorStop(0.75, '#df8f52');
+      g.addColorStop(1, '#16111c');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    } else if (type === 'nightvideo') {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#071222');
+      g.addColorStop(0.5, '#122c44');
+      g.addColorStop(0.8, '#281d38');
+      g.addColorStop(1, '#090b10');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#142038');
+      g.addColorStop(0.5, '#3b2442');
+      g.addColorStop(1, '#101520');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Add luminous bokeh lights for realistic optical glass bleed
+    const palettes = {
+      street: ['#ffae62', '#ff6448', '#ffe3a3', '#6bc5ff', '#ff8c66'],
+      portrait: ['#ffd19c', '#ff758f', '#89c2ff', '#f7b267', '#d8a7ff'],
+      nightvideo: ['#38ef7d', '#5cd6ff', '#ff5468', '#ffd166', '#8d7bff'],
+      blurred: ['#7be3ff', '#f5c36c', '#e2231a', '#9c6bff', '#4be3ac']
+    };
+    const colors = palettes[type] || palettes.street;
+
+    for (let i = 0; i < 24; i++) {
+      const x = ((i * 73) % 100) / 100 * w;
+      const y = ((i * 41 + 13) % 92) / 100 * h;
+      const r = (18 + (i * 19) % 75) * dpr;
+      const rad = ctx.createRadialGradient(x, y, 0, x, y, r);
+      rad.addColorStop(0, colors[i % colors.length] + '99');
+      rad.addColorStop(0.55, colors[i % colors.length] + '33');
+      rad.addColorStop(1, 'transparent');
+      ctx.fillStyle = rad;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Architectural / horizon silhouette for depth
+    ctx.fillStyle = brightSky ? 'rgba(30,40,54,0.32)' : 'rgba(6,8,14,0.48)';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.78);
+    ctx.lineTo(w * 0.18, h * 0.52);
+    ctx.lineTo(w * 0.36, h * 0.62);
+    ctx.lineTo(w * 0.64, h * 0.44);
+    ctx.lineTo(w * 0.85, h * 0.58);
+    ctx.lineTo(w, h * 0.48);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle subject ring / lens flare
+    const flare = ctx.createRadialGradient(w * 0.52, h * 0.42, 4, w * 0.52, h * 0.42, w * 0.42);
+    flare.addColorStop(0, 'rgba(255, 240, 210, 0.35)');
+    flare.addColorStop(0.4, 'rgba(255, 175, 110, 0.12)');
+    flare.addColorStop(1, 'transparent');
+    ctx.fillStyle = flare;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function renderAll(bright = false) {
+    document.querySelectorAll('.scene-canvas').forEach(c => drawScene(c, c.dataset.scene, bright));
+  }
+  renderAll(false);
+  window.addEventListener('resize', () => renderAll(document.body.classList.contains('bright-mode')));
+
+  // Dynamic light-field specular tracking on glass surfaces
+  document.querySelectorAll('.phone').forEach(phone => {
+    phone.addEventListener('pointermove', e => {
+      const rect = phone.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 100;
+      const py = ((e.clientY - rect.top) / rect.height) * 100;
+      phone.querySelectorAll('.glass').forEach(el => {
+        el.style.setProperty('--lx', px.toFixed(1) + '%');
+        el.style.setProperty('--ly', py.toFixed(1) + '%');
+      });
+    });
+  });
+
+  // Interactive demo toggles
+  const leicaToggle = document.getElementById('leicaToggle');
+  leicaToggle.addEventListener('click', () => {
+    leicaToggle.classList.toggle('vibrant');
+    leicaToggle.querySelector('span:last-child').textContent =
+      leicaToggle.classList.contains('vibrant') ? 'LEICA VIB' : 'LEICA AUTH';
+  });
+
+  const mpToggle = document.getElementById('mpToggle');
+  mpToggle.addEventListener('click', () => {
+    mpToggle.classList.toggle('active');
+    mpToggle.textContent = mpToggle.classList.contains('active') ? '108MP' : '64MP';
+  });
+
+  const starToggle = document.getElementById('starToggle');
+  starToggle.addEventListener('click', () => {
+    starToggle.classList.toggle('star-on');
+    starToggle.querySelector('span:last-child').textContent =
+      starToggle.classList.contains('star-on') ? 'AUTO' : 'OFF';
+  });
+
+  document.querySelectorAll('.lens-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      opt.parentElement.querySelectorAll('.lens-opt').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('#authPills .auth-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#authPills .auth-opt').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      document.getElementById('authFields').style.opacity = opt.dataset.auth === 'open' ? '0.32' : '1';
+    });
+  });
+
+  const btnDay = document.getElementById('btnDay');
+  const btnBright = document.getElementById('btnBright');
+  btnDay.addEventListener('click', () => {
+    document.body.classList.remove('bright-mode');
+    btnDay.classList.add('active'); btnBright.classList.remove('active');
+    renderAll(false);
+  });
+  btnBright.addEventListener('click', () => {
+    document.body.classList.add('bright-mode');
+    btnBright.classList.add('active'); btnDay.classList.remove('active');
+    renderAll(true);
+  });
+</script>
+</body>
+</html>
