@@ -2,7 +2,10 @@
 
 Date: 2026-12-03. Device: OnePlus `CPH2573` / `OP595DL1` (sweet/sweetin),
 ColorOS 17, Android 17. Read-only recon; no app code, no phone modifications,
-no reboots, no commits.
+no reboots.
+
+Canonical location: `starlight-camera-app/recon/` in the Starlight Ports repo
+(ported from the previous standalone workspace; local commit `4655843a`).
 
 ## Executive summary
 

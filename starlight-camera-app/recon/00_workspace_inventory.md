@@ -1,12 +1,13 @@
 # Starlight Camera Recon — Workspace Inventory
 
-Read-only inventory captured 2026-12-03. No phone modifications, no app code,
-no commits.
+Read-only inventory captured 2026-12-03. No phone modifications, no app code.
 
 ## Recon root
 
-`/home/starlight/Projects/Starlight Camera/starlight-camera-recon/` — 59 MiB of
-evidence, extracted assets, and pulled device files.
+Canonical home (2026-12-03): `/home/starlight/Projects/Starlight Ports/starlight-camera-app/recon/`
+— this tree, committed in the Starlight Ports repo. It was ported from the
+previous standalone workspace `/home/starlight/Projects/Starlight Camera/starlight-camera-recon/`
+(evidence, extracted assets, pulled device files).
 
 ## Project roots
 
